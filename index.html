@@ -1693,15 +1693,53 @@ body{
     document.body.removeChild(a);
   }
 
+  // 저장 버튼: 카드 그림을 만들어 폰 공유 창으로 띄운다
   function saveFortuneCard() {
     var btn = $('saveCard');
     if (!lastFortune) return;
-    try {
-      downloadCardCanvas(buildFortuneCard(lastFortune), lastFortune.dateStr);
-      flashBtn(btn, '저장했어요', CARD_BTN_TEXT);
-    } catch (e) {
-      flashBtn(btn, '저장하지 못했어요', CARD_BTN_TEXT);
+    var f = lastFortune;
+    var cvs;
+    try { cvs = buildFortuneCard(f); } catch (e) { flashBtn(btn, '저장하지 못했어요', CARD_BTN_TEXT); return; }
+
+    var afterSave = function (ok) {
+      flashBtn(btn, ok ? '이미지 공유 창을 열었어요' : '저장하지 못했어요', CARD_BTN_TEXT);
+    };
+
+    if (cvs.toBlob) {
+      cvs.toBlob(function (blob) {
+        if (!blob) { try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e) { afterSave(false); } return; }
+        var file = null;
+        try { file = new File([blob], '오늘의운세_' + f.dateStr + '.png', { type: 'image/png' }); } catch (e) { file = null; }
+        var can = false;
+        try {
+          if (file && navigator.share && navigator.canShare) can = !!navigator.canShare({ files: [file] });
+        } catch (e) { can = false; }
+        if (can) {
+          navigator.share({ files: [file], title: '오늘의 운세' })
+            .then(function () { afterSave(true); })
+            .catch(function (e) {
+              if (e && e.name === 'AbortError') return;
+              try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e2) { afterSave(false); }
+            });
+          return;
+        }
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = '오늘의운세_' + f.dateStr + '.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+          afterSave(true);
+        } catch (e) {
+          try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e3) { afterSave(false); }
+        }
+      }, 'image/png');
+      return;
     }
+    try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e) { afterSave(false); }
   }
 
   function copyFortuneLink() {

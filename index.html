@@ -2482,6 +2482,13 @@ body{
   try {
     var BASE = 'https://abacus.jasoncameron.dev/hit/';
     var NS = 'todaylife-bungeo-7f3k';
+    // 주인 기기 표시(?me=1 로 한 번 열면 이 브라우저는 카운트하지 않는다, ?me=0 이면 해제)
+    try {
+      var q = (location.search || '');
+      if (q.indexOf('me=1') >= 0) localStorage.setItem('tl_me', '1');
+      if (q.indexOf('me=0') >= 0) localStorage.removeItem('tl_me');
+      if (localStorage.getItem('tl_me') === '1') return;
+    } catch (e) {}
     var d = new Date();
     var kst = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
     var day = kst.getFullYear() + '-' + ('0' + (kst.getMonth() + 1)).slice(-2) + '-' + ('0' + kst.getDate()).slice(-2);

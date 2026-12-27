@@ -1693,53 +1693,50 @@ body{
     document.body.removeChild(a);
   }
 
-  // 저장 버튼: 카드 그림을 만들어 폰 공유 창으로 띄운다
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl).split(',');
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'image/png' });
+  }
+
+  // 저장 버튼: 카드 그림을 만들어 폰 공유 창으로 띄운다 (누른 그 순간에 바로 호출해야 공유 창이 뜬다)
   function saveFortuneCard() {
     var btn = $('saveCard');
     if (!lastFortune) return;
     var f = lastFortune;
     var cvs;
     try { cvs = buildFortuneCard(f); } catch (e) { flashBtn(btn, '저장하지 못했어요', CARD_BTN_TEXT); return; }
+    var dataUrl;
+    try { dataUrl = cvs.toDataURL('image/png'); } catch (e) { flashBtn(btn, '저장하지 못했어요', CARD_BTN_TEXT); return; }
 
-    var afterSave = function (ok) {
-      flashBtn(btn, ok ? '이미지 공유 창을 열었어요' : '저장하지 못했어요', CARD_BTN_TEXT);
-    };
+    var file = null;
+    try {
+      if (typeof Blob === 'function' && typeof File === 'function' && typeof atob === 'function') {
+        file = new File([dataUrlToBlob(dataUrl)], '오늘의운세_' + f.dateStr + '.png', { type: 'image/png' });
+      }
+    } catch (e) { file = null; }
 
-    if (cvs.toBlob) {
-      cvs.toBlob(function (blob) {
-        if (!blob) { try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e) { afterSave(false); } return; }
-        var file = null;
-        try { file = new File([blob], '오늘의운세_' + f.dateStr + '.png', { type: 'image/png' }); } catch (e) { file = null; }
-        var can = false;
-        try {
-          if (file && navigator.share && navigator.canShare) can = !!navigator.canShare({ files: [file] });
-        } catch (e) { can = false; }
-        if (can) {
-          navigator.share({ files: [file], title: '오늘의 운세' })
-            .then(function () { afterSave(true); })
-            .catch(function (e) {
-              if (e && e.name === 'AbortError') return;
-              try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e2) { afterSave(false); }
-            });
-          return;
-        }
-        try {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = '오늘의운세_' + f.dateStr + '.png';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
-          afterSave(true);
-        } catch (e) {
-          try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e3) { afterSave(false); }
-        }
-      }, 'image/png');
+    var can = false;
+    try {
+      if (file && navigator.share && navigator.canShare) can = !!navigator.canShare({ files: [file] });
+    } catch (e) { can = false; }
+
+    if (can) {
+      navigator.share({ files: [file], title: '오늘의 운세' })
+        .then(function () { flashBtn(btn, '공유했어요', CARD_BTN_TEXT); })
+        .catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          try { downloadCardCanvas(cvs, f.dateStr); flashBtn(btn, '저장했어요', CARD_BTN_TEXT); } catch (e2) { flashBtn(btn, '저장하지 못했어요', CARD_BTN_TEXT); }
+        });
       return;
     }
-    try { downloadCardCanvas(cvs, f.dateStr); afterSave(true); } catch (e) { afterSave(false); }
+
+    try {
+      downloadCardCanvas(cvs, f.dateStr);
+      flashBtn(btn, navigator.share ? '저장했어요' : '공유 창을 열었어요', CARD_BTN_TEXT);
+    } catch (e) { flashBtn(btn, '저장하지 못했어요', CARD_BTN_TEXT); }
   }
 
   function copyFortuneLink() {

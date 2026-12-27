@@ -2084,5 +2084,25 @@ body{
   });
 })();
 </script>
+<script>
+(function () {
+  try {
+    var BASE = 'https://abacus.jasoncameron.dev/hit/';
+    var NS = 'todaylife-bungeo-7f3k';
+    var d = new Date();
+    var kst = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
+    var day = kst.getFullYear() + '-' + ('0' + (kst.getMonth() + 1)).slice(-2) + '-' + ('0' + kst.getDate()).slice(-2);
+    function hit(key) {
+      var url = BASE + NS + '/' + key + '';
+      if (window.fetch) fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+      else { var img = new Image(); img.src = url; }
+    }
+    hit('total');
+    hit('d-' + day);
+    var r = (document.referrer || '').toLowerCase();
+    if (r.indexOf('threads') >= 0 || r.indexOf('instagram') >= 0 || r.indexOf('threads.net') >= 0) hit('ref-threads');
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

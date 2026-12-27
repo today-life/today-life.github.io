@@ -777,7 +777,7 @@ body{
         <button type="button" class="btn save" id="saveCard" hidden>이미지로 저장</button>
         <button type="button" class="btn share" id="shareCard" hidden>공유하기</button>
       </div>
-      <p class="hint" id="shareHint" hidden>공유하기를 누르면 사이트 주소도 함께 복사돼요. 붙여넣기만 하면 돼요.</p>
+      <p class="hint" id="shareHint" hidden>공유하기를 누르면 사이트 링크가 함께 가요.</p>
 
       <section class="card life" aria-label="분야별 운세">
         <div class="row">
@@ -1731,30 +1731,23 @@ body{
     var btn = $('shareCard');
     if (!lastFortune) return;
     var f = lastFortune;
-    var cvs;
-    try { cvs = buildFortuneCard(f); } catch (e) { flashBtn(btn, '공유하지 못했어요', SHARE_BTN_TEXT); return; }
-    cvs.toBlob(function (blob) {
-      if (!blob) { flashBtn(btn, '공유하지 못했어요', SHARE_BTN_TEXT); return; }
-      var file = new File([blob], '오늘의운세_' + f.dateStr + '.png', { type: 'image/png' });
-      var can = false;
-      try { can = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { can = false; }
-      if (!can) {
-        try { downloadCardCanvas(cvs, f.dateStr); copyFortuneLink(); flashBtn(btn, '저장하고 링크를 복사했어요', SHARE_BTN_TEXT); }
-        catch (e) { flashBtn(btn, '공유하지 못했어요', SHARE_BTN_TEXT); }
-        return;
-      }
+    // 카톡 등은 이미지 파일이 붙으면 글자를 떼어내므로, 링크만 카드로 보내 링크가 함께 가게 한다
+    if (!navigator.share) {
       copyFortuneLink();
-      navigator.share({
-        files: [file],
-        title: '오늘의 운세',
-        text: f.dateText + ' 오늘의 운세\n' + CARD_URL
-      }).then(function () {
-        flashBtn(btn, '공유했어요 · 링크 복사됨', SHARE_BTN_TEXT);
-      }).catch(function (e) {
-        if (e && e.name === 'AbortError') { flashBtn(btn, '링크를 복사했어요', SHARE_BTN_TEXT); return; }
-        flashBtn(btn, '공유하지 못했어요', SHARE_BTN_TEXT);
-      });
-    }, 'image/png');
+      flashBtn(btn, '링크를 복사했어요', SHARE_BTN_TEXT);
+      return;
+    }
+    navigator.share({
+      title: '오늘의 운세',
+      text: f.dateText + ' 오늘의 운세',
+      url: CARD_URL
+    }).then(function () {
+      flashBtn(btn, '공유했어요', SHARE_BTN_TEXT);
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') return;
+      copyFortuneLink();
+      flashBtn(btn, '링크를 복사했어요', SHARE_BTN_TEXT);
+    });
   }
 
   if ($('saveCard')) $('saveCard').addEventListener('click', saveFortuneCard);

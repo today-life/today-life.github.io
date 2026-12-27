@@ -2500,7 +2500,16 @@ body{
     hit('total');
     hit('d-' + day);
     var r = (document.referrer || '').toLowerCase();
-    if (r.indexOf('threads') >= 0 || r.indexOf('instagram') >= 0 || r.indexOf('threads.net') >= 0) hit('ref-threads');
+    var src = 'direct';
+    if (r) {
+      if (r.indexOf('threads') >= 0) src = 'threads';
+      else if (r.indexOf('instagram') >= 0) src = 'instagram';
+      else if (r.indexOf('naver') >= 0) src = 'naver';
+      else if (r.indexOf('google') >= 0) src = 'google';
+      else if (r.indexOf('daum') >= 0 || r.indexOf('kakao') >= 0) src = 'daumkakao';
+      else src = 'other';
+    }
+    hit('ref-' + src);
   } catch (e) {}
 })();
 </script>

@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>오늘의 운세 — 생년월일로 보는 오늘의 총운과 행운</title>
+<meta name="description" content="생년월일과 오늘의 기운을 견주어 보는 오늘의 운세. 총운과 재물·일·건강·인연운, 행운의 색·숫자·방향, 오늘의 추천 아이템까지 한눈에 볼 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 운세">
+<meta property="og:title" content="오늘의 운세 — 생년월일로 보는 오늘의 총운과 행운">
+<meta property="og:description" content="생년월일과 오늘의 기운을 견주어 보는 오늘의 운세. 총운과 재물·일·건강·인연운, 행운의 색·숫자·방향, 오늘의 추천 아이템까지 한눈에 볼 수 있어요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#EEF3FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1120" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2A5A'/%3E%3Cpath d='M32 10l7 14 15 2-11 10 3 15-14-8-14 8 3-15L10 26l15-2z' fill='%23FFD166'/%3E%3C/svg%3E">
+<style>
+/*
+  오늘의 운세 — 매일 아침 한 번 여는 작은 천문대
+  이 페이지가 될 수 있던 것 세 가지:
+   1) 벽에 걸린 한 장짜리 새벽 하늘 별자리 지도 (짙은 밤하늘, 별)
+   2) 아침 창가에 놓인 탁상 달력 (종이, 크림색)
+   3) 유리병에서 뽑는 운세 쪽지 (투명 유리, 파스텔)
+  고른 것: 새벽 하늘 그라데이션(총운 카드 하나만 밤하늘처럼 진한 a7 배경)과
+  햇살 같은 연푸른 바탕(#EEF3FA) 위에 올린 밝고 조용한 카드들.
+  별점만 금빛이고, 나머지는 바탕-카드-채움 세 단계의 조용한 면으로 나눈다.
+*/
+:root{
+  --ground:#EEF3FA;
+  --card:#FFFFFF;
+  --fill:#F1F5FB;
+  --text:#121723;
+  --quiet:#566072;
+  --faint:#98A2B3;
+  --key:#1E2A5A;
+  --on-key:#FFFFFF;
+  --star:#DD9700;
+  --star-off:rgba(18,23,35,.16);
+  --hero-on:#FFD166;
+  --hero-off:rgba(255,255,255,.28);
+  --hero-quiet:rgba(255,255,255,.8);
+  --notice-bg:#FFFFFF;
+  --red:#C93A3A;
+  --amber:#A86200;
+  --green:#1F8A4C;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0D1120;
+    --card:#161B2C;
+    --fill:rgba(255,255,255,.07);
+    --text:#F3F5FA;
+    --quiet:#B4BCCB;
+    --faint:#7C8598;
+    --key:#F3F5FA;
+    --on-key:#141A2B;
+    --star:#FFC94D;
+    --star-off:rgba(243,245,250,.2);
+    --notice-bg:#161B2C;
+    --red:#FF7B7B;
+    --amber:#FFC15E;
+    --green:#6FD69B;
+  }
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard, system-ui, sans-serif;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:560px;
+  margin:0 auto;
+  padding:20px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 머리말 ---------- */
+.head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.app-title{
+  margin:0 0 2px;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:17px;
+  letter-spacing:.01em;
+  color:var(--quiet);
+}
+.date-line{
+  margin:0;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:27px;
+  line-height:1.18;
+  letter-spacing:-.01em;
+  color:var(--text);
+  text-wrap:balance;
+}
+.meta{
+  margin:7px 0 0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.icon-btn{
+  flex:none;
+  width:44px;
+  height:44px;
+  border:none;
+  border-radius:50%;
+  background:var(--fill);
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn .glyph{width:21px;height:21px}
+
+/* ---------- 총운 카드 ---------- */
+.hero{
+  color:#FFFFFF;
+  border-radius:20px;
+  padding:20px 20px 18px;
+  overflow:hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.85) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 28% 68%, rgba(255,255,255,.60) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 46% 34%, rgba(255,255,255,.80) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 63% 76%, rgba(255,255,255,.55) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 78% 26%, rgba(255,255,255,.85) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 90% 58%, rgba(255,255,255,.65) 50%, transparent 52%),
+    linear-gradient(180deg, rgba(12,16,40,.08) 0%, rgba(12,16,40,.58) 100%),
+    linear-gradient(135deg, #1B2450 0%, #14181F 55%, #0E1220 100%);
+}
+.hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.hero-label{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--hero-quiet);
+}
+.hero-line{
+  margin:10px 0 0;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:22px;
+  line-height:1.36;
+  letter-spacing:-.005em;
+  color:#FFFFFF;
+  text-wrap:balance;
+}
+.hero-sub{
+  margin:10px 0 0;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--hero-quiet);
+}
+
+/* ---------- 별점 ---------- */
+.stars{display:inline-flex;align-items:center;gap:2px}
+.stars .glyph{width:17px;height:17px;color:var(--star-off);fill:var(--star-off)}
+.stars .glyph.on{color:var(--star);fill:var(--star)}
+.stars.lg .glyph{width:22px;height:22px}
+.hero .stars .glyph{color:var(--hero-off);fill:var(--hero-off)}
+.hero .stars .glyph.on{color:var(--hero-on);fill:var(--hero-on)}
+
+/* ---------- 분야별 운세 ---------- */
+.card{
+  background:var(--card);
+  border-radius:20px;
+}
+.fortune-col > * + *{margin-top:14px}
+.life{padding:6px 18px}
+.row{padding:12px 0}
+.row-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.row-name{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:15px;
+  font-weight:600;
+  color:var(--text);
+}
+.row-name .glyph{width:20px;height:20px;color:var(--quiet)}
+.advice{
+  margin:6px 0 0;
+  font-size:14.5px;
+  line-height:1.58;
+  color:var(--text);
+}
+
+/* ---------- 오늘의 행운 ---------- */
+.sec-title{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+}
+.sec-title .glyph{width:20px;height:20px;color:var(--quiet)}
+.luck .sec-title{margin-bottom:10px}
+.luck-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:10px;
+}
+.luck-item{
+  background:var(--card);
+  border-radius:20px;
+  padding:14px 12px;
+  min-width:0;
+}
+.luck-k{
+  display:block;
+  margin-bottom:5px;
+  font-size:12.5px;
+  color:var(--quiet);
+}
+.luck-v{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:16px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.3;
+}
+.swatch{
+  flex:none;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);
+}
+.luck-trip{
+  margin-top:10px;
+  background:var(--card);
+  border-radius:20px;
+  padding:14px 16px;
+}
+.luck-trip[hidden]{display:none}
+.luck-trip-k{
+  display:block;
+  margin-bottom:5px;
+  font-size:12.5px;
+  color:var(--quiet);
+}
+.luck-trip-v{
+  display:block;
+  font-size:16.5px;
+  font-weight:800;
+  color:var(--text);
+  line-height:1.35;
+}
+.luck-trip-n{
+  display:block;
+  margin-top:4px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.luck-hotel{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:12px;
+  padding:10px 12px 10px 10px;
+  border-radius:16px;
+  background:var(--fill);
+  text-decoration:none;
+  transition:transform .12s ease-out;
+}
+.luck-hotel-img{
+  flex:none;
+  width:78px;
+  height:78px;
+  border-radius:12px;
+  object-fit:cover;
+  display:block;
+}
+.luck-hotel[hidden]{display:none}
+.luck-hotel:active{transform:scale(.98)}
+.luck-hotel-t{
+  flex:1 1 auto;
+  min-width:0;
+  display:block;
+}
+.luck-hotel-k{
+  display:block;
+  margin-bottom:2px;
+  font-size:12px;
+  color:var(--quiet);
+}
+.luck-hotel-v{
+  display:block;
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.35;
+}
+.luck-hotel-n{
+  display:block;
+  margin-top:2px;
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--quiet);
+}
+.luck-hotel-go{
+  flex:none;
+  font-size:13px;
+  font-weight:700;
+  color:var(--key);
+}
+.luck-hotel-disc{
+  display:block;
+  margin-top:7px;
+  font-size:11.5px;
+  line-height:1.45;
+  color:var(--faint);
+}
+.luck-hotel-disc[hidden]{display:none}
+
+/* ---------- 생일·날짜 설정 ---------- */
+.birth-panel{padding:16px 18px 18px}
+.hint-inline{font-weight:400;color:var(--quiet);font-size:12px}
+.top-panel{margin:0 0 16px}
+.view-back{flex:none;width:auto;min-height:34px;padding:0 12px;margin-top:10px;font-size:13px}
+.birth-panel label{
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+  color:var(--quiet);
+}
+.pick-label{margin-top:18px !important}
+.pick-row{display:flex;gap:8px}
+.pick-row select{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:1;
+  min-width:0;
+  min-height:46px;
+  border:none;
+  border-radius:12px;
+  background:var(--fill);
+  color:var(--text);
+  font:inherit;
+  font-size:15px;
+  padding:0 10px;
+  text-align:center;
+  text-align-last:center;
+}
+.pick-row select:focus{outline:2px solid var(--key);outline-offset:-2px}
+.cal{margin-top:2px}
+.cal-head{display:flex;align-items:center;gap:4px}
+.cal-nav{
+  appearance:none;
+  border:none;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  border-radius:12px;
+  background:var(--fill);
+  color:var(--text);
+  font:inherit;
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+}
+.cal-nav:active{transform:scale(.94)}
+.cal-title{flex:1;text-align:center;font-size:15px;font-weight:700;color:var(--text)}
+.cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:8px 0 2px}
+.cal-week span{text-align:center;font-size:12px;color:var(--quiet);padding:4px 0}
+.cal-week span:first-child{color:#C9503C}
+.cal-week span:last-child{color:#3D6CB8}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-day{
+  appearance:none;
+  border:none;
+  min-height:44px;
+  border-radius:12px;
+  background:transparent;
+  color:var(--text);
+  font:inherit;
+  font-size:15px;
+  cursor:pointer;
+}
+.cal-day.sun{color:#C9503C}
+.cal-day.sat{color:#3D6CB8}
+.cal-day.empty{visibility:hidden}
+.cal-day:active{background:var(--fill)}
+.cal-day.today{box-shadow:inset 0 0 0 1.5px var(--quiet)}
+.cal-day.sel{background:var(--key);color:var(--on-key);font-weight:700}
+.birth-actions{display:flex;gap:8px;margin-top:10px}
+.btn{
+  appearance:none;
+  border:none;
+  border-radius:12px;
+  min-height:44px;
+  padding:0 14px;
+  flex:1;
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn.key{background:var(--key);color:var(--on-key)}
+.btn.plain{background:var(--fill);color:var(--text)}
+.hint{
+  margin:9px 0 0;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+
+/* ---------- 오늘의 추천 아이템 ---------- */
+.shop-col{margin-top:26px}
+.theme-title{
+  margin:9px 0 2px;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:19px;
+  line-height:1.3;
+  color:var(--text);
+  text-wrap:balance;
+}
+.theme-desc{
+  margin:0 0 12px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.disclosure{
+  margin:10px 2px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.notice{
+  margin:0 0 12px;
+  padding:11px 13px;
+  border-radius:12px;
+  background:var(--notice-bg);
+  font-size:13px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.items{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:12px;
+}
+.item{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:10px 10px 12px;
+  border-radius:20px;
+  background:var(--card);
+}
+.thumb{
+  position:relative;
+  aspect-ratio:1 / 1;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--fill);
+  display:grid;
+  place-items:center;
+}
+.thumb img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.thumb-ph .glyph{width:30px;height:30px;color:var(--faint)}
+.item-cat{
+  display:inline-block;
+  margin:9px 2px 0;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.02em;
+  background:var(--notice-bg);
+  color:var(--quiet);
+}
+.item-name{
+  margin:9px 2px 4px;
+  font-size:13.5px;
+  line-height:1.42;
+  font-weight:500;
+  color:var(--text);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:2.84em;
+}
+.item-price{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:0 2px 9px;
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+}
+.rocket{
+  padding:2px 6px;
+  border-radius:6px;
+  background:var(--fill);
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--quiet);
+}
+.item-note{
+  margin:0 2px 9px;
+  font-size:12.5px;
+  line-height:1.4;
+  color:var(--quiet);
+}
+.buy{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  border-radius:12px;
+  background:var(--key);
+  color:var(--on-key);
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform .12s ease-out;
+}
+.buy:active{transform:scale(.97)}
+.buy.soon{
+  background:var(--fill);
+  color:var(--quiet);
+  font-weight:500;
+}
+.disclosure{
+  margin:11px 2px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.foot{
+  margin:22px 0 0;
+  text-align:center;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 820px){
+  .wrap{max-width:900px}
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+    gap:28px;
+    align-items:start;
+  }
+  .shop-col{margin-top:0}
+  .disclosure{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="head-text">
+      <p class="app-title">오늘의 운세</p>
+      <h1 class="date-line" id="dateLine">오늘</h1>
+      <p class="meta" id="metaLine"></p>
+      <button type="button" class="btn plain view-back" id="backToday" hidden>오늘로 돌아가기</button>
+    </div>
+    <button type="button" class="icon-btn" id="birthToggle" aria-label="생일·날짜 바꾸기" aria-expanded="false">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+    </button>
+  </header>
+
+  <section class="card birth-panel top-panel" id="birthPanel" hidden>
+    <label>생년월일 <span class="hint-inline">(운세를 보려면 먼저 넣어 주세요)</span></label>
+    <div class="pick-row">
+      <select id="birthY" aria-label="태어난 해"></select>
+      <select id="birthM" aria-label="태어난 달"></select>
+      <select id="birthD" aria-label="태어난 날"></select>
+    </div>
+    <div class="birth-actions">
+      <button type="button" class="btn key" id="birthSave">생일 저장</button>
+    </div>
+
+    <label class="pick-label">다른 날짜 운세 보기</label>
+    <div class="cal">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="calPrevY" aria-label="1년 전">‹‹</button>
+        <button type="button" class="cal-nav" id="calPrevM" aria-label="1달 전">‹</button>
+        <span class="cal-title" id="calTitle"></span>
+        <button type="button" class="cal-nav" id="calNextM" aria-label="1달 뒤">›</button>
+        <button type="button" class="cal-nav" id="calNextY" aria-label="1년 뒤">››</button>
+      </div>
+      <div class="cal-week" id="calWeek"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="birth-actions">
+      <button type="button" class="btn key" id="viewApply">이 날짜로 보기</button>
+      <button type="button" class="btn plain" id="viewDateToday">오늘로</button>
+    </div>
+    <p class="hint" id="birthHint">생일을 바꾸면 그 생일 기준으로 다시 계산해요. 날짜를 바꾸면 그 날 운세와 그 날 테마의 추천 상품을 함께 보여 줘요. 입력한 생일은 이 브라우저에만 저장돼요.</p>
+  </section>
+
+
+  <div class="layout">
+    <section class="fortune-col" aria-label="오늘의 운세">
+      <section class="hero" id="hero">
+        <div class="hero-top">
+          <span class="hero-label" id="heroLabel">오늘의 총운</span>
+          <span id="totalStars"></span>
+        </div>
+        <p class="hero-line" id="totalLine"></p>
+        <p class="hero-sub" id="heroSub"></p>
+      </section>
+
+      <section class="card life" aria-label="분야별 운세">
+        <div class="row">
+          <div class="row-head">
+            <span class="row-name"><svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg>재물운</span>
+            <span id="stars-money"></span>
+          </div>
+          <p class="advice" id="advice-money"></p>
+        </div>
+        <div class="row">
+          <div class="row-head">
+            <span class="row-name"><svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg>일·직장운</span>
+            <span id="stars-work"></span>
+          </div>
+          <p class="advice" id="advice-work"></p>
+        </div>
+        <div class="row">
+          <div class="row-head">
+            <span class="row-name"><svg class="glyph" aria-hidden="true"><use href="#glyph-dumbbell"></use></svg>건강운</span>
+            <span id="stars-health"></span>
+          </div>
+          <p class="advice" id="advice-health"></p>
+        </div>
+        <div class="row">
+          <div class="row-head">
+            <span class="row-name"><svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>인연운</span>
+            <span id="stars-love"></span>
+          </div>
+          <p class="advice" id="advice-love"></p>
+        </div>
+      </section>
+
+      <section class="luck" aria-label="오늘의 행운">
+        <h2 class="sec-title">오늘의 행운</h2>
+        <div class="luck-grid">
+          <div class="luck-item">
+            <span class="luck-k">행운의 색</span>
+            <span class="luck-v"><i class="swatch" id="luckySwatch"></i><span id="luckyColor"></span></span>
+          </div>
+          <div class="luck-item">
+            <span class="luck-k">행운의 숫자</span>
+            <span class="luck-v" id="luckyNumber"></span>
+          </div>
+          <div class="luck-item">
+            <span class="luck-k">행운의 방향</span>
+            <span class="luck-v" id="luckyDir"></span>
+          </div>
+        </div>
+        <div class="luck-trip" id="luckyTrip" hidden>
+          <span class="luck-trip-k">행운의 방향대로 떠나기 좋은 여행지</span>
+          <strong class="luck-trip-v" id="luckyTripPlace"></strong>
+          <span class="luck-trip-n" id="luckyTripNote"></span>
+          <a class="luck-hotel" data-hotel="서쪽" href="https://athog.me/t8hh7hw785" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_susung.jpg" alt="호텔 수성 건물과 야외 수영장 전경">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">호텔 수성</strong>
+              <span class="luck-hotel-n">수성못 바로 앞, 호수를 바라보는 숙소</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="동쪽" href="https://athog.me/t8hh7h0245" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_dong.jpg" alt="한옥 건물들과 연꽃 핀 연못이 있는 고택 전경">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">영천 귀애고택</strong>
+              <span class="luck-hotel-n">100년 넘은 한옥 고택, 연못 있는 조용한 숙소</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="남쪽" href="https://athog.me/t8hh7h1iko" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_nam.jpg" alt="강이 내려다보이는 테라스 라운지">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">아리나 호텔</strong>
+              <span class="luck-hotel-n">밀양강변 호텔, 사우나와 테라스가 있는 곳</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="북쪽" href="https://athog.me/t8hh7h1ikp" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_buk.jpg" alt="밤에 조명이 켜진 팔공 에밀리아 호텔 건물">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">대구 팔공 에밀리아 호텔</strong>
+              <span class="luck-hotel-n">팔공산 산속, 동화사 가까운 호텔</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="동남쪽" href="https://athog.me/t8hh7iaaxm" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_dongnam.jpg" alt="목탑 옆에 자리한 더케이호텔 경주 전경">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">더케이호텔 경주</strong>
+              <span class="luck-hotel-n">보문단지 안, 온천과 수영장을 갖춘 4성급 호텔</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="동북쪽" href="https://athog.me/t8hh7iaaxn" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_dongbuk.jpg" alt="글램핑 숙소와 긴 야외 수영장">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">영천 아우노 펠리스</strong>
+              <span class="luck-hotel-n">영천 시내, 수영장 있는 리조트형 숙소</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="서남쪽" href="https://athog.me/t8hh7iaing" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_seonam.jpg" alt="HOTEL ELYSIA 입구와 건물 외관">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">엘리시아 호텔</strong>
+              <span class="luck-hotel-n">사우나·조식 있는 호텔, 비슬산까지 차로 20분 안팎</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <a class="luck-hotel" data-hotel="서북쪽" href="https://athog.me/t8hh7iax2s" target="_blank" rel="noopener sponsored" hidden>
+            <img class="luck-hotel-img" src="hotel_seobuk.jpg" alt="ELDIS REGENT 간판이 있는 고층 호텔 외관">
+            <span class="luck-hotel-t">
+              <span class="luck-hotel-k">여기서 묵기 좋은 숙소</span>
+              <strong class="luck-hotel-v">엘디스 리젠트 호텔</strong>
+              <span class="luck-hotel-n">서문시장 도보권, 중구 4성급 호텔</span>
+            </span>
+            <span class="luck-hotel-go">보기</span>
+          </a>
+          <span class="luck-hotel-disc" id="luckyHotelDisc" hidden>아고다 제휴 링크예요. 예약하시면 수수료를 받을 수 있어요.</span>
+        </div>
+      </section>
+
+    </section>
+
+    <section class="shop-col" aria-label="오늘의 추천 아이템">
+      <div class="shop-head">
+        <h2 class="sec-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg><span id="shopTitle">오늘의 추천 아이템</span></h2>
+        <p class="theme-title" id="themeTitle"></p>
+        <p class="theme-desc" id="themeDesc"></p>
+      </div>
+      <p class="notice" id="shopNotice" hidden></p>
+      <div class="items" id="items"></div>
+      <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div id="buyPool" hidden>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7750712573&amp;itemId=24809428691&amp;vendorItemId=93474975378&amp;traceid=V0-153-c56ca6a9ff5e7c3c&amp;clickBeacon=a341ffb0-0111-11f2-b0c0-c26662c23f62%7E3&amp;requestid=20261226184926617129537635&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7750712573&amp;itemId=24809428691&amp;vendorItemId=93474975378&amp;traceid=V0-153-c56ca6a9ff5e7c3c&amp;clickBeacon=a341ffb0-0111-11f2-b0c0-c26662c23f62%7E3&amp;requestid=20261226184926617129537635&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9875274851&amp;itemId=29585306316&amp;vendorItemId=96473175471&amp;traceid=V0-153-5b764d1d8c35e681&amp;requestid=20261226184926617129537635&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9875274851&amp;itemId=29585306316&amp;vendorItemId=96473175471&amp;traceid=V0-153-5b764d1d8c35e681&amp;requestid=20261226184926617129537635&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7324746853&amp;itemId=18793701943&amp;vendorItemId=85924712411&amp;traceid=V0-153-a34a0186ab5b674b&amp;requestid=20261226184927040123081949&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7324746853&amp;itemId=18793701943&amp;vendorItemId=85924712411&amp;traceid=V0-153-a34a0186ab5b674b&amp;requestid=20261226184927040123081949&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9777181919&amp;itemId=25134509520&amp;vendorItemId=92133571462&amp;traceid=V0-153-e2215eb69da87d2b&amp;requestid=20261226184927040123081949&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9777181919&amp;itemId=25134509520&amp;vendorItemId=92133571462&amp;traceid=V0-153-e2215eb69da87d2b&amp;requestid=20261226184927040123081949&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9858091699&amp;itemId=29526398892&amp;vendorItemId=96432894733&amp;traceid=V0-153-680fe599b8d17e66&amp;clickBeacon=a3b16350-0111-11f2-91ca-1ad17a704264%7E3&amp;requestid=20261226184927366178999206&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9858091699&amp;itemId=29526398892&amp;vendorItemId=96432894733&amp;traceid=V0-153-680fe599b8d17e66&amp;clickBeacon=a3b16350-0111-11f2-91ca-1ad17a704264%7E3&amp;requestid=20261226184927366178999206&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9858091699&amp;itemId=29526398889&amp;vendorItemId=96432894729&amp;traceid=V0-153-680fe599b8d17e66&amp;requestid=20261226184927366178999206&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9858091699&amp;itemId=29526398889&amp;vendorItemId=96432894729&amp;traceid=V0-153-680fe599b8d17e66&amp;requestid=20261226184927366178999206&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9718860732&amp;itemId=29083423742&amp;vendorItemId=91220836039&amp;traceid=V0-153-8257ce5d525a5d0c&amp;clickBeacon=a40835e0-0111-11f2-a3a9-f39c3f70b40b%7E3&amp;requestid=20261226184927916129537976&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9718860732&amp;itemId=29083423742&amp;vendorItemId=91220836039&amp;traceid=V0-153-8257ce5d525a5d0c&amp;clickBeacon=a40835e0-0111-11f2-a3a9-f39c3f70b40b%7E3&amp;requestid=20261226184927916129537976&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8411451136&amp;itemId=24320950361&amp;vendorItemId=91379274888&amp;traceid=V0-153-f2012dfc285bec11&amp;requestid=20261226184927916129537976&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8411451136&amp;itemId=24320950361&amp;vendorItemId=91379274888&amp;traceid=V0-153-f2012dfc285bec11&amp;requestid=20261226184927916129537976&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=4387687&amp;itemId=20725683&amp;vendorItemId=96472721132&amp;traceid=V0-153-c9ff356bd0f7d577&amp;requestid=20261226184928292076573751&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=4387687&amp;itemId=20725683&amp;vendorItemId=96472721132&amp;traceid=V0-153-c9ff356bd0f7d577&amp;requestid=20261226184928292076573751&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7827663775&amp;itemId=21280920728&amp;vendorItemId=88849074849&amp;traceid=V0-153-85af33960e4a11cd&amp;requestid=20261226184928292076573751&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7827663775&amp;itemId=21280920728&amp;vendorItemId=88849074849&amp;traceid=V0-153-85af33960e4a11cd&amp;requestid=20261226184928292076573751&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9813120310&amp;itemId=29024212973&amp;vendorItemId=95951831287&amp;traceid=V0-153-45a4013b9513a555&amp;clickBeacon=a47acdd0-0111-11f2-8fc4-79b98b9b81cf%7E3&amp;requestid=20261226184928674203953709&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9813120310&amp;itemId=29024212973&amp;vendorItemId=95951831287&amp;traceid=V0-153-45a4013b9513a555&amp;clickBeacon=a47acdd0-0111-11f2-8fc4-79b98b9b81cf%7E3&amp;requestid=20261226184928674203953709&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7650136072&amp;itemId=20352885066&amp;vendorItemId=91471872453&amp;traceid=V0-153-29a66c4743b6328f&amp;requestid=20261226184928674203953709&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7650136072&amp;itemId=20352885066&amp;vendorItemId=91471872453&amp;traceid=V0-153-29a66c4743b6328f&amp;requestid=20261226184928674203953709&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi1mwOmCO" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7614381087&amp;itemId=20173806784&amp;vendorItemId=87501202615&amp;traceid=V0-153-5ef91c004093899f&amp;clickBeacon=a4d549e0-0111-11f2-bf08-b12e5302b704%7E3&amp;requestid=20261226184929232029265094&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi1t2wgMK" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9798354664&amp;itemId=29339520478&amp;vendorItemId=96283154422&amp;traceid=V0-153-bc322dfaa7bf1605&amp;requestid=20261226184929232029265094&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9795463342&amp;itemId=29329622911&amp;vendorItemId=96243800539&amp;traceid=V0-153-ffa11b35978612a1&amp;requestid=20261226184929623175002008&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9795463342&amp;itemId=29329622911&amp;vendorItemId=96243800539&amp;traceid=V0-153-ffa11b35978612a1&amp;requestid=20261226184929623175002008&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9775260753&amp;itemId=29261993339&amp;vendorItemId=96179728975&amp;traceid=V0-153-2835040300f1d7dc&amp;requestid=20261226184929623175002008&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9775260753&amp;itemId=29261993339&amp;vendorItemId=96179728975&amp;traceid=V0-153-2835040300f1d7dc&amp;requestid=20261226184929623175002008&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9174367269&amp;itemId=27043683687&amp;vendorItemId=94012120884&amp;traceid=V0-153-f56de40330d61f81&amp;clickBeacon=a544ad80-0111-11f2-9e76-8a83678ffca2%7E3&amp;requestid=20261226184929993248304409&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9174367269&amp;itemId=27043683687&amp;vendorItemId=94012120884&amp;traceid=V0-153-f56de40330d61f81&amp;clickBeacon=a544ad80-0111-11f2-9e76-8a83678ffca2%7E3&amp;requestid=20261226184929993248304409&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9886036565&amp;itemId=29620519251&amp;vendorItemId=96522171342&amp;traceid=V0-153-fa4e48738b82c023&amp;requestid=20261226184929993248304409&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9886036565&amp;itemId=29620519251&amp;vendorItemId=96522171342&amp;traceid=V0-153-fa4e48738b82c023&amp;requestid=20261226184929993248304409&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8779962500&amp;itemId=25545570993&amp;vendorItemId=92537084185&amp;traceid=V0-153-d1069438a1ebf39f&amp;clickBeacon=a7449c30-0111-11f2-844c-22f19b016928%7E3&amp;requestid=20261226184933290010797832&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8779962500&amp;itemId=25545570993&amp;vendorItemId=92537084185&amp;traceid=V0-153-d1069438a1ebf39f&amp;clickBeacon=a7449c30-0111-11f2-844c-22f19b016928%7E3&amp;requestid=20261226184933290010797832&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8350060177&amp;itemId=29106572012&amp;vendorItemId=91807780310&amp;traceid=V0-153-54bcbb7acd386590&amp;requestid=20261226184933290010797832&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8350060177&amp;itemId=29106572012&amp;vendorItemId=91807780310&amp;traceid=V0-153-54bcbb7acd386590&amp;requestid=20261226184933290010797832&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9728484125&amp;itemId=29112460171&amp;vendorItemId=96339311900&amp;traceid=V0-153-9ffdb65dbba6013d&amp;clickBeacon=a7824170-0111-11f2-afa5-492acf1c0585%7E3&amp;requestid=20261226184933754325682864&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9728484125&amp;itemId=29112460171&amp;vendorItemId=96339311900&amp;traceid=V0-153-9ffdb65dbba6013d&amp;clickBeacon=a7824170-0111-11f2-afa5-492acf1c0585%7E3&amp;requestid=20261226184933754325682864&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi14D050u" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9510265857&amp;itemId=28340091996&amp;vendorItemId=96452399925&amp;traceid=V0-153-a2b3e8b64eef3bb2&amp;requestid=20261226184933754325682864&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8207134862&amp;itemId=29132460953&amp;vendorItemId=95877908544&amp;traceid=V0-153-794672d48d8ffd5e&amp;clickBeacon=a7b9cc30-0111-11f2-bf67-0ef37cbc358a%7E3&amp;requestid=20261226184934122123083456&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8207134862&amp;itemId=29132460953&amp;vendorItemId=95877908544&amp;traceid=V0-153-794672d48d8ffd5e&amp;clickBeacon=a7b9cc30-0111-11f2-bf67-0ef37cbc358a%7E3&amp;requestid=20261226184934122123083456&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9673444790&amp;itemId=28923763879&amp;vendorItemId=95855376500&amp;traceid=V0-153-5dc2be275bbcafb5&amp;requestid=20261226184934122123083456&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9673444790&amp;itemId=28923763879&amp;vendorItemId=95855376500&amp;traceid=V0-153-5dc2be275bbcafb5&amp;requestid=20261226184934122123083456&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9807978064&amp;itemId=29371908459&amp;vendorItemId=96284014320&amp;traceid=V0-153-f61b09d654815934&amp;clickBeacon=a80d4360-0111-11f2-8f77-d4c5fde1fb8f%7E3&amp;requestid=20261226184934680274224420&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9807978064&amp;itemId=29371908459&amp;vendorItemId=96284014320&amp;traceid=V0-153-f61b09d654815934&amp;clickBeacon=a80d4360-0111-11f2-8f77-d4c5fde1fb8f%7E3&amp;requestid=20261226184934680274224420&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9141607930&amp;itemId=26909350484&amp;vendorItemId=94055114561&amp;traceid=V0-153-419b525fee3ab5c3&amp;requestid=20261226184934680274224420&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9141607930&amp;itemId=26909350484&amp;vendorItemId=94055114561&amp;traceid=V0-153-419b525fee3ab5c3&amp;requestid=20261226184934680274224420&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNiZDkoLYa" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=4501290760&amp;itemId=29333725422&amp;vendorItemId=72714917849&amp;traceid=V0-153-94218d5f516c2049&amp;clickBeacon=a84eb930-0111-11f2-9711-bd46bca578b7%7E3&amp;requestid=20261226184935088269040235&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNiZKN7udE" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9184068664&amp;itemId=27088571770&amp;vendorItemId=94056799767&amp;traceid=V0-153-93145b80e8b34b51&amp;requestid=20261226184935088269040235&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9847491893&amp;itemId=29497912509&amp;vendorItemId=96405509768&amp;traceid=V0-153-b6ca3072fb8dbf1f&amp;clickBeacon=a88580a0-0111-11f2-a0b3-5617794ef8e6%7E3&amp;requestid=20261226184935455081304730&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9847491893&amp;itemId=29497912509&amp;vendorItemId=96405509768&amp;traceid=V0-153-b6ca3072fb8dbf1f&amp;clickBeacon=a88580a0-0111-11f2-a0b3-5617794ef8e6%7E3&amp;requestid=20261226184935455081304730&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6760966182&amp;itemId=15844756942&amp;vendorItemId=83055713096&amp;traceid=V0-153-b89bfd01ad7ec4ba&amp;requestid=20261226184935455081304730&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6760966182&amp;itemId=15844756942&amp;vendorItemId=83055713096&amp;traceid=V0-153-b89bfd01ad7ec4ba&amp;requestid=20261226184935455081304730&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9563042471&amp;itemId=28538612231&amp;vendorItemId=95483506951&amp;traceid=V0-153-4df33329013d8bcf&amp;clickBeacon=a8ea0ed0-0111-11f2-ba03-c78dae31d42f%7E3&amp;requestid=20261226184936052216276733&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9563042471&amp;itemId=28538612231&amp;vendorItemId=95483506951&amp;traceid=V0-153-4df33329013d8bcf&amp;clickBeacon=a8ea0ed0-0111-11f2-ba03-c78dae31d42f%7E3&amp;requestid=20261226184936052216276733&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9003309956&amp;itemId=26383826421&amp;vendorItemId=92839032047&amp;traceid=V0-153-7ca882f274d43def&amp;requestid=20261226184936052216276733&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9003309956&amp;itemId=26383826421&amp;vendorItemId=92839032047&amp;traceid=V0-153-7ca882f274d43def&amp;requestid=20261226184936052216276733&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNiZTOyjmu" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8525671118&amp;itemId=24684684524&amp;vendorItemId=91509764197&amp;traceid=V0-153-df25cab4d3f838ef&amp;clickBeacon=a92fca60-0111-11f2-a73a-2bba667f4c7d%7E3&amp;requestid=20261226184936472129925439&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNiZ1p12pE" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9398115429&amp;itemId=27913653589&amp;vendorItemId=94863182558&amp;traceid=V0-153-a1c45194976a4c6a&amp;requestid=20261226184936472129925439&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9408997274&amp;itemId=27955228803&amp;vendorItemId=94858600239&amp;traceid=V0-153-22a96d975222c658&amp;clickBeacon=a964bd10-0111-11f2-9331-25bc557a4102%7E3&amp;requestid=20261226184936927308078569&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9408997274&amp;itemId=27955228803&amp;vendorItemId=94858600239&amp;traceid=V0-153-22a96d975222c658&amp;clickBeacon=a964bd10-0111-11f2-9331-25bc557a4102%7E3&amp;requestid=20261226184936927308078569&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9545032599&amp;itemId=29382899001&amp;vendorItemId=96233670989&amp;traceid=V0-153-7eb3a55638871dcf&amp;requestid=20261226184936927308078569&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9545032599&amp;itemId=29382899001&amp;vendorItemId=96233670989&amp;traceid=V0-153-7eb3a55638871dcf&amp;requestid=20261226184936927308078569&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9254050635&amp;itemId=27373934264&amp;vendorItemId=94925565733&amp;traceid=V0-153-9c7a62bb19c6fe0e&amp;clickBeacon=ab791e20-0111-11f2-ae19-374fe841d84c%7E3&amp;requestid=20261226184940383321367071&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9254050635&amp;itemId=27373934264&amp;vendorItemId=94925565733&amp;traceid=V0-153-9c7a62bb19c6fe0e&amp;clickBeacon=ab791e20-0111-11f2-ae19-374fe841d84c%7E3&amp;requestid=20261226184940383321367071&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6778039452&amp;itemId=15931743640&amp;vendorItemId=83138805962&amp;traceid=V0-153-be7447e59c9bef47&amp;requestid=20261226184940383321367071&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6778039452&amp;itemId=15931743640&amp;vendorItemId=83138805962&amp;traceid=V0-153-be7447e59c9bef47&amp;requestid=20261226184940383321367071&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi2VdGHts" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6512121344&amp;itemId=14388318832&amp;vendorItemId=86839579257&amp;traceid=V0-153-6c1f343618a28fb2&amp;clickBeacon=abb87110-0111-11f2-99e9-944a0b87bf32%7E3&amp;requestid=20261226184940843204059549&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi1XcbJnw" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7607671823&amp;itemId=20140660108&amp;vendorItemId=72816188717&amp;traceid=V0-153-73a34a2e7fbe98d2&amp;requestid=20261226184940843204059549&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9520135192&amp;itemId=27636191153&amp;vendorItemId=94994324257&amp;traceid=V0-153-9fe33ca440549c68&amp;clickBeacon=abec5250-0111-11f2-816f-b21d992ec344%7E3&amp;requestid=20261226184941180167904580&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9520135192&amp;itemId=27636191153&amp;vendorItemId=94994324257&amp;traceid=V0-153-9fe33ca440549c68&amp;clickBeacon=abec5250-0111-11f2-816f-b21d992ec344%7E3&amp;requestid=20261226184941180167904580&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9795766456&amp;itemId=29330771723&amp;vendorItemId=96244886672&amp;traceid=V0-153-6919327e01997b80&amp;requestid=20261226184941180167904580&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9795766456&amp;itemId=29330771723&amp;vendorItemId=96244886672&amp;traceid=V0-153-6919327e01997b80&amp;requestid=20261226184941180167904580&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9816417448&amp;itemId=29399831199&amp;vendorItemId=96310667450&amp;traceid=V0-153-03c1293f436e77da&amp;requestid=20261226184941717081305979&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9816417448&amp;itemId=29399831199&amp;vendorItemId=96310667450&amp;traceid=V0-153-03c1293f436e77da&amp;requestid=20261226184941717081305979&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7017878810&amp;itemId=17270745406&amp;vendorItemId=84441883922&amp;traceid=V0-153-cb947933a2996c61&amp;requestid=20261226184941717081305979&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7017878810&amp;itemId=17270745406&amp;vendorItemId=84441883922&amp;traceid=V0-153-cb947933a2996c61&amp;requestid=20261226184941717081305979&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7746926863&amp;itemId=11821355274&amp;vendorItemId=95822045412&amp;traceid=V0-153-0b49b2713bdd717b&amp;clickBeacon=ac83d760-0111-11f2-b6c4-431e197d0d2e%7E3&amp;requestid=20261226184942128311902713&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7746926863&amp;itemId=11821355274&amp;vendorItemId=95822045412&amp;traceid=V0-153-0b49b2713bdd717b&amp;clickBeacon=ac83d760-0111-11f2-b6c4-431e197d0d2e%7E3&amp;requestid=20261226184942128311902713&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNiZRh3uo0" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8999956513&amp;itemId=26384970939&amp;vendorItemId=95921682746&amp;traceid=V0-153-140b82dd2bf8c561&amp;requestid=20261226184942128311902713&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=2079762161&amp;itemId=3533159378&amp;vendorItemId=71810321176&amp;traceid=V0-153-8a6962a86812056a&amp;clickBeacon=acbaecf0-0111-11f2-b1c8-295563731d5a%7E3&amp;requestid=20261226184942506037998218&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=2079762161&amp;itemId=3533159378&amp;vendorItemId=71810321176&amp;traceid=V0-153-8a6962a86812056a&amp;clickBeacon=acbaecf0-0111-11f2-b1c8-295563731d5a%7E3&amp;requestid=20261226184942506037998218&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8773738461&amp;itemId=25522709492&amp;vendorItemId=92514542357&amp;traceid=V0-153-0f86d372ef79f239&amp;requestid=20261226184942506037998218&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8773738461&amp;itemId=25522709492&amp;vendorItemId=92514542357&amp;traceid=V0-153-0f86d372ef79f239&amp;requestid=20261226184942506037998218&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi2p6WGtM" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9853047697&amp;itemId=29512972159&amp;vendorItemId=96419978738&amp;traceid=V0-153-1bc5058ff62fda62&amp;requestid=20261226184943121137523107&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi2x4y7FY" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9706027875&amp;itemId=29037589019&amp;vendorItemId=87731742917&amp;traceid=V0-153-1e847cc079ec1550&amp;requestid=20261226184943121137523107&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8619476577&amp;itemId=25006208098&amp;vendorItemId=92011264677&amp;traceid=V0-153-b0a89f2bfc7ee9cc&amp;requestid=20261226184943520321367812&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8619476577&amp;itemId=25006208098&amp;vendorItemId=92011264677&amp;traceid=V0-153-b0a89f2bfc7ee9cc&amp;requestid=20261226184943520321367812&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9806922665&amp;itemId=29368545746&amp;vendorItemId=96280846355&amp;traceid=V0-153-b508affa0ae824d9&amp;requestid=20261226184943520321367812&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9806922665&amp;itemId=29368545746&amp;vendorItemId=96280846355&amp;traceid=V0-153-b508affa0ae824d9&amp;requestid=20261226184943520321367812&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9831854634&amp;itemId=29448816769&amp;vendorItemId=96358142914&amp;traceid=V0-153-bf367d58d1cc4bfd&amp;clickBeacon=ad898790-0111-11f2-9d98-02e0f734d16e%7E3&amp;requestid=20261226184943862204050141&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9831854634&amp;itemId=29448816769&amp;vendorItemId=96358142914&amp;traceid=V0-153-bf367d58d1cc4bfd&amp;clickBeacon=ad898790-0111-11f2-9d98-02e0f734d16e%7E3&amp;requestid=20261226184943862204050141&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8255135660&amp;itemId=23772140529&amp;vendorItemId=90796408867&amp;traceid=V0-153-af27359cda2854e1&amp;requestid=20261226184943862204050141&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8255135660&amp;itemId=23772140529&amp;vendorItemId=90796408867&amp;traceid=V0-153-af27359cda2854e1&amp;requestid=20261226184943862204050141&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8401452983&amp;itemId=24285827757&amp;vendorItemId=91302087523&amp;traceid=V0-153-0cd44736ab8e21c6&amp;requestid=20261226184944430308070223&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8401452983&amp;itemId=24285827757&amp;vendorItemId=91302087523&amp;traceid=V0-153-0cd44736ab8e21c6&amp;requestid=20261226184944430308070223&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8618094382&amp;itemId=2612845681&amp;vendorItemId=70603939031&amp;traceid=V0-153-0fb5e82400be413d&amp;requestid=20261226184944430308070223&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8618094382&amp;itemId=2612845681&amp;vendorItemId=70603939031&amp;traceid=V0-153-0fb5e82400be413d&amp;requestid=20261226184944430308070223&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7411095382&amp;itemId=13466502453&amp;vendorItemId=76137436686&amp;traceid=V0-153-7c91845f620a27ef&amp;requestid=20261226184944808081306682&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7411095382&amp;itemId=13466502453&amp;vendorItemId=76137436686&amp;traceid=V0-153-7c91845f620a27ef&amp;requestid=20261226184944808081306682&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9582875430&amp;itemId=28605233665&amp;vendorItemId=95548775505&amp;traceid=V0-153-a43eef0219c3895b&amp;requestid=20261226184944808081306682&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9582875430&amp;itemId=28605233665&amp;vendorItemId=95548775505&amp;traceid=V0-153-a43eef0219c3895b&amp;requestid=20261226184944808081306682&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9030867126&amp;itemId=26489389779&amp;vendorItemId=93471007313&amp;traceid=V0-153-779d68169f005ca0&amp;clickBeacon=ae538e50-0111-11f2-9626-23d1a80bb429%7E3&amp;requestid=20261226184945160029268321&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9030867126&amp;itemId=26489389779&amp;vendorItemId=93471007313&amp;traceid=V0-153-779d68169f005ca0&amp;clickBeacon=ae538e50-0111-11f2-9626-23d1a80bb429%7E3&amp;requestid=20261226184945160029268321&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9705620630&amp;itemId=29036143117&amp;vendorItemId=96304312028&amp;traceid=V0-153-092e899b888e14d1&amp;requestid=20261226184945160029268321&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9705620630&amp;itemId=29036143117&amp;vendorItemId=96304312028&amp;traceid=V0-153-092e899b888e14d1&amp;requestid=20261226184945160029268321&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7633379946&amp;itemId=20264680595&amp;vendorItemId=87352017796&amp;traceid=V0-153-529b4a1bb1f3097e&amp;requestid=20261226184945777076577309&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7633379946&amp;itemId=20264680595&amp;vendorItemId=87352017796&amp;traceid=V0-153-529b4a1bb1f3097e&amp;requestid=20261226184945777076577309&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8232666053&amp;itemId=23696364514&amp;vendorItemId=90980230850&amp;traceid=V0-153-380c799232ae64c0&amp;requestid=20261226184945777076577309&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8232666053&amp;itemId=23696364514&amp;vendorItemId=90980230850&amp;traceid=V0-153-380c799232ae64c0&amp;requestid=20261226184945777076577309&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi2VdGHts" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6512121344&amp;itemId=14388318832&amp;vendorItemId=86839579257&amp;traceid=V0-153-6c1f343618a28fb2&amp;clickBeacon=aee37240-0111-11f2-af57-eb9641dbdd33%7E3&amp;requestid=20261226184946172274226768&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi1XcbJnw" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7607671823&amp;itemId=20140660108&amp;vendorItemId=72816188717&amp;traceid=V0-153-73a34a2e7fbe98d2&amp;requestid=20261226184946172274226768&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=123280377&amp;itemId=24029409523&amp;vendorItemId=78010899062&amp;traceid=V0-153-b5183743e1eafe17&amp;requestid=20261226184946491082868859&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=123280377&amp;itemId=24029409523&amp;vendorItemId=78010899062&amp;traceid=V0-153-b5183743e1eafe17&amp;requestid=20261226184946491082868859&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6590502421&amp;itemId=14869858284&amp;vendorItemId=82108764108&amp;traceid=V0-153-c10d122517e617a1&amp;requestid=20261226184946491082868859&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6590502421&amp;itemId=14869858284&amp;vendorItemId=82108764108&amp;traceid=V0-153-c10d122517e617a1&amp;requestid=20261226184946491082868859&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi3mObvie" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6768475333&amp;itemId=15884858339&amp;vendorItemId=83093240690&amp;traceid=V0-153-93435fdb136c52d4&amp;clickBeacon=b0426600-0111-11f2-8bfe-68d0f45146c5%7E3&amp;requestid=20261226184948372308070987&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi3ugRFjo" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8783930281&amp;itemId=25564468113&amp;vendorItemId=92556226130&amp;traceid=V0-153-8c30ed2eec8ac4c9&amp;requestid=20261226184948372308070987&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7428330754&amp;itemId=19949229784&amp;vendorItemId=95968766078&amp;traceid=V0-153-3ab7b5f29022f1eb&amp;clickBeacon=b08c1930-0111-11f2-a496-1ae7d1c07859%7E3&amp;requestid=20261226184948882167906229&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7428330754&amp;itemId=19949229784&amp;vendorItemId=95968766078&amp;traceid=V0-153-3ab7b5f29022f1eb&amp;clickBeacon=b08c1930-0111-11f2-a496-1ae7d1c07859%7E3&amp;requestid=20261226184948882167906229&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8940083030&amp;itemId=26142754892&amp;vendorItemId=93136832406&amp;traceid=V0-153-85e175c292a610de&amp;requestid=20261226184948882167906229&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8940083030&amp;itemId=26142754892&amp;vendorItemId=93136832406&amp;traceid=V0-153-85e175c292a610de&amp;requestid=20261226184948882167906229&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8522494304&amp;itemId=28315641297&amp;vendorItemId=94313329642&amp;traceid=V0-153-197c20bc356d2859&amp;clickBeacon=b0e81be0-0111-11f2-8b84-cb9d8307052d%7E3&amp;requestid=20261226184949513145438567&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8522494304&amp;itemId=28315641297&amp;vendorItemId=94313329642&amp;traceid=V0-153-197c20bc356d2859&amp;clickBeacon=b0e81be0-0111-11f2-8b84-cb9d8307052d%7E3&amp;requestid=20261226184949513145438567&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6643644946&amp;itemId=15196089958&amp;vendorItemId=82417240570&amp;traceid=V0-153-13c4a707b33a7921&amp;requestid=20261226184949513145438567&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6643644946&amp;itemId=15196089958&amp;vendorItemId=82417240570&amp;traceid=V0-153-13c4a707b33a7921&amp;requestid=20261226184949513145438567&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8806403339&amp;itemId=25648854803&amp;vendorItemId=92652675959&amp;traceid=V0-153-f321cf6bf3caaeea&amp;clickBeacon=b16ba3c0-0111-11f2-aa9c-04feb2beb342%7E3&amp;requestid=20261226184950367145438750&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=8806403339&amp;itemId=25648854803&amp;vendorItemId=92652675959&amp;traceid=V0-153-f321cf6bf3caaeea&amp;clickBeacon=b16ba3c0-0111-11f2-aa9c-04feb2beb342%7E3&amp;requestid=20261226184950367145438750&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9775863032&amp;itemId=29264228718&amp;vendorItemId=96181874736&amp;traceid=V0-153-550d410526bc6c64&amp;requestid=20261226184950367145438750&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9775863032&amp;itemId=29264228718&amp;vendorItemId=96181874736&amp;traceid=V0-153-550d410526bc6c64&amp;requestid=20261226184950367145438750&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi3BLhJXE" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=7442516743&amp;itemId=19356318976&amp;vendorItemId=91169595897&amp;traceid=V0-153-8def8c81950de8b8&amp;requestid=20261226184950739081307715&amp;token=31850C%7CGM&amp;pt=0&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/a/jNi3Jg5upw" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=1831898177&amp;itemId=3115822229&amp;vendorItemId=71103549420&amp;traceid=V0-153-84d067976e37dae5&amp;requestid=20261226184950739081307715&amp;token=31850C%7CGM&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9722131384&amp;itemId=29094450437&amp;vendorItemId=96019805804&amp;traceid=V0-153-e21bbbe2bf6fe092&amp;clickBeacon=b1d70fc0-0111-11f2-99a9-f6d96095d4b0%7E3&amp;requestid=20261226184951071155013000&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=9722131384&amp;itemId=29094450437&amp;vendorItemId=96019805804&amp;traceid=V0-153-e21bbbe2bf6fe092&amp;clickBeacon=b1d70fc0-0111-11f2-99a9-f6d96095d4b0%7E3&amp;requestid=20261226184951071155013000&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1">쿠팡에서 보기</a>
+        <a class="buy" href="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6593263399&amp;itemId=14886480008&amp;vendorItemId=82125341190&amp;traceid=V0-153-17c235ae9d68f990&amp;requestid=20261226184951071155013000&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2" data-k="https://link.coupang.com/re/AFFSDP?lptag=AF7327542&amp;pageKey=6593263399&amp;itemId=14886480008&amp;vendorItemId=82125341190&amp;traceid=V0-153-17c235ae9d68f990&amp;requestid=20261226184951071155013000&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=2">쿠팡에서 보기</a>
+      </div>
+      <p class="disclosure">파트너스 활동의 일환으로 수수료를 받을 수 있어요.</p>
+    </section>
+  </div>
+
+  <p class="foot">운세는 재미로 보는 오늘의 기분이에요 · 날짜와 생일로 매일 새로 계산돼요</p>
+</main>
+
+<script src="snapshot.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var BIRTH_KEY = 'birth_date';
+
+  // ---- 만세력에 쓰는 기본 표 (양력 날짜 기준의 간단 계산) ----
+  var STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var STEMS_H = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var BRANCHES_H = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+  var STEM_ELEM = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]; // 목 화 토 금 수
+  var ELEM_NAME = ['목', '화', '토', '금', '수'];
+  var ELEM_H = ['木', '火', '土', '金', '水'];
+  var WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+  var COLORS = [
+    { name: '하늘색', hex: '#7CC4F2' },
+    { name: '벚꽃 핑크', hex: '#F4A6B8' },
+    { name: '민트', hex: '#7FD6B4' },
+    { name: '라벤더', hex: '#B7A6F5' },
+    { name: '살구색', hex: '#F6B286' },
+    { name: '연두', hex: '#B8D88A' },
+    { name: '크림 화이트', hex: '#F1E7CF' },
+    { name: '코발트 블루', hex: '#4E7BE3' },
+    { name: '버건디', hex: '#A33E58' },
+    { name: '카멜 브라운', hex: '#B2875B' },
+    { name: '실버 그레이', hex: '#B9C0C8' },
+    { name: '골드 옐로', hex: '#E9C15B' }
+  ];
+  var DIRECTIONS = ['동쪽', '서쪽', '남쪽', '북쪽', '동남쪽', '동북쪽', '서남쪽', '서북쪽'];
+  // 행운의 방향별로 하나씩 추천하는 나들이 여행지
+  var TRIP_BY_DIR = {
+    '동쪽':    { place: '영천 은해사', note: '아늑한 산사의 숲길을 천천히 걷기 좋아요.' },
+    '서쪽':    { place: '대구 수성못', note: '물가를 따라 한 바퀴 돌기 좋은 도심 산책길이에요.' },
+    '남쪽':    { place: '밀양 영남루', note: '강 위에 걸린 오래된 누각, 바람이 시원해요.' },
+    '북쪽':    { place: '팔공산 동화사', note: '한 시간 남짓이면 닿는 큰절, 오르막도 편해요.' },
+    '동남쪽':  { place: '경주 보문호', note: '호수 바람 맞으며 반나절 보내기 좋아요.' },
+    '동북쪽':  { place: '영천 보현산 천문과학관', note: '해와 달, 별 이야기를 가까이서 볼 수 있어요.' },
+    '서남쪽':  { place: '달성 비슬산 자연휴양림', note: '울창한 숲길 산책으로 하루를 보내기 좋아요.' },
+    '서북쪽':  { place: '대구 서문시장', note: '먹거리 구경하며 시장 한 바퀴 어때요.' }
+  };
+
+  // ---- 운세 문구 풀 (날짜·생일 해시로 골라 매일 달라진다) ----
+  var TOTAL_HIGH = [
+    '작은 정리 하나가 큰 기회를 불러오는 날이에요.',
+    '오늘의 흐름이 내 편이에요. 미뤄 둔 일 하나를 꺼내 보세요.',
+    '먼저 건넨 인사가 좋은 소식으로 돌아와요.',
+    '망설이던 그 일, 오늘은 시작해도 좋아요.',
+    '기분 좋은 우연이 찾아오기 쉬운 날이에요.',
+    '평소보다 말이 잘 통하는 날, 중요한 대화는 오늘 해 보세요.',
+    '작은 성과가 쌓여 자신감이 올라가는 날이에요.',
+    '주변의 도움이 자연스럽게 들어오는 날이에요.',
+    '발걸음이 가벼워지는 날, 나가서 바람 한 번 쐬어 보세요.',
+    '오늘 들인 노력이 생각보다 빨리 결실을 맺어요.',
+    '기다리던 연락이 반가운 소식을 들고 올 수 있어요.',
+    '한 가지 일이 잘 풀리면 그 기세로 다음 일도 풀려요.'
+  ];
+  var TOTAL_MID = [
+    '무난한 흐름 속에 작은 기회가 숨어 있어요.',
+    '평소대로만 해도 충분한 날이에요. 욕심은 조금만 내려놓아요.',
+    '조용히 흐름을 살피면 답이 보이는 날이에요.',
+    '한 박자 쉬어 가면 더 잘 풀리는 날이에요.',
+    '작은 일 하나를 끝내면 하루가 산뜻해져요.',
+    '기분 전환 한 번이 운을 올려 주는 날이에요.',
+    '할 일 목록을 정리하면 마음이 한결 가벼워져요.',
+    '서두르지 않으면 필요한 것을 다 챙기는 날이에요.',
+    '오늘은 받기보다 나누는 쪽이 기분 좋은 날이에요.',
+    '한 가지에 집중하면 생각보다 좋은 결과가 나와요.',
+    '작은 약속을 지키면 신뢰가 쌓이는 날이에요.',
+    '날씨처럼 기분도 가볍게, 흐름에 맡겨 보세요.'
+  ];
+  var TOTAL_LOW = [
+    '조금 느긋하게 가는 게 이로운 날이에요.',
+    '무리한 결정은 내일로 미뤄 두세요. 오늘은 쉬어 가도 괜찮아요.',
+    '평소보다 한 박자 천천히 움직이면 실수가 줄어요.',
+    '기대를 조금 낮추면 오히려 편안한 하루가 돼요.',
+    '작은 일에 화가 날 수 있어요. 한 번 숨 고르고 말해 보세요.',
+    '지갑이 열리기 쉬운 날이니 필요한 것만 사요.',
+    '오늘은 새로 시작하기보다 마무리에 힘을 주세요.',
+    '피곤이 먼저 쌓이는 날, 일찍 쉬는 게 최고의 선택이에요.',
+    '말 한마디를 고르면 하루가 편해지는 날이에요.',
+    '잘 안 풀리면 잠깐 멈추고 차 한 잔 드세요.'
+  ];
+  var CATS = [
+    { key: 'money', name: '재물운', glyph: 'wallet', pool: [
+      '작은 지출 하나를 참으면 저녁이 한결 가벼워져요.',
+      '장바구니에 담기 전에 하루만 더 생각해 보세요.',
+      '알뜰한 선택이 통장에 여유를 만들어요.',
+      '오늘은 큰 지출보다 소소한 절약이 이득이에요.',
+      '생각지 못한 작은 수입이 생길 수 있어요.',
+      '구독 서비스 한 가지를 점검해 보기 좋은 날이에요.',
+      '충동구매만 피하면 돈이 잘 새지 않아요.',
+      '가격을 비교하고 사면 좋은 물건을 만나요.',
+      '오늘 쓴 돈은 기록해 두면 내일 도움이 돼요.',
+      '아껴 둔 돈을 꺼낼 만한 쓸모 있는 지출이 있어요.',
+      '선물이나 식대 지출이 조금 늘 수 있어요. 예산 안에서 해요.',
+      '작은 부수입 아이디어가 떠오르니 메모해 두세요.',
+      '계좌를 한 번 들여다보면 새는 돈을 찾아요.',
+      '비싼 것보다 오래 쓰는 좋은 것을 고르는 날이에요.',
+      '오늘은 돈보다 시간이 더 아까워요. 일은 간단히 끝내요.',
+      '이모저모 계산해 보면 수지가 맞는 선택을 해요.'
+    ]},
+    { key: 'work', name: '일·직장운', glyph: 'briefcase', pool: [
+      '미뤄 둔 일 하나를 먼저 처리하면 하루가 잘 풀려요.',
+      '동료에게 먼저 물어보면 일이 더 빨리 풀려요.',
+      '꼼꼼히 한 번 더 확인하면 실수를 막아요.',
+      '중요한 보고는 짧고 분명하게 해 보세요.',
+      '집중이 잘 되는 날, 어려운 일을 앞에 두세요.',
+      '작은 도움을 건네면 신뢰가 쌓여요.',
+      '일정을 정리하면 빈틈이 보여요.',
+      '새로운 방법을 시도하기 좋은 날이에요.',
+      '서두르지 않고 순서대로 하면 다 해내요.',
+      '회의에서는 한 가지만 꼭 말하고 나오세요.',
+      '상사와의 대화는 솔직하되 차분하게 하세요.',
+      '처음 해 보는 업무도 차근차근 하면 잘 돼요.',
+      '마감을 앞두고 있다면 오전에 하나 끝내 두세요.',
+      '칭찬 한마디가 팀 분위기를 밝게 만들어요.',
+      '메모해 둔 것을 정리하면 생각이 맑아져요.',
+      '오늘의 수고는 기록으로 남겨 두면 다음에 빛을 봐요.'
+    ]},
+    { key: 'health', name: '건강운', glyph: 'dumbbell', pool: [
+      '한 시간에 한 번은 일어나 어깨를 크게 돌려 주세요.',
+      '목과 어깨를 따뜻하게 해 주면 한결 편해져요.',
+      '물 한 잔을 자주 마시면 피로가 덜 쌓여요.',
+      '점심 뒤 10분 산책이 오후 컨디션을 살려요.',
+      '허리를 곧게 펴고 앉는 것만으로도 부담이 줄어요.',
+      '오늘은 평소보다 일찍 잠자리에 들어 보세요.',
+      '어깨가 뻐근하면 스트레칭 3분이 좋은 약이에요.',
+      '따뜻한 차 한 잔이 몸을 부드럽게 깨워요.',
+      '무거운 짐은 나눠 들어 허리를 지켜 주세요.',
+      '몸이 보내는 신호를 한 번쯤 살펴보세요.',
+      '눈을 자주 감고 쉬게 하면 피로가 풀려요.',
+      '오늘은 기름진 음식보다 담백하게 먹어 보세요.',
+      '따뜻한 물로 목욕하면 밤잠이 깊어져요.',
+      '커피는 오후 늦게는 줄이면 잠이 잘 와요.',
+      '가볍게 기지개를 켜면 하루가 상쾌해져요.',
+      '체력을 아끼고 싶다면 오늘은 큰 무리는 피하세요.'
+    ]},
+    { key: 'love', name: '인연운', glyph: 'heart', pool: [
+      '먼저 건넨 안부 한마디가 마음을 이어 줘요.',
+      '가까운 사람에게 고마운 마음을 짧게 전해 보세요.',
+      '오늘은 듣는 쪽이 더 매력적인 날이에요.',
+      '오랜만에 연락해 볼 만한 사람이 떠올라요.',
+      '솔직한 마음이 통하는 날, 작은 말이라도 꺼내 보세요.',
+      '서운했던 일이 있다면 차분히 이야기해 보세요.',
+      '웃는 얼굴이 좋은 인연을 끌어당겨요.',
+      '새로운 사람과의 만남이 가볍게 시작될 수 있어요.',
+      '함께 먹는 한 끼가 사이를 더 가깝게 해요.',
+      '상대의 말을 끝까지 들어주면 호감이 올라가요.',
+      '오늘은 기대보다 한 걸음 가까이 다가가도 좋아요.',
+      '작은 선물 한 가지가 마음을 전해 줘요.',
+      '연락을 기다리기보다 가볍게 먼저 보내 보세요.',
+      '약속 시간을 지키는 것이 최고의 매력이에요.',
+      '혼자 있는 시간도 충전이 되는 날이에요.',
+      '칭찬 한마디가 누군가의 하루를 밝혀요.'
+    ]}
+  ];
+
+  // ---- 해시와 난수 (날짜+생일 → 언제 계산해도 같은 결과) ----
+  function hash32(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rngFor(parts) {
+    return mulberry32(hash32(parts.join('|')));
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+  // 양력 날짜의 일진(60갑자) 번호. 2000-01-01 = 무오(54) 기준으로 검증한 공식.
+  function dayPillarIndex(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    var jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy
+      + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+    return ((jdn + 49) % 60 + 60) % 60;
+  }
+
+  // 오늘의 기운(천간 오행)과 태어난 날 기운의 관계
+  function elementRelation(today, birth) {
+    if (today === birth) return { adj: 0.20, text: '같은 기운이 모여 힘이 나는 날' };
+    if ((today + 1) % 5 === birth) return { adj: 0.35, text: '오늘 기운이 나를 키워 주는 날' };
+    if ((birth + 1) % 5 === today) return { adj: 0.12, text: '내 기운이 밖으로 뻗는 날' };
+    if ((today + 2) % 5 === birth) return { adj: -0.45, text: '기운이 부딪히니 서두르지 않는 게 좋은 날' };
+    return { adj: -0.12, text: '내가 흐름을 쥐고 가는 날' };
+  }
+
+  function kstParts(dt) {
+    var t = new Date(dt.getTime() + 9 * 3600 * 1000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+  function dateKeyOf(t) { return t.y + '-' + pad2(t.m) + '-' + pad2(t.d); }
+
+  // 어제와 똑같은 문장·색·숫자가 이어서 나오지 않게, 날짜 순서대로 선택값을 이어 계산한다.
+  // (같은 날·같은 생일이면 언제 계산해도 같은 결과)
+  var chainMemo = {};
+  function chainIndex(day, birthStr, kind, len) {
+    var target = dateKeyOf(day);
+    var cacheKey = birthStr + '|' + kind + '|' + len;
+    var memo = chainMemo[cacheKey];
+    if (!memo) {
+      memo = chainMemo[cacheKey] = {
+        keys: [], vals: [],
+        lastMs: Date.UTC(2020, 0, 1) - 86400000,
+        prev: -1
+      };
+    }
+    var endMs = Date.UTC(day.y, day.m - 1, day.d);
+    var cursor = memo.lastMs + 86400000;
+    while (cursor <= endMs) {
+      var cd = new Date(cursor);
+      var key = cd.getUTCFullYear() + '-' + pad2(cd.getUTCMonth() + 1) + '-' + pad2(cd.getUTCDate());
+      var r = Math.floor(rngFor([key, birthStr, kind])() * len);
+      if (r === memo.prev) r = (r + 1) % len;
+      memo.keys.push(key);
+      memo.vals.push(r);
+      memo.prev = r;
+      memo.lastMs = cursor;
+      cursor += 86400000;
+    }
+    var at = memo.keys.indexOf(target);
+    if (at >= 0) return memo.vals[at];
+    return Math.floor(rngFor([target, birthStr, kind])() * len);
+  }
+
+  function readBirth() {
+    try {
+      var v = localStorage.getItem(BIRTH_KEY);
+      if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    } catch (e) {}
+    return null;
+  }
+  function writeBirth(v) {
+    try {
+      if (v) localStorage.setItem(BIRTH_KEY, v);
+      else localStorage.removeItem(BIRTH_KEY);
+    } catch (e) {}
+  }
+
+  function validBirth(v) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var p = v.split('-').map(Number);
+    if (p[0] < 1920 || p[0] > 2100) return false;
+    var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return dt.getUTCFullYear() === p[0] && dt.getUTCMonth() === p[1] - 1 && dt.getUTCDate() === p[2];
+  }
+
+  function computeFortune(today, birthStr) {
+    var dateStr = dateKeyOf(today);
+    var bp = birthStr.split('-').map(Number);
+    var bIdx = dayPillarIndex(bp[0], bp[1], bp[2]);
+    var bElem = STEM_ELEM[bIdx % 10];
+
+    var tIdx = dayPillarIndex(today.y, today.m, today.d);
+    var tStem = tIdx % 10, tBranch = tIdx % 12;
+    var tElem = STEM_ELEM[tStem];
+    var rel = elementRelation(tElem, bElem);
+    var rt = rngFor([dateStr, birthStr, 'total']);
+    var total = clamp(Math.round(3.25 + rel.adj + (rt() + rt() - 1) * 1.7), 1, 5);
+
+    // 총운 한 줄 (별점 구간마다 문구 풀이 따로 있다)
+    var tier = total >= 4 ? 'high' : (total === 3 ? 'mid' : 'low');
+    var pool = tier === 'high' ? TOTAL_HIGH : (tier === 'mid' ? TOTAL_MID : TOTAL_LOW);
+    var totalLine = pool[chainIndex(today, birthStr, 'total-line-' + tier, pool.length)];
+
+    // 분야별 별점과 조언
+    var cats = {};
+    CATS.forEach(function (c) {
+      var rc = rngFor([dateStr, birthStr, 'cat', c.key]);
+      var stars = clamp(Math.round(3.15 + rel.adj * 0.5 + (rc() + rc() - 1) * 1.9), 1, 5);
+      var advice = c.pool[chainIndex(today, birthStr, 'advice-' + c.key, c.pool.length)];
+      cats[c.key] = { stars: stars, advice: advice };
+    });
+
+    var lucky = {
+      color: COLORS[chainIndex(today, birthStr, 'lucky-color', COLORS.length)],
+      number: 1 + chainIndex(today, birthStr, 'lucky-number', 9),
+      dir: DIRECTIONS[chainIndex(today, birthStr, 'lucky-dir', DIRECTIONS.length)]
+    };
+
+    var zodiacIdx = ((bp[0] - 4) % 12 + 12) % 12;
+
+    return {
+      dateStr: dateStr,
+      dateText: today.y + '년 ' + today.m + '월 ' + today.d + '일 ' + WEEKDAYS[new Date(Date.UTC(today.y, today.m - 1, today.d)).getUTCDay()],
+      metaText: bp[0] + '년 ' + bp[1] + '월 ' + bp[2] + '일생 · ' + ZODIAC[zodiacIdx] + '띠',
+      pillarText: STEMS[tStem] + BRANCHES[tBranch] + '일(' + STEMS_H[tStem] + BRANCHES_H[tBranch] + '日) · ' + ELEM_NAME[tElem] + '(' + ELEM_H[tElem] + ') 기운',
+      relText: rel.text,
+      total: total,
+      totalLine: totalLine,
+      cats: cats,
+      lucky: lucky
+    };
+  }
+
+  function starsHtml(n, big) {
+    var s = '<span class="stars' + (big ? ' lg' : '') + '" role="img" aria-label="5점 만점에 ' + n + '점">';
+    for (var i = 1; i <= 5; i++) {
+      s += '<svg class="glyph' + (i <= n ? ' on' : '') + '" aria-hidden="true"><use href="#glyph-star"></use></svg>';
+    }
+    return s + '</span>';
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  var renderedDate = '';
+  var shopShown = false;
+  var viewDate = null;  // 'YYYY-MM-DD' — 다른 날을 보고 있을 때만 값이 있다
+
+  function partsFromStr(s) {
+    var p = s.split('-').map(Number);
+    return { y: p[0], m: p[1], d: p[2] };
+  }
+
+  function renderFortune() {
+    var now = kstParts(new Date());
+    var todayStr = dateKeyOf(now);
+    var birth = readBirth();
+    var isToday = !viewDate || viewDate === todayStr;
+    var target = isToday ? now : partsFromStr(viewDate);
+    renderedDate = todayStr;
+
+    $('backToday').hidden = isToday;
+    $('heroLabel').textContent = isToday ? '오늘의 총운' : '이 날의 총운';
+
+    if (!birth) {
+      // 아직 생년월일을 넣지 않았을 때: 운세 자리는 비워 두고 생일을 골라 달라고 한다
+      $('dateLine').textContent = target.y + '년 ' + target.m + '월 ' + target.d + '일 ' + WEEKDAYS[new Date(Date.UTC(target.y, target.m - 1, target.d)).getUTCDay()];
+      $('metaLine').textContent = '태어난 날을 입력하면 운세가 보여요';
+      $('totalStars').innerHTML = '';
+      $('totalLine').textContent = '먼저 생년월일을 골라 주세요.';
+      $('heroSub').textContent = '운세는 태어난 날과 오늘의 기운을 견주어 풀이해요.';
+      CATS.forEach(function (c) {
+        $('stars-' + c.key).innerHTML = '';
+        $('advice-' + c.key).textContent = '생년월일을 입력하면 이 분야의 운세가 나와요.';
+      });
+      $('luckySwatch').style.background = 'var(--fill)';
+      $('luckyColor').textContent = '—';
+      $('luckyNumber').textContent = '—';
+      $('luckyDir').textContent = '—';
+      $('luckyTrip').hidden = true;
+      var nh = document.querySelectorAll('.luck-hotel');
+      for (var ni = 0; ni < nh.length; ni++) nh[ni].hidden = true;
+      $('luckyHotelDisc').hidden = true;
+      return;
+    }
+
+    var f = computeFortune(target, birth);
+    $('dateLine').textContent = f.dateText;
+    $('metaLine').textContent = f.metaText;
+    $('totalStars').innerHTML = starsHtml(f.total, true);
+    $('totalLine').textContent = f.totalLine;
+    $('heroSub').textContent = f.pillarText + ' · ' + f.relText;
+
+    CATS.forEach(function (c) {
+      var got = f.cats[c.key];
+      $('stars-' + c.key).innerHTML = starsHtml(got.stars, false);
+      $('advice-' + c.key).textContent = got.advice;
+    });
+
+    $('luckySwatch').style.background = f.lucky.color.hex;
+    $('luckyColor').textContent = f.lucky.color.name;
+    $('luckyNumber').textContent = String(f.lucky.number);
+    $('luckyDir').textContent = f.lucky.dir;
+
+    var trip = TRIP_BY_DIR[f.lucky.dir];
+    if (trip) {
+      $('luckyTripPlace').textContent = trip.place;
+      $('luckyTripNote').textContent = trip.note;
+      $('luckyTrip').hidden = false;
+    } else {
+      $('luckyTrip').hidden = true;
+    }
+
+    var hotelEls = document.querySelectorAll('.luck-hotel');
+    var hotelShown = false;
+    for (var hi = 0; hi < hotelEls.length; hi++) {
+      var on = hotelEls[hi].getAttribute('data-hotel') === f.lucky.dir;
+      hotelEls[hi].hidden = !on;
+      if (on) hotelShown = true;
+    }
+    $('luckyHotelDisc').hidden = !hotelShown;
+  }
+
+  // ---------------- 생일 · 날짜 설정 ----------------
+  var birthPanel = $('birthPanel');
+  var birthToggle = $('birthToggle');
+  var birthHintDefault = $('birthHint').textContent;
+  var calY = 0, calM = 0;  // 지금 달력에 보이는 해·달
+  var calPick = '';        // 달력에서 눌러 둔 날짜(아직 적용 전) 'YYYY-MM-DD'
+
+  function fillSelect(sel, from, to, unit) {
+    sel.innerHTML = '';
+    for (var i = from; i <= to; i++) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = i + unit;
+      sel.appendChild(o);
+    }
+  }
+
+  function daysInMonth(y, m) {
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  function syncBirthDays() {
+    var y = Number($('birthY').value), m = Number($('birthM').value);
+    var dSel = $('birthD');
+    var keep = Number(dSel.value) || 1;
+    var last = daysInMonth(y, m);
+    fillSelect(dSel, 1, last, '일');
+    dSel.value = String(Math.min(keep, last));
+  }
+
+  function setBirthSelects(v) {
+    var p = v.split('-').map(Number);
+    $('birthY').value = String(p[0]);
+    $('birthM').value = String(p[1]);
+    syncBirthDays();
+    $('birthD').value = String(p[2]);
+  }
+
+  function birthFromSelects() {
+    var y = Number($('birthY').value), m = Number($('birthM').value), d = Number($('birthD').value);
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+
+  fillSelect($('birthY'), 1920, new Date().getFullYear(), '년');
+  fillSelect($('birthM'), 1, 12, '월');
+  $('birthY').addEventListener('change', syncBirthDays);
+  $('birthM').addEventListener('change', syncBirthDays);
+
+  // 달력 (한국어, 화면 안에서 고르기)
+  var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
+  (function () {
+    var w = $('calWeek');
+    WEEK_SHORT.forEach(function (t) {
+      var s = document.createElement('span');
+      s.textContent = t;
+      w.appendChild(s);
+    });
+  })();
+
+  function drawCalendar() {
+    var now = kstParts(new Date());
+    var todayStr = dateKeyOf(now);
+    if (!calPick) calPick = viewDate || todayStr;
+    var selected = calPick;
+    $('calTitle').textContent = calY + '년 ' + calM + '월';
+    var pk = partsFromStr(calPick);
+    $('viewApply').textContent = (calPick === todayStr)
+      ? '오늘 운세 보기'
+      : (pk.m + '월 ' + pk.d + '일 운세 보기');
+    var grid = $('calGrid');
+    grid.innerHTML = '';
+    var firstDow = new Date(Date.UTC(calY, calM - 1, 1)).getUTCDay();
+    var last = daysInMonth(calY, calM);
+    for (var i = 0; i < firstDow; i++) {
+      var e = document.createElement('span');
+      e.className = 'cal-day empty';
+      grid.appendChild(e);
+    }
+    for (var d = 1; d <= last; d++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      var ds = calY + '-' + pad2(calM) + '-' + pad2(d);
+      var dow = (firstDow + d - 1) % 7;
+      b.className = 'cal-day' + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : ''))
+        + (ds === todayStr ? ' today' : '') + (ds === selected ? ' sel' : '');
+      b.textContent = String(d);
+      b.setAttribute('aria-label', calY + '년 ' + calM + '월 ' + d + '일');
+      b.setAttribute('data-date', ds);
+      if (ds === selected) b.setAttribute('aria-current', 'date');
+      b.addEventListener('click', onPickDay);
+      grid.appendChild(b);
+    }
+  }
+
+  function onPickDay(ev) {
+    // 날짜만 골라 둔다. 아래 '보기' 버튼을 눌러야 그 날 운세로 바뀐다.
+    calPick = ev.currentTarget.getAttribute('data-date');
+    drawCalendar();
+  }
+
+  $('viewApply').addEventListener('click', function () {
+    var now = kstParts(new Date());
+    var ds = calPick || dateKeyOf(now);
+    viewDate = (ds === dateKeyOf(now)) ? null : ds;
+    renderFortune();
+    refreshShop();
+    drawCalendar();
+    // 고르고 나면 창을 닫아서 운세가 바로 보이게
+    birthPanel.hidden = true;
+    birthToggle.setAttribute('aria-expanded', 'false');
+  });
+
+  function moveCal(dy, dm) {
+    var d = new Date(Date.UTC(calY + dy, calM - 1 + dm, 1));
+    calY = d.getUTCFullYear();
+    calM = d.getUTCMonth() + 1;
+    drawCalendar();
+  }
+  $('calPrevY').addEventListener('click', function () { moveCal(-1, 0); });
+  $('calNextY').addEventListener('click', function () { moveCal(1, 0); });
+  $('calPrevM').addEventListener('click', function () { moveCal(0, -1); });
+  $('calNextM').addEventListener('click', function () { moveCal(0, 1); });
+
+  function openPanel() {
+    var now = kstParts(new Date());
+    var start = viewDate ? partsFromStr(viewDate) : now;
+    calY = start.y;
+    calM = start.m;
+    calPick = viewDate || dateKeyOf(now);
+    setBirthSelects(readBirth() || '1990-01-01');
+    drawCalendar();
+    $('birthHint').textContent = birthHintDefault;
+  }
+
+  birthToggle.addEventListener('click', function () {
+    var open = birthPanel.hidden;
+    birthPanel.hidden = !open;
+    birthToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) openPanel();
+  });
+
+  function backToToday() {
+    viewDate = null;
+    calPick = '';
+    renderFortune();
+    refreshShop();
+  }
+  $('viewDateToday').addEventListener('click', function () {
+    backToToday();
+    var now = kstParts(new Date());
+    calY = now.y;
+    calM = now.m;
+    calPick = dateKeyOf(now);
+    drawCalendar();
+    birthPanel.hidden = true;
+    birthToggle.setAttribute('aria-expanded', 'false');
+  });
+  $('backToday').addEventListener('click', backToToday);
+
+  $('birthSave').addEventListener('click', function () {
+    var v = birthFromSelects();
+    if (!validBirth(v)) {
+      $('birthHint').textContent = '생년월일을 정확히 골라 주세요.';
+      return;
+    }
+    writeBirth(v);
+    renderFortune();
+    birthPanel.hidden = true;
+    birthToggle.setAttribute('aria-expanded', 'false');
+  });
+
+  // ---------------- 오늘의 추천 아이템 ----------------
+  // 앱은 페이지 파일에 적힌 <a href> 링크만 열어 준다. 그래서 링크는 파일 안에
+  // 미리 써 둔 것을 돌려 쓰고, 주소만 상품 주소로 바꿔 단다.
+  var buyLinksByUrl = {};
+  (function () {
+    var pool = $('buyPool');
+    if (!pool) return;
+    var all = pool.querySelectorAll('a.buy');
+    for (var i = 0; i < all.length; i++) {
+      var u = all[i].getAttribute('data-k') || all[i].getAttribute('href');
+      if (!buyLinksByUrl[u]) buyLinksByUrl[u] = [];
+      buyLinksByUrl[u].push(all[i]);
+    }
+  })();
+
+  function takeBuyLink(url) {
+    var list = buyLinksByUrl[url];
+    var a = (list && list.length) ? list.shift() : null;
+    if (!a) {
+      var pool = $('buyPool');
+      a = pool ? pool.querySelector('a.buy') : null;
+      if (a) { a.setAttribute('href', url); a.removeAttribute('data-k'); }
+    }
+    if (!a) {
+      a = document.createElement('a');
+      a.className = 'buy';
+      a.setAttribute('href', url);
+    }
+    a.setAttribute('rel', 'noopener noreferrer');
+    a.textContent = '쿠팡에서 보기';
+    return a;
+  }
+
+  function returnBuyLinks() {
+    var pool = $('buyPool');
+    if (!pool) return;
+    var used = $('items').querySelectorAll('a.buy');
+    for (var i = 0; i < used.length; i++) {
+      var el = used[i];
+      pool.appendChild(el);
+      var u = el.getAttribute('data-k') || el.getAttribute('href');
+      if (!buyLinksByUrl[u]) buyLinksByUrl[u] = [];
+      buyLinksByUrl[u].push(el);
+    }
+  }
+
+  function snapshotFor(p) {
+    // 다른 사람 사본처럼 쿠팡 API를 못 부를 때: 페이지에 함께 담아 둔 상품으로 보여 준다
+    var S = window.THEME_SNAPSHOT || {};
+    var t = p && p.theme && p.theme.title;
+    if (!t || !S[t] || !S[t].items || !S[t].items.length) return null;
+    if (p.source === 'coupang' || p.source === 'yesterday_cache') return null;
+    return S[t];
+  }
+
+  function applySnapshot(p) {
+    var snap = snapshotFor(p);
+    if (!snap) return p;
+    var merged = { date: p.date, items: snap.items, notice: '', source: 'coupang', theme: p.theme };
+    return merged;
+  }
+
+  function renderShop(p) {
+    p = applySnapshot(p);
+    if (!p) return;
+    var title = $('themeTitle'), desc = $('themeDesc'), notice = $('shopNotice'), box = $('items');
+    if (p.theme) {
+      title.textContent = p.theme.title || '';
+      desc.textContent = p.theme.desc || '';
+    }
+    if (p.notice) {
+      notice.hidden = false;
+      notice.textContent = p.notice;
+    } else {
+      notice.hidden = true;
+      notice.textContent = '';
+    }
+
+    returnBuyLinks();
+    box.innerHTML = '';
+    var items = p.items || [];
+    if (items.length) shopShown = true;
+    if (!items.length) {
+      var empty = document.createElement('p');
+      empty.className = 'notice';
+      empty.style.gridColumn = '1 / -1';
+      empty.textContent = p.source === 'offline'
+        ? '추천 상품을 준비 중이에요.'
+        : '추천 상품을 불러오는 중이에요.';
+      box.appendChild(empty);
+      return;
+    }
+
+    items.forEach(function (it) {
+      var isExample = !!it.example;
+      var card = document.createElement('article');
+      card.className = 'item' + (isExample ? ' example' : '');
+
+      var thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      var ph = document.createElement('span');
+      ph.className = 'thumb-ph';
+      ph.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-shopping-bag"></use></svg>';
+      thumb.appendChild(ph);
+      if (!isExample && it.image) {
+        var img = document.createElement('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = it.image;
+        img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+        thumb.appendChild(img);
+      }
+      card.appendChild(thumb);
+
+      if (it.cat) {
+        var cat = document.createElement('span');
+        cat.className = 'item-cat';
+        cat.textContent = it.cat;
+        card.appendChild(cat);
+      }
+
+      var name = document.createElement('h3');
+      name.className = 'item-name';
+      name.textContent = it.name || '';
+      card.appendChild(name);
+
+      if (isExample) {
+        var note = document.createElement('p');
+        note.className = 'item-note';
+        note.textContent = '예시 · 상품 준비 중이에요';
+        card.appendChild(note);
+
+        var soon = document.createElement('span');
+        soon.className = 'buy soon';
+        soon.textContent = '준비 중';
+        card.appendChild(soon);
+      } else {
+        var price = document.createElement('p');
+        price.className = 'item-price';
+        if (it.price > 0) {
+          var priceText = document.createElement('span');
+          priceText.textContent = Number(it.price).toLocaleString('ko-KR') + '원';
+          price.appendChild(priceText);
+        }
+        if (it.rocket) {
+          var rocket = document.createElement('span');
+          rocket.className = 'rocket';
+          rocket.textContent = '로켓배송';
+          price.appendChild(rocket);
+        }
+        card.appendChild(price);
+
+        if (it.url) {
+          var a = takeBuyLink(it.url);
+          card.appendChild(a);
+        } else {
+          var soonReal = document.createElement('span');
+          soonReal.className = 'buy soon';
+          soonReal.textContent = '준비 중';
+          card.appendChild(soonReal);
+        }
+      }
+      box.appendChild(card);
+    });
+  }
+
+  var shopSeq = 0;
+
+  // ---------------- 날짜별 추천 테마 (정적 웹 버전) ----------------
+  // 서버 없이 브라우저에서만 돌아가도록, 앱 백엔드가 하던 일을 여기서 한다.
+  // 1970-01-01부터 지난 날 수로 테마를 돌리고(앱과 같은 순서), 그 테마 상품이
+  // snapshot.js에 담겨 있으면 그 상품을, 없으면 예시 상품을 보여 준다.
+  var THEME_LIST = [
+    { title: '사무실 간식 보충', desc: '일하다 출출할 때 꺼내 먹기 좋은 간식', examples: ['개별 포장 믹스넛', '소포장 견과류 세트', '커피와 어울리는 쿠키', '간편 단백질바'] },
+    { title: '건강하게 달콤한 한 잔', desc: '목을 따뜻하게 적셔 주는 차', examples: ['도라지배차', '생강차', '유자차', '대추차'] },
+    { title: '겨울을 따뜻하게', desc: '출퇴근길에 따뜻하게 입을 옷', examples: ['기모 맨투맨', '겨울 니트', '발열 내복', '기모 조거팬츠'] },
+    { title: '숙면을 부르는 밤', desc: '베개만 바꿔도 아침이 달라져요', examples: ['경추 베개', '메모리폼 베개', '수면 안대', '라벤더 수면 스프레이'] },
+    { title: '챙겨 먹는 영양제', desc: '겨울 햇빛이 부족할 때 챙기는 영양제', examples: ['비타민D', '오메가3', '마그네슘', '종합 비타민'] },
+    { title: '어깨가 편해지는 하루', desc: '책상에 오래 앉은 어깨를 녹여 주는 아이템', examples: ['어깨 온열 마사지기', '목·어깨 찜질팩', '휴대용 목 마사지기', '어깨 스트레칭 밴드'] },
+    { title: '손끝이 따뜻하게', desc: '추운 겨울 필수품', examples: ['충전식 손난로', '핫팩 대용량', 'USB 온열 장갑', '발난로'] },
+    { title: '허리를 곧게 펴는 하루', desc: '장시간 앉아 일하는 허리를 위한 아이템', examples: ['허리 보호대', '허리 쿠션 방석', '온열 허리 찜질기', '허리 스트레칭 기구'] },
+    { title: '원두 향으로 시작', desc: '사무실에서 간편하게 내려 마시는 커피', examples: ['드립백 커피', '캡슐 커피', '텀블러', '커피 원두'] },
+    { title: '집에서 가볍게 스트레칭', desc: '뭉친 근육을 풀어 주는 홈트 용품', examples: ['폼롤러', '마사지 볼', '요가 매트', '스트레칭 밴드'] },
+    { title: '책 한 권의 여유', desc: '퇴근 후 기대어 읽을 책', examples: ['베스트셀러 소설', '에세이 추천', '독서대', '책갈피'] },
+    { title: '겨울 낚시 준비', desc: '주말 취미를 위한 준비물', examples: ['방한 낚시 장갑', '온열 낚시복', '낚시 의자', '찌 세트'] },
+    { title: '발끝까지 따뜻하게', desc: '집에서 편하게 신을 신발', examples: ['양털 슬리퍼', '온열 양말', '실내화', '발 워머'] },
+    { title: '간편한 저녁 한 끼', desc: '바쁜 저녁을 도와주는 주방 가전', examples: ['에어프라이어', '전기그릴', '간편식 키트', '밀프렙 용기'] },
+    { title: '눈이 편안한 하루', desc: '화면을 오래 본 눈을 쉬게 해요', examples: ['온열 눈마사지기', '인공눈물', '블루라이트 안경', '눈 피로 쿨패치'] },
+    { title: '방을 맑게 하는 비밀', desc: '건조한 겨울 방에 필요한 가전', examples: ['가습기', '무드등', '공기청정기', '제습제'] },
+    { title: '가볍게 걷기 좋은 날', desc: '산책하고 싶게 만드는 신발', examples: ['러닝화', '워킹화', '등산화', '발목 양말'] },
+    { title: '몸을 풀어 주는 스트레칭', desc: '운동 후 뭉친 근육을 풀어요', examples: ['마사지건', '근막 마사지기', '발 마사지기', '전신 스트레칭 기구'] }
+  ];
+  var THEME_EPOCH = Date.UTC(1970, 0, 1);
+  var SHOP_CATS = ['패션', '건강', '선물'];
+
+  function themeIndexFor(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    var days = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - THEME_EPOCH) / 86400000);
+    var n = THEME_LIST.length;
+    return ((days % n) + n) % n;
+  }
+
+  function staticPayload(dateStr) {
+    var theme = THEME_LIST[themeIndexFor(dateStr)];
+    var snap = (window.THEME_SNAPSHOT || {})[theme.title];
+    if (snap && snap.items && snap.items.length) {
+      return { date: dateStr, theme: { title: theme.title, desc: theme.desc }, source: 'coupang', notice: '', items: snap.items };
+    }
+    return {
+      date: dateStr,
+      theme: { title: theme.title, desc: theme.desc },
+      source: 'example',
+      notice: '이 날 테마의 추천 상품은 아직 준비 중이에요.',
+      items: theme.examples.map(function (n, i) { return { example: true, name: n, cat: SHOP_CATS[i % 3] }; })
+    };
+  }
+
+  function refreshShop() {
+    var now = kstParts(new Date());
+    var targetStr = viewDate || dateKeyOf(now);
+    var isToday = targetStr === dateKeyOf(now);
+    $('shopTitle').textContent = isToday ? '오늘의 추천 아이템' : '이 날의 추천 아이템';
+    var seq = ++shopSeq;
+    if (seq !== shopSeq) return;
+    renderShop(staticPayload(targetStr));
+  }
+
+  // ---------------- 시작 ----------------
+  renderFortune();
+  if (!readBirth()) {
+    birthPanel.hidden = false;
+    birthToggle.setAttribute('aria-expanded', 'true');
+    openPanel();
+  }
+
+  if (window.initialData) {
+    renderShop(window.initialData);
+  } else {
+    renderShop({ source: 'loading', items: [], theme: null, notice: '' });
+    refreshShop();
+  }
+
+  // 탭으로 돌아왔을 때: 날짜가 바뀌었으면 운세를 다시, 상품도 새로 확인
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    var today = kstParts(new Date());
+    var s = today.y + '-' + pad2(today.m) + '-' + pad2(today.d);
+    if (s !== renderedDate) renderFortune();
+    refreshShop();
+  });
+})();
+</script>
+</body>
+</html>

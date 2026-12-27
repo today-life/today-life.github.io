@@ -1430,6 +1430,7 @@ body{
   // ---------------- 오늘의 운세 카드 이미지 ----------------
   var lastFortune = null;
   var CARD_SIGN = 'today-life.github.io';
+  var CARD_URL = 'https://today-life.github.io/';
   var CARD_BTN_TEXT = '이미지로 저장';
   var SHARE_BTN_TEXT = '공유하기';
 
@@ -1665,8 +1666,8 @@ body{
 
     // ---- 꼬리 ----
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#7C86A0';
-    ctx.font = font(600, 30);
+    ctx.fillStyle = '#C7D2EE';
+    ctx.font = font(700, 34);
     ctx.fillText(CARD_SIGN, W / 2, signY);
     ctx.fillStyle = '#5E6A88';
     ctx.font = font(400, 26);
@@ -1721,7 +1722,7 @@ body{
       navigator.share({
         files: [file],
         title: '오늘의 운세',
-        text: f.dateText + ' 오늘의 운세 · ' + CARD_SIGN
+        text: f.dateText + ' 오늘의 운세\n' + CARD_URL
       }).then(function () {
         flashBtn(btn, '공유했어요', SHARE_BTN_TEXT);
       }).catch(function (e) {

@@ -2537,5 +2537,45 @@ body{
   } catch (e) {}
 })();
 </script>
+<script>
+(function () {
+  // 숙소·상품 제휴 링크가 눌린 횟수 세기 (링크별). 주인 기기(?me=1)는 세지 않는다.
+  try {
+    var BASE = 'https://abacus.jasoncameron.dev/hit/';
+    var NS = 'todaylife-bungeo-7f3k';
+    try { if (localStorage.getItem('tl_me') === '1') return; } catch (e) {}
+    function hit(key) {
+      var url = BASE + NS + '/' + key;
+      try {
+        if (window.fetch) { fetch(url, { mode: 'no-cors', cache: 'no-store', keepalive: true }).catch(function () {}); return; }
+      } catch (e) {}
+      var img = new Image(); img.src = url;
+    }
+    function ymd() {
+      var d = new Date();
+      var k = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
+      return k.getFullYear() + ('0' + (k.getMonth() + 1)).slice(-2) + ('0' + k.getDate()).slice(-2);
+    }
+    document.addEventListener('click', function (ev) {
+      var el = ev.target;
+      while (el && el !== document && !(el.tagName && el.tagName.toUpperCase() === 'A')) el = el.parentElement;
+      if (!el || !el.getAttribute) return;
+      var href = el.getAttribute('href') || '';
+      var m = href.match(/^https?:\/\/athog\.me\/([A-Za-z0-9]+)/);
+      var kind = '';
+      if (m) kind = 'a';
+      else {
+        m = href.match(/^https?:\/\/link\.coupang\.com\/a\/([A-Za-z0-9]+)/);
+        if (m) kind = 'c';
+      }
+      if (!kind) return;
+      var code = m[1].toLowerCase();
+      hit('cl-' + kind + '-' + code);
+      hit('clt-' + kind);
+      hit('cld-' + ymd() + '-' + kind);
+    }, true);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

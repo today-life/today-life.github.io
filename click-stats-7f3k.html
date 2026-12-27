@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>오늘의 운세 · 방문과 클릭 기록</title>
+<style>
+  body{margin:0;padding:18px 14px 60px;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f6f5fb;color:#1f2340;line-height:1.5}
+  main{max-width:720px;margin:0 auto}
+  h1{font-size:20px;margin:4px 0 4px}
+  .sub{color:#6a6f8a;font-size:13px;margin-bottom:16px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .card{background:#fff;border-radius:14px;padding:12px 10px;text-align:center;box-shadow:0 1px 3px rgba(30,40,90,.08)}
+  .card b{display:block;font-size:24px;color:#3b3f9e}
+  .card span{font-size:12px;color:#6a6f8a}
+  .box{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(30,40,90,.08)}
+  .box h2{font-size:15px;margin:0 0 8px}
+  .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0eff6;font-size:14px}
+  .row:last-child{border-bottom:0}
+  .row .v{font-weight:700;color:#3b3f9e}
+  .muted{color:#9aa0b8}
+  button.tab{border:0;background:#eceafc;color:#3b3f9e;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;margin:0 6px 10px 0}
+  button.tab.on{background:#3b3f9e;color:#fff}
+  .bar{height:6px;background:#eceafc;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;background:#6c63d9;width:0}
+  .note{font-size:12px;color:#6a6f8a;margin-top:8px}
+  label.tog{font-size:13px;color:#6a6f8a;display:block;margin:2px 0 8px}
+  .hid{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘의 운세 · 방문과 클릭 기록</h1>
+  <div class="sub">정주님만 보는 화면이에요. 주소를 아는 사람만 열 수 있으니 밖으로 공유하지 마세요.</div>
+
+  <div class="cards">
+    <div class="card"><b id="v-today">-</b><span>오늘 접속자</span></div>
+    <div class="card"><b id="v-total">-</b><span>전체 접속자</span></div>
+    <div class="card"><b id="v-yday">-</b><span>어제 접속자</span></div>
+  </div>
+
+  <div class="box">
+    <h2>오늘 어디서 왔나요 (오늘 기준)</h2>
+    <div id="srcs"></div>
+    <div class="note">스레드·네이버 앱 안에서 링크를 열면 출처가 안 넘어와 '직접'으로 잡힐 수 있어요.</div>
+  </div>
+
+  <div class="box">
+    <h2>링크가 눌린 횟수</h2>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><b id="c-today">-</b><span>오늘 눌림 (전체)</span></div>
+      <div class="card"><b id="c-total">-</b><span>전체 눌림 (전체)</span></div>
+    </div>
+    <div class="row"><span>숙소 링크 (오늘 / 전체)</span><span class="v" id="c-a">-</span></div>
+    <div class="row"><span>쿠팡 링크 (오늘 / 전체)</span><span class="v" id="c-c">-</span></div>
+    <div class="note">한 사람이 여러 번 누르면 그만큼 세어져요. 누른 사람 수가 아니라 누른 횟수예요.</div>
+  </div>
+
+  <div class="box">
+    <h2>숙소 링크별</h2>
+    <label class="tog"><input type="checkbox" id="showzero"> 0번 누른 곳도 보기</label>
+    <div id="hotels"></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="note" id="pnote">읽는 중…</div>
+  </div>
+
+  <div class="box">
+    <h2>쿠팡 상품 링크별</h2>
+    <button class="tab" id="btn-prod">불러오기</button>
+    <label class="tog"><input type="checkbox" id="showzero2"> 0번 누른 곳도 보기</label>
+    <div id="products"></div>
+    <div class="note" id="pnote2"></div>
+  </div>
+
+  <div class="note">모든 수는 2026-12-27 저녁에 이 기능을 켠 뒤부터 세어요. 그전에는 클릭을 세지 않았어요.</div>
+</main>
+<script>
+var NS = 'todaylife-bungeo-7f3k';
+var HOTELS = [{"c": "t8hh7ofxbq", "n": "파라다이스 호텔 부산", "r": "부산"}, {"c": "t8hh7of41k", "n": "파크 하얏트 부산", "r": "부산"}, {"c": "t8hh7ogcq7", "n": "신라스테이 부산 해운대", "r": "부산"}, {"c": "t8hh7ogcq8", "n": "한화리조트 해운대", "r": "부산"}, {"c": "t8hh7ogcrb", "n": "팔레드시즈 콘도", "r": "부산"}, {"c": "t8hh7ogr6s", "n": "켄트호텔 광안리 by 켄싱턴", "r": "부산"}, {"c": "t8hh7ogr6v", "n": "호텔 호메르스", "r": "부산"}, {"c": "t8hh7ogzwl", "n": "스탠포드 호텔 부산", "r": "부산"}, {"c": "t8hh7og7mf", "n": "롯데 호텔 부산", "r": "부산"}, {"c": "t8hh7ogzwn", "n": "유니크스테이", "r": "부산"}, {"c": "t8hh7og7mh", "n": "제주신라호텔", "r": "제주"}, {"c": "t8hh7ohfb5", "n": "롯데 호텔 제주", "r": "제주"}, {"c": "t8hh7ohfb6", "n": "메종 글래드 제주", "r": "제주"}, {"c": "t8hh7ohurn", "n": "호텔 리젠트마린 더 블루", "r": "제주"}, {"c": "t8hh7oh2hg", "n": "해비치 호텔 앤 리조트 제주", "r": "제주"}, {"c": "t8hh7oh2hh", "n": "플레이스 캠프 제주", "r": "제주"}, {"c": "t8hh7oh97d", "n": "켄싱턴리조트 서귀포", "r": "제주"}, {"c": "t8hh7oihw0", "n": "더 그랜드 섬오름", "r": "제주"}, {"c": "t8hh7oihw1", "n": "탑스텐 빌라드애월", "r": "제주"}, {"c": "t8hh7oipmv", "n": "해나 게스트하우스", "r": "제주"}, {"c": "t8hh7oipmx", "n": "웨스틴 조선 서울", "r": "서울"}, {"c": "t8hh7oixcq", "n": "서울신라호텔", "r": "서울"}, {"c": "t8hh7oi42b", "n": "포시즌스 호텔 서울", "r": "서울"}, {"c": "t8hh7ojcr4", "n": "L7 명동 바이 롯데호텔", "r": "서울"}, {"c": "t8hh7ojcr7", "n": "솔라리아 니시테츠 호텔 서울 명동", "r": "서울"}, {"c": "t8hh7ojkh1", "n": "한옥 24 게스트하우스 경복궁", "r": "서울"}, {"c": "t8hh7ojkh3", "n": "L7 홍대 바이 롯데호텔", "r": "서울"}, {"c": "t8hh7ojzxg", "n": "라이즈 오토그래프 컬렉션", "r": "서울"}, {"c": "t8hh7ojr7s", "n": "도미인 서울 강남", "r": "서울"}, {"c": "t8hh7ojzxi", "n": "시그니엘 서울", "r": "서울"}, {"c": "t8hh7okfc4", "n": "라한셀렉트 경주", "r": "경주"}, {"c": "t8hh7oj7na", "n": "힐튼 경주", "r": "경주"}, {"c": "t8hh7okm2r", "n": "한화 리조트 경주", "r": "경주"}, {"c": "t8hh7iaaxm", "n": "더케이호텔 경주", "r": "경주"}, {"c": "t8hh7okm2s", "n": "141 미니 호텔", "r": "경주"}, {"c": "t8hh7okusj", "n": "지지 호텔 (GG Hotel)", "r": "경주"}, {"c": "t8hh7okusk", "n": "경주 신라 레거시 호텔", "r": "경주"}, {"c": "t8hh7ok2ic", "n": "시우와당", "r": "경주"}, {"c": "t8hh7ok2id", "n": "경주 황남관 한옥호텔", "r": "경주"}, {"c": "t8hh7ok977", "n": "경주 게스트하우스 프랜드", "r": "경주"}, {"c": "t8hh7ouaat", "n": "세인트존스 호텔", "r": "강릉·속초"}, {"c": "t8hh7ot2k7", "n": "스카이베이 호텔 경포", "r": "강릉·속초"}, {"c": "t8hh7ouaaw", "n": "정동진 썬크루즈", "r": "강릉·속초"}, {"c": "t8hh7ouh0r", "n": "강릉 시티호텔", "r": "강릉·속초"}, {"c": "t8hh7oupqc", "n": "강릉 호텔 감재", "r": "강릉·속초"}, {"c": "t8hh7oupqe", "n": "롯데 리조트 속초", "r": "강릉·속초"}, {"c": "t8hh7ouxf7", "n": "씨크루즈호텔", "r": "강릉·속초"}, {"c": "t8hh7ou452", "n": "UH 플랫 더 속초", "r": "강릉·속초"}, {"c": "t8hh7ovcvn", "n": "라마다 바이 윈덤 강원 속초", "r": "강릉·속초"}, {"c": "t8hh7ovcvq", "n": "켄싱턴호텔 설악(국립공원 도보 5분)", "r": "강릉·속초"}, {"c": "t8hh7ovklg", "n": "소노캄 여수", "r": "여수·순천"}, {"c": "t8hh7ovsba", "n": "라마다프라자 바이 윈덤 돌산 여수", "r": "여수·순천"}, {"c": "t8hh7ovz00", "n": "여수 호텔 헤이븐", "r": "여수·순천"}, {"c": "t8hh7ov7qr", "n": "호텔 케니 여수", "r": "여수·순천"}, {"c": "t8hh7ov7qs", "n": "여수 더 호텔 수", "r": "여수·순천"}, {"c": "t8hh7owm6c", "n": "K-그랜드호스텔 여수", "r": "여수·순천"}, {"c": "t8hh7owuv5", "n": "바구니 호스텔", "r": "여수·순천"}, {"c": "t8hh7owm6f", "n": "24 게스트하우스 순천", "r": "여수·순천"}, {"c": "t8hh7ow2lv", "n": "베네치아 호텔", "r": "여수·순천"}, {"c": "t8hh7ow2lx", "n": "순천 호텔 휴(HOTEL HUE)", "r": "여수·순천"}, {"c": "t8hh7oxabt", "n": "글로스터호텔 전주", "r": "전주·군산"}, {"c": "t8hh7oxabw", "n": "전주 호텔 더 빈센트", "r": "전주·군산"}, {"c": "t8hh7oxh1l", "n": "전주 관광호텔 꽃심", "r": "전주·군산"}, {"c": "t8hh7oxpq7", "n": "풍남헌 고택", "r": "전주·군산"}, {"c": "t8hh7oxxg2", "n": "한옥고택 고을", "r": "전주·군산"}, {"c": "t8hh7oxxg3", "n": "에이본 호텔 (AVON Hotel)", "r": "전주·군산"}, {"c": "t8hh7oycwk", "n": "라마다 바이 윈덤 군산", "r": "전주·군산"}, {"c": "t8hh7oycwp", "n": "그란 호텔 군산", "r": "전주·군산"}, {"c": "t8hh7oysb3", "n": "브라운도트호텔 군산터미널점", "r": "전주·군산"}, {"c": "t8hh7oysb4", "n": "하운드 호텔 군산 근대화거리점", "r": "전주·군산"}, {"c": "t8hh7oysb5", "n": "호텔 인터불고 대구", "r": "대구·경산"}, {"c": "t8hh7hw785", "n": "호텔 수성", "r": "대구·경산"}, {"c": "t8hh7oy7ry", "n": "호텔 인터불고 엑스코", "r": "대구·경산"}, {"c": "t8hh7iax2s", "n": "엘디스 리젠트 호텔", "r": "대구·경산"}, {"c": "t8hh7oy7rz", "n": "동성로 머뭄", "r": "대구·경산"}, {"c": "t8hh7ozfhl", "n": "토요코인 대구 동성로", "r": "대구·경산"}, {"c": "t8hh7ozm67", "n": "리버틴 호텔", "r": "대구·경산"}, {"c": "t8hh7ozuwz", "n": "경산 그랜드", "r": "대구·경산"}, {"c": "t8hh7ozuw0", "n": "경산 오케이", "r": "대구·경산"}, {"c": "t8hh7ozuw2", "n": "호텔 크라페 경산", "r": "대구·경산"}, {"c": "t8hh7o0ack", "n": "호텔 얌 안동문화의거리점", "r": "경주 외 경북"}, {"c": "t8hh7oz2ms", "n": "고려 호텔", "r": "경주 외 경북"}, {"c": "t8hh7o0h2k", "n": "안동 풍경 호스텔 N Library", "r": "경주 외 경북"}, {"c": "t8hh7o0pr3", "n": "광석동게스트하우스&호스텔", "r": "경주 외 경북"}, {"c": "t8hh7o0pr4", "n": "라한호텔 포항", "r": "경주 외 경북"}, {"c": "t8hh7o0pr7", "n": "포항 영일대 호텔 뷰", "r": "경주 외 경북"}, {"c": "t8hh7o0xh4", "n": "베네시안 호텔", "r": "경주 외 경북"}, {"c": "t8hh7o1cxf", "n": "영천 the 스테이", "r": "경주 외 경북"}, {"c": "t8hh7o1cxi", "n": "영천 디데이 호텔", "r": "경주 외 경북"}, {"c": "t8hh7o1knb", "n": "영천 YAJA 영천중앙점", "r": "경주 외 경북"}, {"c": "t8hh7o1sc0", "n": "호텔 오노마, 대전, 오토그래프 컬렉션", "r": "대전·공주·부여"}, {"c": "t8hh7o1z2w", "n": "롯데시티호텔 대전", "r": "대전·공주·부여"}, {"c": "t8hh7o1z2y", "n": "라마다 바이 윈덤 대전", "r": "대전·공주·부여"}, {"c": "t8hh7o1z20", "n": "토요코 인 대전정부청사앞", "r": "대전·공주·부여"}, {"c": "t8hh7o17sj", "n": "호텔 디 에디션", "r": "대전·공주·부여"}, {"c": "t8hh7o2m73", "n": "공주 호텔 미인", "r": "대전·공주·부여"}, {"c": "t8hh7o2m75", "n": "호텔 공산", "r": "대전·공주·부여"}, {"c": "t8hh7o2uxx", "n": "공주 초이 한옥호텔", "r": "대전·공주·부여"}, {"c": "t8hh7o22no", "n": "롯데 리조트 부여", "r": "대전·공주·부여"}, {"c": "t8hh7o22ns", "n": "부여 발리하우스", "r": "대전·공주·부여"}, {"c": "t8hh7o3adi", "n": "강촌 초코민트 펜션", "r": "춘천·가평"}, {"c": "t8hh7o3adj", "n": "춘천 저스트슬립 호텔 춘천역점", "r": "춘천·가평"}, {"c": "t8hh7o3h29", "n": "호텔 코지", "r": "춘천·가평"}, {"c": "t8hh7o3ps2", "n": "레고랜드 코리아 리조트", "r": "춘천·가평"}, {"c": "t8hh7o3xis", "n": "엘리시안 강촌", "r": "춘천·가평"}, {"c": "t8hh7o3xix", "n": "마이다스 호텔 앤 리조트", "r": "춘천·가평"}, {"c": "t8hh7o3xi1", "n": "문라이트 블루 펜션", "r": "춘천·가평"}, {"c": "t8hh7o348t", "n": "더 스테이 호텔", "r": "춘천·가평"}, {"c": "t8hh7o4kn3", "n": "가평 남이섬 보름달 풀빌라", "r": "춘천·가평"}, {"c": "t8hh7o4kn5", "n": "에그 하우스 남이섬 게스트하우스", "r": "춘천·가평"}, {"c": "t8hh7o4kn6", "n": "스탠포드 호텔 앤 리조트 통영", "r": "통영·거제"}, {"c": "t8hh7o4sdw", "n": "금호 통영 마리나 리조트", "r": "통영·거제"}, {"c": "t8hh7o4z3o", "n": "통영 관광 호텔", "r": "통영·거제"}, {"c": "t8hh7o4z3r", "n": "통영 에피소드 게스트하우스", "r": "통영·거제"}, {"c": "t8hh7o5fi9", "n": "타셋 펜션", "r": "통영·거제"}, {"c": "t8hh7o47tl", "n": "소노캄 거제", "r": "통영·거제"}, {"c": "t8hh7o5m80", "n": "한화리조트 거제 벨버디어", "r": "통영·거제"}, {"c": "t8hh7o5m81", "n": "거제 삼성호텔", "r": "통영·거제"}, {"c": "t8hh7o5uys", "n": "홈포레스트 리조트 거제", "r": "통영·거제"}, {"c": "t8hh7o52ok", "n": "핀란드빌리지 펜션", "r": "통영·거제"}, {"c": "t8hh7h0245", "n": "영천 귀애고택", "r": "방향별"}, {"c": "t8hh7h1iko", "n": "아리나 호텔", "r": "방향별"}, {"c": "t8hh7h1ikp", "n": "대구 팔공 에밀리아 호텔", "r": "방향별"}, {"c": "t8hh7iaaxn", "n": "영천 아우노 펠리스", "r": "방향별"}, {"c": "t8hh7iaing", "n": "엘리시아 호텔", "r": "방향별"}];
+var PRODUCTS = [{"c": "jo0p3c0jms", "n": "지지블랙 로먼 오버핏 골지 라운드 니트 맨투맨 빅사이즈", "t": "사무실 간식 보충"}, {"c": "jo0qdfl8hg", "n": "Motria남자기본카라니트 긴팔 티셔츠 오피스 데일리 스웨터 남성니트티  맨투맨", "t": "사무실 간식 보충"}, {"c": "jo0qlxfbfy", "n": "하루견과 넛츠 시그니처", "t": "사무실 간식 보충"}, {"c": "jo0qud6rjc", "n": "산과들에 순수다움 하루견과", "t": "사무실 간식 보충"}, {"c": "jo0q3mmwxu", "n": "크리스마스 연말 송년회 레터링 커피 선물세트, 2세트, B라벨", "t": "사무실 간식 보충"}, {"c": "jo0rkujtfy", "n": "RULE 룰 부드러운 단색 머플러 남자 여자 목도리 선물 포장", "t": "건강하게 달콤한 한 잔"}, {"c": "jo0rtbdkoy", "n": "살림대표 포근한 니트 목도리 12컬러", "t": "건강하게 달콤한 한 잔"}, {"c": "jo0rclq7g0", "n": "복음자리 배도라지차", "t": "건강하게 달콤한 한 잔"}, {"c": "jo0rk4ow1c", "n": "우리차 도라지배차", "t": "건강하게 달콤한 한 잔"}, {"c": "jo0rtqaozs", "n": "창평한과 선물세트 연화 / 명인이 만든 전통한과, 352g, 1개", "t": "건강하게 달콤한 한 잔"}, {"c": "jo0r2ayjhw", "n": "수담한과 고급지함1호 예담 2단구성 한과 선물 세트", "t": "건강하게 달콤한 한 잔"}, {"c": "jni1mwomco", "n": "2023 DCOVERS 기모 맨투맨 티셔츠 남자 여자 가을 겨울 긴팔티", "t": "겨울을 따뜻하게"}, {"c": "jni1t2wgmk", "n": "오스틱니 1+1 초특가 남성 겨울 루즈핏 긴팔 라운드 프린트 도툼한 보온 맨투맨 티셔츠", "t": "겨울을 따뜻하게"}, {"c": "jo0sbgewuw", "n": "디프 웜 윈터 발열 양말 여성 토끼캐릭터 겨울 극세사 방한 보온 털 수면 삭스", "t": "겨울을 따뜻하게"}, {"c": "jo0sjwd3n6", "n": "로니베이 여성 발열양말", "t": "겨울을 따뜻하게"}, {"c": "jo0ssfrq2e", "n": "레이지홈 (선물포장) 고급스러운 여성 겨울 넥워머 니트 목도리 플리스 장갑 세트", "t": "겨울을 따뜻하게"}, {"c": "jo0sbobho9", "n": "알파카 블룸 알파카 터치 무지 머플러 3종 세트 니트 핑거홀 장갑 미니 파우치 선물", "t": "겨울을 따뜻하게"}, {"c": "jni1lkki2m", "n": "인체공학 경추베개 그래핀 기능성 베개 조합형 목베개 직장인 경추 닥터 수면자세 교정 목통증 완화 숙면 베개, 1개, 그레이", "t": "숙면을 부르는 밤"}, {"c": "jni1bd5p7q", "n": "잠쿠 메모리폼 인체공학 기능성 경추베개, 2개, 화이트", "t": "숙면을 부르는 밤"}, {"c": "jni1d81ihq", "n": "Romeooera 경추베개 메모리폼 베개 낮은베개 목베개 숙면베개 목편한베개 인체공학 베개 거북목 케어 옆으로자는 베개 수면베개 목디스크 베개 추천 기능성 베개, 수리방 마사지 베개, 4개", "t": "숙면을 부르는 밤"}, {"c": "jo0j6v7aiy", "n": "아토앤알로 블랙라벨 알러지케어 항균 호텔용 마이크로화이바 경추 베개솜, 화이트, 2개", "t": "숙면을 부르는 밤"}, {"c": "jni1jdl76g", "n": "홍성돈숙면베개 베리굿 베개", "t": "숙면을 부르는 밤"}, {"c": "jni1ok04l2", "n": "로이잠 꿀잠 숙면 호텔 베개", "t": "숙면을 부르는 밤"}, {"c": "jo0kflwzk4", "n": "얼라이브 원스데일리 포 맨 멀티비타민", "t": "챙겨 먹는 영양제"}, {"c": "jo0skag4ye", "n": "와우코지 5장 면티 30수 무지 라운드 오코텍스 빅사이즈 반팔 티셔츠 남녀공용", "t": "어깨가 편해지는 하루"}, {"c": "jo0ssr9q8i", "n": "[백화점 매장판 / 판매자 슈렉(shoerek) / 판매자 주의해서 주문] 폴햄 기본 티셔츠 세트 3+1 남자 여자 남여공용 무지 이너 라운드 반소매 반팔 티셔츠 4PCS 1세트", "t": "어깨가 편해지는 하루"}, {"c": "jo0s1zb68o", "n": "파라이프 베개 안마기 목 어깨 마사지기 송모근 EMS 저주파 온열, 흰색, PH-M403", "t": "어깨가 편해지는 하루"}, {"c": "jni14d050u", "n": "Rotima 목 어깨 마사지기 무선 온열 강력 저소음 선물용 안마기", "t": "어깨가 편해지는 하루"}, {"c": "jo0tahmlfb", "n": "인라이프 국내제조 파스형 목어깨용 프렌즈 핫팩 70g, 30개", "t": "어깨가 편해지는 하루"}, {"c": "jo0tizdvda", "n": "해피데이 찜질패드 목어깨용 핫팩 60g", "t": "어깨가 편해지는 하루"}, {"c": "jo0trj7xse", "n": "에코딕 발열장갑 작업용 충전식 손가락 열선장갑 겨울 방한 온열장갑 남성 여성 usb, 블랙", "t": "손끝이 따뜻하게"}, {"c": "jo0tarro0o", "n": "BONASCH 충전식 발열반장갑", "t": "손끝이 따뜻하게"}, {"c": "jnizdkolya", "n": "손일병 군용 핫팩 180g, 50개", "t": "손끝이 따뜻하게"}, {"c": "jnizkn7ude", "n": "누아트 충전식 양면발열 휴대용 커플 캠핑 듀얼 마그네틱 C타입 양손 손난로 6000mAh", "t": "손끝이 따뜻하게"}, {"c": "jo0ti9tnq0", "n": "하루온 붙이는핫팩 군인핫팩 발난로 3종 선물세트, 1세트", "t": "손끝이 따뜻하게"}, {"c": "jo0tskynne", "n": "핫데이핫팩 선물하기 좋은 버라이어티팩", "t": "손끝이 따뜻하게"}, {"c": "jo0t02picm", "n": "남자 남성 사계절 데일리 사방스판 링클프리 구김방지 세미 와이드 슬랙스 다리 길어보이는 팬츠 바지", "t": "허리를 곧게 펴는 하루"}, {"c": "jo0t9n7w9q", "n": "미제이 남자 밴딩 슬랙스 프리미엄 구김없는 바지", "t": "허리를 곧게 펴는 하루"}, {"c": "jniztoyjmu", "n": "라라무브 슬림 폭좁은 허리보호대 의료용, 블랙, 1개", "t": "허리를 곧게 펴는 하루"}, {"c": "jniz1p12pe", "n": "8세대 허리보호대, 오래 앉아도 허리 보호, 허리 지지, 운동 보호, 남녀 공용, 사계절 사용 가능", "t": "허리를 곧게 펴는 하루"}, {"c": "jo0uiwlxeo", "n": "로렌드 하루종일 편안한 사무실 의자 등받이 허리 쿠션 받침대, 투톤 그레이", "t": "허리를 곧게 펴는 하루"}, {"c": "jo0ureyv2i", "n": "메모리폼 일체형 의자 통기성 방석 허리 등받이 쿠션 자세교정 사무실 차량용 허리받침", "t": "허리를 곧게 펴는 하루"}, {"c": "jni2ic77wm", "n": "르시랑스 버라이어티 드립백커피 세트", "t": "원두 향으로 시작"}, {"c": "jni19gcbss", "n": "드립핑크 에티오피아 예가체프 드립백 커피 산미강함, 10g, 1개, 20개입", "t": "원두 향으로 시작"}, {"c": "jni2ccsoii", "n": "드립핑크 브라질 드립백커피, 10g, 20개입, 1개", "t": "원두 향으로 시작"}, {"c": "jni2ehpzcm", "n": "굿픽샵 코스트코 테라로사 드립백 원두커피 330g + 유럽 수입 사탕 세트 증정, 330g, 33개입, 2개", "t": "원두 향으로 시작"}, {"c": "jo0kobpmxa", "n": "구름상상 과테말라 드립백 커피, 10g, 1개, 17개입", "t": "원두 향으로 시작"}, {"c": "jo0kwt2czi", "n": "코스트코 하마야 드립백 8g x 36", "t": "원두 향으로 시작"}, {"c": "jo0kfbd4qm", "n": "트라택 EPP 폼롤러 + 운동법 매뉴얼, 블랙, 1개", "t": "집에서 가볍게 스트레칭"}, {"c": "jni0io10ns", "n": "휴다온 요가 필라테스 마사지 폼롤러, 아이보리, 1개, 단일상품", "t": "집에서 가볍게 스트레칭"}, {"c": "jni0fuh3ui", "n": "코멧 EPP 폼롤러", "t": "집에서 가볍게 스트레칭"}, {"c": "jo0koijz3s", "n": "에바핏 EPP 폼롤러 90cm, 블랙, 1개", "t": "집에서 가볍게 스트레칭"}, {"c": "jni0ntqxka", "n": "코멧 스포츠 3D 입체 EVA 마사지 폼롤러", "t": "집에서 가볍게 스트레칭"}, {"c": "jo0ucfusqd", "n": "팀스핏 남성용 오버핏 꽈배기 니트 조끼 베스트 3Color", "t": "책 한 권의 여유"}, {"c": "jo0uk3jigs", "n": "라파클럽 남녀공용 니트 조끼 베스트", "t": "책 한 권의 여유"}, {"c": "jni2vdghts", "n": "휴그랩 무선 온열 눈마사지기, 단일상품, 단일 색상", "t": "책 한 권의 여유"}, {"c": "jni1xcbjnw", "n": "듀플렉스 쎄라아이 무선 온열 눈마사지기", "t": "책 한 권의 여유"}, {"c": "jo0utke5ry", "n": "노르잇 높이조절 독서대, PR02A", "t": "책 한 권의 여유"}, {"c": "jo0u2po2ns", "n": "다기능 승강식스탠드학습용 책장 거치대독서 목재 책상용 악보보기 거치대독서", "t": "책 한 권의 여유"}, {"c": "jo0va8shza", "n": "마리수 따뜻한 겨울 낚시장갑 방한 미끄럼방지 3컷 기모 장갑", "t": "겨울 낚시 준비"}, {"c": "jo0vjnmxdi", "n": "싸파 DK 오픈핑거 방한 낚시장갑 양손세트", "t": "겨울 낚시 준비"}, {"c": "jo0vsr78w4", "n": "해피데이 포켓형 대용량 핫팩 150g, 50개", "t": "겨울 낚시 준비"}, {"c": "jnizrh3uo0", "n": "하루온 군인핫팩 포켓용 대용량 핫팩 160g", "t": "겨울 낚시 준비"}, {"c": "jo0vbbzr6g", "n": "히트몬스터 청월 갯바위 방파제 원투낚시대 세트, 혼합색상", "t": "겨울 낚시 준비"}, {"c": "jo0vjrxmbi", "n": "ELLE PARIS 고급 속눈썹 트위저 핀셋", "t": "겨울 낚시 준비"}, {"c": "jni2p6wgtm", "n": "모엔 여성 양털 뽀글이 방한 슬리퍼 털실내화", "t": "발끝까지 따뜻하게"}, {"c": "jni2x4y7fy", "n": "곰돌이샵 뽀글뽀글 귀여운 곰돌이 부클 방한 슬리퍼 양털 실내화 커플 겨울 털 슬리퍼", "t": "발끝까지 따뜻하게"}, {"c": "jo0vsyvzbs", "n": "KC인증 무선 발바닥 케어기 휴대용 풋 케어 매트 발 릴렉스 홈케어", "t": "발끝까지 따뜻하게"}, {"c": "jo0v1dcit6", "n": "휴아르 발마사지기 EMS 발바닥 전기 온열 마사지기", "t": "발끝까지 따뜻하게"}, {"c": "jo0v9vmxqs", "n": "크리스마스 양말 선물 10종 세트 국산 (사은품 양말 1종, 쇼핑백 포함)", "t": "발끝까지 따뜻하게"}, {"c": "jo0widf0pa", "n": "닥스 남성용 신사 중목 체크 3족 양말 선물세트 + 쇼핑백", "t": "발끝까지 따뜻하게"}, {"c": "jo0wrj5pno", "n": "다퍼남 캔버스 방수 앞치마", "t": "간편한 저녁 한 끼"}, {"c": "jo0wz3vtbc", "n": "웰프런 메쉬 방수앞치마 H형 대", "t": "간편한 저녁 한 끼"}, {"c": "jo0winfj2q", "n": "더단백 드링크 초코", "t": "간편한 저녁 한 끼"}, {"c": "jo0wrts6vs", "n": "인테로 어나더레벨 단백질 쉐이크 쿠키앤크림맛", "t": "간편한 저녁 한 끼"}, {"c": "jo0wz9d2ye", "n": "투뿔 1++ 특수부위 한우선물세트 구이용 1kg, 1개", "t": "간편한 저녁 한 끼"}, {"c": "jo0w8p66ic", "n": "스타벅스 드립백 프리미엄 온라인 25p 선물세트", "t": "간편한 저녁 한 끼"}, {"c": "jo0xhco35m", "n": "베델루스 블루라이트 차단안경 뿔테 세미 오버사이즈 안경", "t": "눈이 편안한 하루"}, {"c": "jo0xqkuqbq", "n": "NEXT EDGE 잘어울리는 블루라이트 차단 메탈 다각형 안경테 남여공용", "t": "눈이 편안한 하루"}, {"c": "jo0xy1w6cm", "n": "메디아렌즈 습윤액 드롭액 15ml", "t": "눈이 편안한 하루"}, {"c": "jo0xhhv7ly", "n": "네코네코 반려동물 인공눈물", "t": "눈이 편안한 하루"}, {"c": "jni27nqnmg", "n": "[백화점 입점] 풀라스 7L 대용량 100도 가열 살균 무소음 복합식 가습기 자동 습도조절 가정용 사무실 대형 통세척 온열 무드등 신생아 아기 가열식 초음파 humidifier, 화이트, FL-HF5000", "t": "방을 맑게 하는 비밀"}, {"c": "jni3ak9avm", "n": "포른 UV살균 접이식 대용량 무드등 초음파 가습기 6L, 화이트, FUH001", "t": "방을 맑게 하는 비밀"}, {"c": "jo0kw3pnye", "n": "포른 UV 살균 올스텐 듀얼 미니 가습기 초음파 무선 사무실 탁상용 700ml, 크림화이트, SURH001", "t": "방을 맑게 하는 비밀"}, {"c": "jni3cplo9a", "n": "풀라스 UV 살균 탁상용 대용량 무선 미니 초음파 가습기, 화이트, FL-HF1000", "t": "방을 맑게 하는 비밀"}, {"c": "jo0k5k7qze", "n": "블랙앤데커 프리미엄 대용량 자연기화식 가습기, 그레이, BXEH3250-A", "t": "방을 맑게 하는 비밀"}, {"c": "jni3kj3jfc", "n": "Reunite 휴대용 무선 충전식 가습기 디지털 잔량 표시 사무실 침실 차량용 건조방지 저소음 가습기", "t": "방을 맑게 하는 비밀"}, {"c": "jni3mobvie", "n": "헤드웨이 남자 스파이크리스 다이얼 생활방수 운동화 크로스액트", "t": "가볍게 걷기 좋은 날"}, {"c": "jni3ugrfjo", "n": "이더커머스 남성 발편한 가벼운 운동화", "t": "가볍게 걷기 좋은 날"}, {"c": "jo0xqmpzbu", "n": "소웨이브 인체공학 신발깔창 발편한 푹신한 아치 쿠션 구름깔창", "t": "가볍게 걷기 좋은 날"}, {"c": "jo0xy2baza", "n": "깔창 남자 여성 족저근 푹신한 신발깔창", "t": "가볍게 걷기 좋은 날"}, {"c": "jo0x7jyx9o", "n": "C2 국산 양말 운동 기능성 러닝양말 ELITE 5PACK 러닝 골프 테니스 운동 마라톤 트레일러닝, 5개, 화이트", "t": "가볍게 걷기 좋은 날"}, {"c": "jo0ygpj0li", "n": "미즈노 남녀공용 플레이 더블 쿠션 미드", "t": "가볍게 걷기 좋은 날"}, {"c": "jo0yo9cf4s", "n": "리츠제이 스포츠 런닝 긴팔 트레이닝복 세트 사계절 경량 셋업", "t": "몸을 풀어 주는 스트레칭"}, {"c": "jo0yxokcbf", "n": "핏노블 남자 코듀로이 트레이닝복 세트 후드 셋업 골덴 기모 바지 오버핏 상하의", "t": "몸을 풀어 주는 스트레칭"}, {"c": "jni3blhjxe", "n": "노멀라이프 프리미엄 고출력 무선 전동 마사지건 + 전용 가방 세트 SM-001", "t": "몸을 풀어 주는 스트레칭"}, {"c": "jni3jg5upw", "n": "홈플래닛 미니 무선 전동 마사지건", "t": "몸을 풀어 주는 스트레칭"}, {"c": "jo0yguzbfc", "n": "월드판다 수납형 미니 폼롤러 마사지볼 5종 세트 셀프 전신 지압 스트레칭, 1세트, 올블랙", "t": "몸을 풀어 주는 스트레칭"}, {"c": "jo0ypbjqxe", "n": "코멧 스포츠 EPP 컴포트 폼롤러", "t": "몸을 풀어 주는 스트레칭"}];
+var BASE = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+var START_DAY = '2026-12-27';
+
+function kstDay(off) {
+  var d = new Date();
+  var k = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000 - (off || 0) * 86400000);
+  return k.getFullYear() + '-' + ('0' + (k.getMonth() + 1)).slice(-2) + '-' + ('0' + k.getDate()).slice(-2);
+}
+function compact(s) { return s.replace(/-/g, ''); }
+
+// 초당 약 2.5회 제한을 지켜 순서대로 읽는다 (한 번에 2개, 사이 400ms)
+var queue = [], active = 0, MAXC = 2, GAP = 400;
+function schedule(fn) { queue.push(fn); pump(); }
+var lastStart = 0;
+function pump() {
+  while (active < MAXC && queue.length) {
+    var now = Date.now();
+    if (now - lastStart < GAP) { setTimeout(pump, GAP - (now - lastStart)); return; }
+    lastStart = now; active++;
+    var fn = queue.shift();
+    fn(function () { active--; pump(); });
+  }
+}
+function getVal(key, cb) {
+  schedule(function (done) {
+    fetch(BASE + key, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 429) {
+        return new Promise(function (res) { setTimeout(res, 1100); }).then(function () { cb(null); });
+      }
+      return r.json().then(function (j) { cb(j.value); });
+    }).catch(function () { cb(null); }).then(function () { done(); });
+  });
+}
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function setNum(id, v) { document.getElementById(id).textContent = (v == null ? '-' : v); }
+
+(function () {
+  var today = kstDay(0), yday = kstDay(1);
+  var keys = {
+    today: 'd-' + today, yday: 'd-' + yday, total: 'total',
+    src: ['ref-naver', 'ref-threads', 'ref-direct', 'ref-instagram', 'ref-google', 'ref-daumkakao', 'ref-other']
+  };
+  getVal(keys.today, function (v) { setNum('v-today', v); });
+  getVal(keys.yday, function (v) { setNum('v-yday', v); });
+  getVal(keys.total, function (v) { setNum('v-total', v); });
+  var srcBox = document.getElementById('srcs');
+  var srcNames = { 'ref-naver': '네이버', 'ref-threads': '스레드', 'ref-direct': '직접(주소·앱 안에서 열기)', 'ref-instagram': '인스타그램', 'ref-google': '구글', 'ref-daumkakao': '다음·카카오', 'ref-other': '기타' };
+  keys.src.forEach(function (k) {
+    getVal(k, function (v) {
+      var row = el('div', 'row');
+      row.appendChild(el('span', '', srcNames[k]));
+      row.appendChild(el('span', 'v', String(v == null ? 0 : v)));
+      srcBox.appendChild(row);
+    });
+  });
+  var ct = {};
+  function showClicks() {
+    var ta = ct.ta || 0, tc = ct.tc || 0, aa = ct.aa || 0, ac = ct.ac || 0;
+    document.getElementById('c-today').textContent = ta + tc;
+    document.getElementById('c-total').textContent = aa + ac;
+    document.getElementById('c-a').textContent = ta + ' / ' + aa;
+    document.getElementById('c-c').textContent = tc + ' / ' + ac;
+  }
+  var cKeys = { ta: 'cld-' + compact(today) + '-a', tc: 'cld-' + compact(today) + '-c', aa: 'clt-a', ac: 'clt-c' };
+  Object.keys(cKeys).forEach(function (k) {
+    getVal(cKeys[k], function (v) { ct[k] = v || 0; showClicks(); });
+  });
+
+  // 숙소 링크별
+  var list = HOTELS.slice(), counts = {}, done = 0;
+  var hBox = document.getElementById('hotels');
+  function renderHotels() {
+    var showZero = document.getElementById('showzero').checked;
+    hBox.innerHTML = '';
+    var sorted = list.slice().sort(function (x, y) { return (counts[y.c] || 0) - (counts[x.c] || 0); });
+    sorted.forEach(function (h) {
+      var n = counts[h.c] || 0;
+      if (!showZero && !n) return;
+      var row = el('div', 'row');
+      row.appendChild(el('span', '', h.n + ' · ' + h.r));
+      row.appendChild(el('span', 'v', String(n)));
+      hBox.appendChild(row);
+    });
+    var any = sorted.some(function (h) { return (counts[h.c] || 0) > 0; });
+    if (!any && !showZero) hBox.appendChild(el('div', 'muted', '아직 눌린 숙소 링크가 없어요.'));
+  }
+  document.getElementById('showzero').addEventListener('change', renderHotels);
+  list.forEach(function (h) {
+    getVal('cl-a-' + h.c, function (v) {
+      counts[h.c] = v || 0; done++;
+      document.getElementById('pb').style.width = Math.round(done / list.length * 100) + '%';
+      document.getElementById('pnote').textContent = '읽는 중… ' + done + ' / ' + list.length;
+      if (done === list.length) { document.getElementById('pnote').textContent = '다 읽었어요.'; renderHotels(); }
+    });
+  });
+
+  // 쿠팡 링크별 (버튼을 누를 때만 읽는다)
+  var loaded = false;
+  document.getElementById('btn-prod').addEventListener('click', function () {
+    if (loaded) return;
+    loaded = true;
+    var pBox = document.getElementById('products'), pc = {}, pd = 0;
+    function renderProducts() {
+      var showZero = document.getElementById('showzero2').checked;
+      pBox.innerHTML = '';
+      var sorted = PRODUCTS.slice().sort(function (x, y) { return (pc[y.c] || 0) - (pc[x.c] || 0); });
+      sorted.forEach(function (p) {
+        var n = pc[p.c] || 0;
+        if (!showZero && !n) return;
+        var row = el('div', 'row');
+        row.appendChild(el('span', '', (p.n || '(이름 없음)') + (p.t ? ' · ' + p.t : '')));
+        row.appendChild(el('span', 'v', String(n)));
+        pBox.appendChild(row);
+      });
+      var any = sorted.some(function (p) { return (pc[p.c] || 0) > 0; });
+      if (!any && !showZero) pBox.appendChild(el('div', 'muted', '아직 눌린 쿠팡 링크가 없어요.'));
+    }
+    document.getElementById('showzero2').addEventListener('change', renderProducts);
+    PRODUCTS.forEach(function (p) {
+      getVal('cl-c-' + p.c, function (v) {
+        pc[p.c] = v || 0; pd++;
+        document.getElementById('pnote2').textContent = '읽는 중… ' + pd + ' / ' + PRODUCTS.length;
+        if (pd === PRODUCTS.length) { document.getElementById('pnote2').textContent = '다 읽었어요.'; renderProducts(); }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

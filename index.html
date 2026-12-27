@@ -491,6 +491,7 @@ body{
 .btn:active{transform:scale(.97)}
 .btn.key{background:var(--key);color:var(--on-key)}
 .btn.plain{background:var(--fill);color:var(--text)}
+.share-row{display:flex;margin:14px 0 0}
 .hint{
   margin:9px 0 0;
   font-size:12.5px;
@@ -769,6 +770,10 @@ body{
         <p class="hero-line" id="totalLine"></p>
         <p class="hero-sub" id="heroSub"></p>
       </section>
+
+      <div class="share-row">
+        <button type="button" class="btn plain" id="saveCard" hidden>오늘 운세 이미지로 저장</button>
+      </div>
 
       <section class="card life" aria-label="분야별 운세">
         <div class="row">
@@ -1419,6 +1424,279 @@ body{
     return { y: p[0], m: p[1], d: p[2] };
   }
 
+  // ---------------- 오늘의 운세 카드 이미지 ----------------
+  var lastFortune = null;
+  var CARD_SIGN = 'today-life.github.io';
+  var CARD_BTN_TEXT = '오늘 운세 이미지로 저장';
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function cardWrap(ctx, text, maxW) {
+    var out = [];
+    var paras = String(text || '').split('\n');
+    for (var p = 0; p < paras.length; p++) {
+      var words = paras[p].split(' ');
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          out.push(line);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+
+  function cardStars(ctx, x, y, n, size, alignRight) {
+    var step = size * 1.08;
+    var sx = alignRight ? x - step * 5 : x;
+    ctx.font = '700 ' + size + 'px ' + ctx.canvas._fam;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    for (var i = 0; i < 5; i++) {
+      ctx.fillStyle = i < n ? '#FFC94D' : 'rgba(255,255,255,0.18)';
+      ctx.fillText('★', sx + i * step, y);
+    }
+  }
+
+  function buildFortuneCard(f) {
+    var W = 1080;
+    var PAD = 76;
+    var innerW = W - PAD * 2;
+    var fam = 'sans-serif';
+    try { fam = getComputedStyle(document.body).fontFamily || fam; } catch (e) {}
+    var cvs = document.createElement('canvas');
+    var ctx = cvs.getContext('2d');
+    cvs._fam = fam;
+
+    function font(weight, size) { return weight + ' ' + size + 'px ' + fam; }
+
+    var heroLabel = ($('heroLabel') && $('heroLabel').textContent) || '오늘의 총운';
+
+    ctx.font = font(700, 46);
+    var totalLines = cardWrap(ctx, f.totalLine, innerW - 88);
+    ctx.font = font(400, 26);
+    var subLines = cardWrap(ctx, f.pillarText + ' · ' + f.relText, innerW - 88);
+
+    var rows = [];
+    CATS.forEach(function (c) {
+      ctx.font = font(400, 28);
+      rows.push({
+        name: c.name,
+        stars: f.cats[c.key].stars,
+        lines: cardWrap(ctx, f.cats[c.key].advice, innerW)
+      });
+    });
+
+    // ---- 높이 계산 ----
+    var y = 92;
+    var dateY = y + 46;
+    var metaY = dateY + 78;
+    y = metaY + 62;
+
+    var heroTop = y;
+    var totalLH = 62, subLH = 40, advLH = 42;
+    var heroH = 44 + 34 + 20 + 66 + 28 + totalLines.length * totalLH + 18 + subLines.length * subLH + 46;
+    y = heroTop + heroH + 46;
+
+    var rowHeights = [];
+    for (var r = 0; r < rows.length; r++) {
+      var rh = 44 + 14 + rows[r].lines.length * advLH + 34;
+      rowHeights.push(rh);
+      y += rh;
+    }
+    var luckyTop = y + 8;
+    var luckyH = 190;
+    y = luckyTop + luckyH + 56;
+    var signY = y;
+    var tagY = signY + 44;
+    var H = tagY + 40 + 76;
+
+    cvs.width = W;
+    cvs.height = H;
+    ctx = cvs.getContext('2d');
+    cvs._fam = fam;
+
+    // ---- 배경 ----
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0C1020');
+    bg.addColorStop(0.55, '#131A32');
+    bg.addColorStop(1, '#1C2550');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * 0.82, 40, 0, W * 0.82, 40, 620);
+    glow.addColorStop(0, 'rgba(255,209,102,0.16)');
+    glow.addColorStop(1, 'rgba(255,209,102,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, 700);
+
+    var seed = 20260426;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    for (var st = 0; st < 110; st++) {
+      var sx = rnd() * W, sy = rnd() * H, sr = 1 + rnd() * 2.4;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fillStyle = rnd() > 0.86 ? 'rgba(255,214,130,0.55)' : 'rgba(255,255,255,' + (0.12 + rnd() * 0.3) + ')';
+      ctx.fill();
+    }
+
+    // ---- 머리 ----
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#8F9AB8';
+    ctx.font = font(600, 30);
+    ctx.fillText('오늘의 운세', PAD, y);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = font(700, 58);
+    ctx.fillText(f.dateText, PAD, dateY);
+    ctx.fillStyle = '#B4BCCB';
+    ctx.font = font(400, 30);
+    ctx.fillText(f.metaText, PAD, metaY);
+
+    // ---- 총운 패널 ----
+    ctx.fillStyle = 'rgba(255,255,255,0.065)';
+    cardRoundRect(ctx, PAD, heroTop, innerW, heroH, 34);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,209,102,0.33)';
+    ctx.lineWidth = 2;
+    cardRoundRect(ctx, PAD, heroTop, innerW, heroH, 34);
+    ctx.stroke();
+
+    var hx = PAD + 44;
+    var hy = heroTop + 44;
+    ctx.fillStyle = '#FFD166';
+    ctx.font = font(600, 30);
+    ctx.fillText(heroLabel, hx, hy);
+    hy += 34 + 20;
+    cardStars(ctx, hx, hy, f.total, 60, false);
+    hy += 66 + 28;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = font(700, 46);
+    for (var tl = 0; tl < totalLines.length; tl++) {
+      ctx.fillText(totalLines[tl], hx, hy);
+      hy += totalLH;
+    }
+    hy += 18;
+    ctx.fillStyle = '#A7B0C6';
+    ctx.font = font(400, 26);
+    for (var sl = 0; sl < subLines.length; sl++) {
+      ctx.fillText(subLines[sl], hx, hy);
+      hy += subLH;
+    }
+
+    // ---- 분야별 운세 ----
+    var ry = heroTop + heroH + 46;
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = font(700, 36);
+      ctx.fillText(row.name, PAD, ry);
+      cardStars(ctx, PAD + innerW, ry + 1, row.stars, 34, true);
+      ry += 44 + 14;
+      ctx.fillStyle = '#B9C1D4';
+      ctx.font = font(400, 28);
+      for (var li = 0; li < row.lines.length; li++) {
+        ctx.fillText(row.lines[li], PAD, ry);
+        ry += advLH;
+      }
+      ry += 34;
+      if (i < rows.length - 1) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(PAD, ry - 17);
+        ctx.lineTo(PAD + innerW, ry - 17);
+        ctx.stroke();
+      }
+    }
+
+    // ---- 행운 ----
+    ctx.fillStyle = 'rgba(255,255,255,0.055)';
+    cardRoundRect(ctx, PAD, luckyTop, innerW, luckyH, 30);
+    ctx.fill();
+
+    var colW = innerW / 3;
+    var luckItems = [
+      { k: '행운의 색', v: f.lucky.color.name, hex: f.lucky.color.hex },
+      { k: '행운의 숫자', v: String(f.lucky.number) },
+      { k: '행운의 방향', v: f.lucky.dir }
+    ];
+    for (var ci = 0; ci < 3; ci++) {
+      var cx = PAD + colW * ci + 40;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#8F9AB8';
+      ctx.font = font(500, 26);
+      ctx.fillText(luckItems[ci].k, cx, luckyTop + 38);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = font(700, 40);
+      if (luckItems[ci].hex) {
+        ctx.beginPath();
+        ctx.arc(cx + 17, luckyTop + 112, 17, 0, Math.PI * 2);
+        ctx.fillStyle = luckItems[ci].hex;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(luckItems[ci].v, cx + 46, luckyTop + 88);
+      } else {
+        ctx.fillText(luckItems[ci].v, cx, luckyTop + 88);
+      }
+    }
+
+    // ---- 꼬리 ----
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#7C86A0';
+    ctx.font = font(600, 30);
+    ctx.fillText(CARD_SIGN, W / 2, signY);
+    ctx.fillStyle = '#5E6A88';
+    ctx.font = font(400, 26);
+    ctx.fillText('생년월일로 보는 오늘의 운세', W / 2, tagY);
+
+    return cvs;
+  }
+
+  function saveFortuneCard() {
+    var btn = $('saveCard');
+    if (!lastFortune) return;
+    try {
+      var cvs = buildFortuneCard(lastFortune);
+      var url = cvs.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '오늘의운세_' + lastFortune.dateStr + '.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (btn) {
+        btn.textContent = '이미지를 만들었어요';
+        setTimeout(function () { btn.textContent = CARD_BTN_TEXT; }, 2400);
+      }
+    } catch (e) {
+      if (btn) {
+        btn.textContent = '이미지를 만들지 못했어요';
+        setTimeout(function () { btn.textContent = CARD_BTN_TEXT; }, 2400);
+      }
+    }
+  }
+
+  if ($('saveCard')) $('saveCard').addEventListener('click', saveFortuneCard);
+
   function renderFortune() {
     var now = kstParts(new Date());
     var todayStr = dateKeyOf(now);
@@ -1445,6 +1723,8 @@ body{
       $('luckyColor').textContent = '—';
       $('luckyNumber').textContent = '—';
       $('luckyDir').textContent = '—';
+      lastFortune = null;
+      $('saveCard').hidden = true;
       currentDir = '';
       $('luckyTrip').hidden = true;
       var nh = document.querySelectorAll('.luck-hotel');
@@ -1455,6 +1735,8 @@ body{
     }
 
     var f = computeFortune(target, birth);
+    lastFortune = f;
+    $('saveCard').hidden = false;
     $('dateLine').textContent = f.dateText;
     $('metaLine').textContent = f.metaText;
     $('totalStars').innerHTML = starsHtml(f.total, true);

@@ -2192,9 +2192,10 @@ body{
       if (localStorage.getItem('tl_me') === '1') return;
     } catch (e) {}
     var r = (document.referrer || '').toLowerCase();
-    // 오늘의 운세(메인) 등 같은 사이트 안에서 넘어온 경우는 새 방문으로 세지 않는다
+    var internal = false;
+    // 오늘의 운세(메인) 등 같은 사이트 안에서 넘어온 경우
     try {
-      if (r && new URL(r).origin === location.origin) return;
+      if (r && new URL(r).origin === location.origin) internal = true;
     } catch (e) {}
     var d = new Date();
     var kst = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
@@ -2204,8 +2205,6 @@ body{
       if (window.fetch) fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
       else { var img = new Image(); img.src = url; }
     }
-    hit('total');
-    hit('d-' + day);
     var src = 'direct';
     if (r) {
       if (r.indexOf('threads') >= 0) src = 'threads';
@@ -2215,6 +2214,14 @@ body{
       else if (r.indexOf('daum') >= 0 || r.indexOf('kakao') >= 0) src = 'daumkakao';
       else src = 'other';
     }
+    // 이름 궁합 전용 집계 — 이 페이지가 실제로 열릴 때마다 1회(운세 메인에서 넘어온 경우도 포함)
+    hit('gh-total');
+    hit('gh-d-' + day);
+    hit('gh-ref-' + (internal ? 'internal' : src));
+    // 통합 집계 — 같은 사이트 안에서 넘어온 경우는 새 방문으로 세지 않는다 (기존 규칙 그대로)
+    if (internal) return;
+    hit('total');
+    hit('d-' + day);
     hit('ref-' + src);
   } catch (e) {}
 })();
@@ -2233,11 +2240,12 @@ body{
       } catch (e) {}
       var img = new Image(); img.src = url;
     }
-    function ymd() {
+    function day() {
       var d = new Date();
       var k = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
-      return k.getFullYear() + ('0' + (k.getMonth() + 1)).slice(-2) + ('0' + k.getDate()).slice(-2);
+      return k.getFullYear() + '-' + ('0' + (k.getMonth() + 1)).slice(-2) + '-' + ('0' + k.getDate()).slice(-2);
     }
+    function ymd() { return day().replace(/-/g, ''); }
     document.addEventListener('click', function (ev) {
       var el = ev.target;
       while (el && el !== document && !(el.tagName && el.tagName.toUpperCase() === 'A')) el = el.parentElement;
@@ -2252,9 +2260,14 @@ body{
       }
       if (!kind) return;
       var code = m[1].toLowerCase();
+      // 통합 집계 (기존 그대로)
       hit('cl-' + kind + '-' + code);
       hit('clt-' + kind);
       hit('cld-' + ymd() + '-' + kind);
+      // 이름 궁합 전용 집계
+      hit('gh-cl-' + kind + '-' + code);
+      hit('gh-clt-' + kind);
+      hit('gh-cld-' + day());
     }, true);
   } catch (e) {}
 })();

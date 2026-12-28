@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>이름 궁합 — 오늘의 운세</title>
+<meta name="description" content="이름과 생일의 기운을 견주어 보는 기분 좋은 이름 궁합. 한 줄 총평과 세부 궁합, 어울리는 아이템과 함께 가면 좋은 여행지·근처 숙소를 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 운세">
+<meta property="og:title" content="이름 궁합 — 오늘의 운세">
+<meta property="og:description" content="이름과 생일의 기운을 견주어 보는 기분 좋은 이름 궁합. 한 줄 총평과 세부 궁합, 어울리는 아이템과 함께 가면 좋은 여행지·근처 숙소를 알려 드려요.">
+<meta property="og:url" content="https://today-life.github.io/gunghap.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://today-life.github.io/og_image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이름 궁합 — 오늘의 운세">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://today-life.github.io/og_image.png">
+<meta name="naver-site-verification" content="eea05c4f1b92e89e2983a9e34645e79fa6b80d7a">
+<link rel="canonical" href="https://today-life.github.io/gunghap.html">
+<meta name="theme-color" content="#EEF3FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1120" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2A5A'/%3E%3Cpath d='M32 49s-15-9.2-15-20.5A8.8 8.8 0 0 1 32 23a8.8 8.8 0 0 1 15 5.5C47 39.8 32 49 32 49z' fill='%23FFD166'/%3E%3C/svg%3E">
+<style>
+/*
+  이름 궁합 — 오늘의 운세의 색과 분위기를 그대로 이어받은 예시 화면
+  (새벽 하늘 남색 --key:#1E2A5A, 연푸른 바탕 --ground:#EEF3FA, 흰 카드 --card:#FFFFFF, 금빛 별 --star:#DD9700)
+  재미로 보는 긍정 해석만 담았고, 같은 이름·생일·관계를 넣으면 언제나 같은 결과가 나온다.
+*/
+:root{
+  --ground:#EEF3FA;
+  --card:#FFFFFF;
+  --fill:#F1F5FB;
+  --text:#121723;
+  --quiet:#566072;
+  --faint:#98A2B3;
+  --key:#1E2A5A;
+  --on-key:#FFFFFF;
+  --star:#DD9700;
+  --star-off:rgba(18,23,35,.16);
+  --hero-on:#FFD166;
+  --hero-off:rgba(255,255,255,.28);
+  --hero-quiet:rgba(255,255,255,.8);
+  --notice-bg:#FFFFFF;
+  --red:#C93A3A;
+  --amber:#A86200;
+  --green:#1F8A4C;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0D1120;
+    --card:#161B2C;
+    --fill:rgba(255,255,255,.07);
+    --text:#F3F5FA;
+    --quiet:#B4BCCB;
+    --faint:#7C8598;
+    --key:#F3F5FA;
+    --on-key:#141A2B;
+    --star:#FFC94D;
+    --star-off:rgba(243,245,250,.2);
+    --notice-bg:#161B2C;
+    --red:#FF7B7B;
+    --amber:#FFC15E;
+    --green:#6FD69B;
+  }
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard, system-ui, sans-serif;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:560px;
+  margin:0 auto;
+  padding:20px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 머리말 ---------- */
+.head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.app-title{
+  margin:0 0 2px;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:17px;
+  letter-spacing:.01em;
+  color:var(--quiet);
+}
+.date-line{
+  margin:0;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:27px;
+  line-height:1.18;
+  letter-spacing:-.01em;
+  color:var(--text);
+  text-wrap:balance;
+}
+.meta{
+  margin:7px 0 0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin:0 0 6px;
+  padding:3px 0;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--quiet);
+  text-decoration:none;
+}
+.back-link:hover,.back-link:focus-visible{color:var(--text)}
+.foot-link{
+  color:var(--quiet);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+
+/* ---------- 공통 조각 ---------- */
+.glyph{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{
+  background:var(--card);
+  border-radius:20px;
+}
+.btn{
+  appearance:none;
+  border:none;
+  border-radius:12px;
+  min-height:44px;
+  padding:0 14px;
+  flex:1;
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn.key{background:var(--key);color:var(--on-key)}
+.btn.plain{background:var(--fill);color:var(--text)}
+.share-row{display:flex;gap:8px;margin:14px 0 0}
+.btn.save{background:linear-gradient(135deg,#3F56B8,#1E2A5A);color:#FFFFFF;box-shadow:0 4px 12px rgba(30,42,90,.28)}
+.btn.share{background:linear-gradient(135deg,#FFD166,#F2A93B);color:#2A1D00;box-shadow:0 4px 12px rgba(242,169,59,.32)}
+.hint{
+  margin:9px 0 0;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.hint-inline{font-weight:400;color:var(--quiet);font-size:12px}
+.foot{
+  margin:22px 0 0;
+  text-align:center;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--quiet);
+}
+.disclosure{
+  margin:11px 2px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+
+/* ---------- 입력 화면 ---------- */
+.form-card{padding:16px 18px 17px}
+.field-label{
+  display:block;
+  margin:0 0 8px;
+  font-size:13px;
+  line-height:1.45;
+  color:var(--quiet);
+}
+.field-gap{margin-top:14px}
+.rel-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rel-tab{
+  appearance:none;
+  border:none;
+  min-height:48px;
+  padding:0 10px;
+  border-radius:14px;
+  background:var(--fill);
+  color:var(--quiet);
+  font:inherit;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.rel-tab:active{transform:scale(.97)}
+.rel-tab.on{
+  background:var(--key);
+  color:var(--on-key);
+  font-weight:700;
+  box-shadow:0 4px 12px rgba(30,42,90,.22);
+}
+@media (prefers-color-scheme: dark){
+  .rel-tab.on{box-shadow:none}
+}
+.rel-desc{
+  margin:10px 0 0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.form-stack{margin-top:12px}
+.person-card{padding:16px 18px 18px}
+.person-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 12px;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--text);
+}
+.person-badge{
+  flex:none;
+  display:inline-grid;
+  place-items:center;
+  min-width:38px;
+  height:26px;
+  padding:0 10px;
+  border-radius:999px;
+  background:var(--key);
+  color:var(--on-key);
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1;
+}
+.person-badge.other{background:var(--star);color:#241800}
+.text-input{
+  width:100%;
+  min-height:48px;
+  border:none;
+  border-radius:12px;
+  background:var(--fill);
+  color:var(--text);
+  font:inherit;
+  font-size:16px;
+  padding:0 14px;
+}
+.text-input::placeholder{color:var(--faint);opacity:1}
+.text-input:focus{outline:2px solid var(--key);outline-offset:-2px}
+.text-input.bad{outline:2px solid var(--red);outline-offset:-2px}
+.pick-row{display:flex;gap:8px}
+.pick-row select{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:1;
+  min-width:0;
+  min-height:46px;
+  border:none;
+  border-radius:12px;
+  background:var(--fill);
+  color:var(--text);
+  font:inherit;
+  font-size:15px;
+  padding:0 10px;
+  text-align:center;
+  text-align-last:center;
+}
+.pick-row select.empty{color:var(--faint)}
+.pick-row select:focus{outline:2px solid var(--key);outline-offset:-2px}
+.pair-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:24px;
+  margin:2px 10px;
+}
+.pair-link i{flex:1;border-top:2px dotted var(--star-off)}
+.pair-link .glyph{width:18px;height:18px;color:var(--star)}
+.btn.go{
+  display:block;
+  width:100%;
+  min-height:54px;
+  margin-top:16px;
+  border-radius:16px;
+  font-size:17px;
+  font-weight:700;
+  flex:none;
+}
+.form-error{
+  margin:10px 2px 0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--red);
+}
+.form-error[hidden]{display:none}
+.privacy-note{
+  margin:10px 4px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+
+/* ---------- 총운 카드 ---------- */
+.hero{
+  color:#FFFFFF;
+  border-radius:20px;
+  padding:20px 20px 18px;
+  overflow:hidden;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.85) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 28% 68%, rgba(255,255,255,.60) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 46% 34%, rgba(255,255,255,.80) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 63% 76%, rgba(255,255,255,.55) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 78% 26%, rgba(255,255,255,.85) 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 90% 58%, rgba(255,255,255,.65) 50%, transparent 52%),
+    linear-gradient(180deg, rgba(12,16,40,.08) 0%, rgba(12,16,40,.58) 100%),
+    linear-gradient(135deg, #1B2450 0%, #14181F 55%, #0E1220 100%);
+}
+.hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.hero-label{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--hero-quiet);
+}
+.hero-names{
+  font-size:13px;
+  font-weight:600;
+  color:var(--hero-quiet);
+  text-align:right;
+}
+.hero-score-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:12px 0 0;
+}
+.hero-score{
+  display:inline-flex;
+  align-items:baseline;
+  gap:2px;
+  font-size:19px;
+  font-weight:600;
+  line-height:1;
+  color:#FFFFFF;
+}
+.hero-score strong{
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:50px;
+  line-height:.95;
+  color:var(--hero-on);
+}
+.hero-line{
+  margin:12px 0 0;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:22px;
+  line-height:1.36;
+  letter-spacing:-.005em;
+  color:#FFFFFF;
+  text-wrap:balance;
+}
+.hero-sub{
+  margin:10px 0 0;
+  font-size:13px;
+  line-height:1.55;
+  color:var(--hero-quiet);
+}
+
+/* ---------- 별점 ---------- */
+.stars{display:inline-flex;align-items:center;gap:2px}
+.stars .glyph{width:17px;height:17px;color:var(--star-off);fill:var(--star-off)}
+.stars .glyph.on{color:var(--star);fill:var(--star)}
+.stars.lg .glyph{width:20px;height:20px}
+.hero .stars .glyph{color:var(--hero-off);fill:var(--hero-off)}
+.hero .stars .glyph.on{color:var(--hero-on);fill:var(--hero-on)}
+
+/* ---------- 세부 궁합 ---------- */
+.fortune-col > * + *{margin-top:14px}
+.life{padding:6px 18px}
+.row{padding:12px 0}
+.row-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.row-name{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:15px;
+  font-weight:600;
+  color:var(--text);
+}
+.row-name .glyph{width:20px;height:20px;color:var(--quiet)}
+.advice{
+  margin:6px 0 0;
+  font-size:14.5px;
+  line-height:1.58;
+  color:var(--text);
+}
+
+/* ---------- 생일 한 줄 ---------- */
+.season{padding:14px 18px 15px}
+.season[hidden]{display:none}
+.season-k{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0 0 6px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--quiet);
+}
+.season-k .glyph{width:16px;height:16px}
+.season-line{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.58;
+  color:var(--text);
+}
+
+/* ---------- 추천 아이템 ---------- */
+.shop-col{margin-top:26px}
+.theme-title{
+  margin:0 0 2px;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:19px;
+  line-height:1.3;
+  color:var(--text);
+  text-wrap:balance;
+}
+.theme-desc{
+  margin:0 0 12px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--quiet);
+}
+.rec{padding:14px}
+.rec-top{display:flex;gap:12px;align-items:flex-start}
+.rec-thumb{
+  flex:none;
+  width:110px;
+  height:110px;
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--fill);
+}
+.rec-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rec-info{flex:1;min-width:0}
+.rec-cat{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--fill);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--quiet);
+}
+.rec-name{
+  margin:7px 0 5px;
+  font-size:14.5px;
+  line-height:1.42;
+  font-weight:600;
+  color:var(--text);
+}
+.rec-price{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0;
+  font-size:16.5px;
+  font-weight:700;
+  color:var(--text);
+}
+.rocket{
+  padding:2px 6px;
+  border-radius:6px;
+  background:var(--fill);
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--quiet);
+}
+.rocket[hidden]{display:none}
+.rec-note{
+  margin:12px 2px;
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--quiet);
+}
+.buy{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  border-radius:12px;
+  background:var(--key);
+  color:var(--on-key);
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform .12s ease-out;
+}
+.buy:active{transform:scale(.97)}
+.rec-buy{min-height:50px;font-size:15px;font-weight:700}
+
+/* ---------- 여행지·숙소 고르기 (입력 화면) ---------- */
+.travel-pick{padding:16px 18px 17px;margin-top:12px}
+.travel-pick[hidden],.travel-col[hidden]{display:none}
+.person-badge.travel{background:var(--star);color:#241800}
+.travel-desc{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--quiet)}
+.loc-btn{
+  width:100%;
+  min-height:48px;
+  border-radius:14px;
+  font-size:15px;
+  font-weight:600;
+  background:var(--fill);
+  color:var(--key);
+  box-shadow:inset 0 0 0 1.5px var(--star-off);
+}
+.loc-btn[disabled]{opacity:.55;cursor:default}
+.loc-status{margin:10px 2px 0;font-size:13px;line-height:1.5;color:var(--quiet)}
+.loc-status.on{color:var(--key);font-weight:600}
+.loc-privacy{margin:12px 2px 0;font-size:12px;line-height:1.5;color:var(--quiet)}
+.region-select{
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  min-height:46px;
+  border:none;
+  border-radius:12px;
+  background-color:var(--fill);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398A2B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:18px 18px;
+  color:var(--text);
+  font:inherit;
+  font-size:15px;
+  padding:0 40px 0 14px;
+  cursor:pointer;
+}
+.region-select.empty{color:var(--faint)}
+.region-select:focus{outline:2px solid var(--key);outline-offset:-2px}
+.region-select[disabled]{opacity:.55;cursor:default}
+
+/* ---------- 함께 가면 좋은 여행지 · 근처 숙소 (결과 화면) ---------- */
+.travel-col{margin-top:26px}
+.travel-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.trip-card{padding:16px 18px 17px}
+.trip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trip-area{font-size:12.5px;font-weight:600;color:var(--quiet)}
+.trip-place{
+  margin:9px 0 0;
+  font-family:Jua, Pretendard, sans-serif;
+  font-weight:400;
+  font-size:25px;
+  line-height:1.25;
+  color:var(--text);
+  text-wrap:balance;
+}
+.trip-lead{margin:7px 0 0;font-size:14.5px;line-height:1.55;font-weight:600;color:var(--text)}
+.trip-note{margin:6px 0 0;font-size:14px;line-height:1.58;color:var(--quiet)}
+.trip-line{
+  margin:12px 0 0;
+  padding-top:11px;
+  border-top:1px dashed var(--star-off);
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--text);
+}
+.hotel-card{padding:14px 14px 15px}
+.hotel-thumb{
+  border-radius:14px;
+  overflow:hidden;
+  background:var(--fill);
+  aspect-ratio:16/10;
+  margin-bottom:12px;
+}
+.hotel-thumb[hidden]{display:none}
+.hotel-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.hotel-name{margin:7px 0 4px;font-size:16px;line-height:1.4;font-weight:700;color:var(--text)}
+.hotel-rating{display:flex;align-items:center;gap:5px;margin:0;font-size:13px;line-height:1.5;color:var(--quiet)}
+.hotel-rating[hidden]{display:none}
+.hotel-star{width:15px;height:15px;color:var(--star);fill:var(--star)}
+.hotel-near{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.hotel-near[hidden],.hotel-note[hidden]{display:none}
+.hotel-note{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--quiet)}
+.hotel-buy{margin-top:12px;min-height:48px;font-size:15px;font-weight:700}
+
+/* ---------- 다시 해 보기 ---------- */
+.again-wrap{display:flex;justify-content:center;margin-top:22px}
+.btn.again{
+  width:100%;
+  max-width:360px;
+  flex:none;
+  min-height:52px;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:700;
+  background:var(--card);
+  color:var(--key);
+  box-shadow:0 2px 10px rgba(30,42,90,.10);
+}
+@media (prefers-color-scheme: dark){
+  .btn.again{box-shadow:none;outline:1.5px solid var(--fill);outline-offset:-1.5px}
+}
+#formView[hidden],
+#resultView[hidden]{display:none}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 820px){
+  .wrap{max-width:900px}
+  body[data-view="form"] .wrap{max-width:560px}
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+    gap:28px;
+    align-items:start;
+  }
+  .shop-col{margin-top:0}
+  .disclosure{margin-top:12px}
+  .travel-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+}
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SP3R6X99N2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SP3R6X99N2');
+</script>
+</head>
+<body data-view="form">
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="glyph-star" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M12 3.6l2.55 5.2 5.75.83-4.15 4.05.98 5.72L12 16.7l-5.13 2.7.98-5.72L3.7 9.63l5.75-.83L12 3.6z"/>
+  </symbol>
+  <symbol id="glyph-heart" viewBox="0 0 24 24">
+    <path d="M12 20s-7.4-4.5-7.4-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.4 2.5C19.4 15.5 12 20 12 20z"/>
+  </symbol>
+  <symbol id="glyph-chat" viewBox="0 0 24 24">
+    <path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v7.5a1.5 1.5 0 0 1-1.5 1.5H12l-4 3.2v-3.2H4.5A1.5 1.5 0 0 1 3 14.5V7a1.5 1.5 0 0 1 1.5-1.5z"/>
+    <path d="M8 10.3h.01M12 10.3h.01M16 10.3h.01"/>
+  </symbol>
+  <symbol id="glyph-home" viewBox="0 0 24 24">
+    <path d="M4 11l8-6.5 8 6.5"/>
+    <path d="M6 9.8V19h12V9.8"/>
+    <path d="M10 19v-4.5h4V19"/>
+  </symbol>
+  <symbol id="glyph-sprout" viewBox="0 0 24 24">
+    <path d="M12 20v-7"/>
+    <path d="M12 13c0-3.3 2.2-5.5 5.5-5.5 0 3.3-2.2 5.5-5.5 5.5z"/>
+    <path d="M12 15c0-2.7-1.9-4.7-4.7-4.7 0 2.7 1.9 4.7 4.7 4.7z"/>
+  </symbol>
+  <symbol id="glyph-moon" viewBox="0 0 24 24">
+    <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>
+  </symbol>
+</svg>
+
+<main class="wrap">
+  <header class="head">
+    <div class="head-text">
+      <a class="back-link" href="./index.html">← 오늘의 운세로</a>
+      <p class="app-title">오늘의 운세</p>
+      <h1 class="date-line">이름 궁합</h1>
+      <p class="meta">이름과 생일의 기운으로 보는 기분 좋은 궁합</p>
+    </div>
+  </header>
+
+  <!-- 입력 화면 -->
+  <section id="formView" aria-label="이름 궁합 넣기">
+    <div class="card form-card">
+      <p class="field-label" id="relLabel">어떤 사이인가요?</p>
+      <div class="rel-tabs" role="group" aria-labelledby="relLabel">
+        <button type="button" class="rel-tab on" id="tabCouple" data-rel="couple" aria-pressed="true">연인 · 썸</button>
+        <button type="button" class="rel-tab" id="tabFriend" data-rel="friend" aria-pressed="false">친구 · 단짝</button>
+      </div>
+      <p class="rel-desc" id="relDesc">설레는 사이에 어울리는 해석과 커플 아이템 하나를 추천해 드려요.</p>
+    </div>
+
+    <div class="form-stack">
+      <section class="card person-card" aria-labelledby="meHead">
+        <p class="person-head" id="meHead"><span class="person-badge">나</span>내 정보</p>
+        <label class="field-label" for="meName">이름 <span class="hint-inline">(꼭 넣어 주세요)</span></label>
+        <input class="text-input" id="meName" type="text" maxlength="12" placeholder="이름을 적어 주세요" autocomplete="off">
+        <label class="field-label field-gap" for="meY">생년월일 <span class="hint-inline">(선택 — 넣으면 한 줄 더 풀어 드려요)</span></label>
+        <div class="pick-row">
+          <select id="meY" class="empty" aria-label="나의 태어난 해"></select>
+          <select id="meM" class="empty" aria-label="나의 태어난 달"></select>
+          <select id="meD" class="empty" aria-label="나의 태어난 날"></select>
+        </div>
+      </section>
+
+      <div class="pair-link" aria-hidden="true"><i></i><svg class="glyph"><use href="#glyph-heart"></use></svg><i></i></div>
+
+      <section class="card person-card" aria-labelledby="youHead">
+        <p class="person-head" id="youHead"><span class="person-badge other">상대</span>상대 정보</p>
+        <label class="field-label" for="youName">이름 <span class="hint-inline">(꼭 넣어 주세요)</span></label>
+        <input class="text-input" id="youName" type="text" maxlength="12" placeholder="이름을 적어 주세요" autocomplete="off">
+        <label class="field-label field-gap" for="youY">생년월일 <span class="hint-inline">(선택)</span></label>
+        <div class="pick-row">
+          <select id="youY" class="empty" aria-label="상대의 태어난 해"></select>
+          <select id="youM" class="empty" aria-label="상대의 태어난 달"></select>
+          <select id="youD" class="empty" aria-label="상대의 태어난 날"></select>
+        </div>
+      </section>
+    </div>
+
+    <section class="card travel-pick" id="travelPick" aria-labelledby="tpHead">
+      <p class="person-head" id="tpHead"><span class="person-badge travel">여행</span>함께 가면 좋은 여행지·숙소</p>
+      <p class="travel-desc">궁합에 어울리는 여행지 한 곳과 그 근처 숙소를 골라 드려요. 위치를 허용하면 지금 계신 곳에서 가까운 지역으로 골라 드려요.</p>
+      <button type="button" class="btn plain loc-btn" id="locBtn" disabled>내 위치로 가까운 여행지 찾기</button>
+      <p class="loc-status" id="locStatus" role="status">위치를 허용하면 지금 계신 곳에서 가까운 곳으로 골라 드려요. 원하지 않으면 아래에서 지역을 직접 골라 주세요.</p>
+      <label class="field-label field-gap" for="regionSel">지역 직접 고르기 <span class="hint-inline">(선택)</span></label>
+      <select class="text-input region-select empty" id="regionSel" aria-label="여행 지역 고르기" disabled></select>
+      <p class="loc-privacy">위치는 이 기기 안에서만 가까운 지역을 고르는 데 쓰고, 어디에도 보내거나 저장하지 않아요.</p>
+    </section>
+
+    <button type="button" class="btn key go" id="goBtn">궁합 보기</button>
+    <p class="form-error" id="formError" role="alert" hidden></p>
+    <p class="privacy-note">이름과 생년월일은 궁합을 보는 데에만 쓰고, 어디에도 보내거나 저장하지 않아요.</p>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="resultView" hidden aria-label="이름 궁합 결과">
+    <div class="layout">
+      <div class="fortune-col">
+        <section class="hero">
+          <div class="hero-top">
+            <span class="hero-label" id="heroLabel">연인 궁합</span>
+            <span class="hero-names" id="heroNames"></span>
+          </div>
+          <div class="hero-score-row">
+            <span class="hero-score"><strong id="scoreNum">0</strong>점</span>
+            <span id="scoreStars"></span>
+          </div>
+          <p class="hero-line" id="heroLine"></p>
+          <p class="hero-sub" id="heroSub"></p>
+        </section>
+
+        <div class="share-row">
+          <button type="button" class="btn save" id="saveCard">이미지로 저장</button>
+          <button type="button" class="btn share" id="shareCard">공유하기</button>
+        </div>
+        <p class="hint">공유하기를 누르면 결과 글과 사이트 링크가 함께 가요.</p>
+
+        <section class="card life" aria-label="세부 궁합" id="lifeCard"></section>
+
+        <section class="card season" id="seasonCard" hidden>
+          <p class="season-k"><svg class="glyph" aria-hidden="true"><use href="#glyph-moon"></use></svg>생일로 한 줄 더</p>
+          <p class="season-line" id="seasonLine"></p>
+        </section>
+      </div>
+
+      <div class="shop-col">
+        <h2 class="theme-title" id="shopTitle">연인에게 어울리는 커플 아이템 하나</h2>
+        <p class="theme-desc">궁합에 어울리는 아이템을 딱 하나만 골라 봤어요.</p>
+        <div class="card rec" id="recCard">
+          <div class="rec-top">
+            <div class="rec-thumb"><img id="recImg" alt="" decoding="async"></div>
+            <div class="rec-info">
+              <span class="rec-cat" id="recCat">커플 아이템</span>
+              <p class="rec-name" id="recName"></p>
+              <p class="rec-price"><span id="recPrice"></span><span class="rocket" id="recRocket">로켓배송</span></p>
+            </div>
+          </div>
+          <p class="rec-note" id="recNote"></p>
+          <a class="buy rec-buy" id="recBuy" href="#" target="_blank" rel="noopener sponsored">쿠팡에서 보기</a>
+        </div>
+        <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </div>
+
+    <section class="travel-col" id="travelSection" aria-label="함께 가면 좋은 여행지">
+      <h2 class="theme-title">함께 가면 좋은 여행지</h2>
+      <p class="theme-desc">궁합에 어울리는 여행지 한 곳과 그 근처 숙소를 골라 봤어요.</p>
+      <div class="travel-grid">
+        <div class="card trip-card">
+          <div class="trip-head">
+            <span class="rec-cat" id="tripBasis">지금 계신 곳에서 가까운 곳</span>
+            <span class="trip-area" id="tripArea"></span>
+          </div>
+          <p class="trip-place" id="tripPlace"></p>
+          <p class="trip-lead" id="tripLead"></p>
+          <p class="trip-note" id="tripNote"></p>
+          <p class="trip-line" id="tripLine"></p>
+        </div>
+        <div class="card hotel-card">
+          <div class="hotel-thumb" id="hotelThumb"><img id="hotelImg" alt="" decoding="async"></div>
+          <span class="rec-cat">근처 숙소 추천</span>
+          <p class="hotel-name" id="hotelName"></p>
+          <p class="hotel-rating" id="hotelRatingRow"><svg class="glyph hotel-star" aria-hidden="true"><use href="#glyph-star"></use></svg><span id="hotelRating"></span></p>
+          <p class="hotel-near" id="hotelNear"></p>
+          <p class="hotel-note" id="hotelNote"></p>
+          <a class="buy hotel-buy" id="hotelLink" href="#" target="_blank" rel="noopener sponsored">아고다에서 보기</a>
+        </div>
+      </div>
+      <p class="disclosure">아고다 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <div class="again-wrap">
+      <button type="button" class="btn plain again" id="againBtn">다시 해 보기</button>
+    </div>
+  </section>
+
+  <p class="foot"><a class="foot-link" href="./index.html">← 오늘의 운세로</a><br>이름 궁합은 재미로 보는 기분 좋은 해석이에요.<br>같은 이름·생일·관계를 넣으면 언제나 같은 결과가 나와요.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var POOL = {"couple": [{"id": "9706027875", "note": "집에서 나란히 신기 좋은 곰돌이 커플 슬리퍼예요. 색을 맞춰 신으면 더 귀여워요."}, {"id": "9184068664", "note": "주머니에 하나씩 나눠 들기 좋은 커플 손난로예요. 겨울 데이트 때 손이 따뜻해져요."}, {"id": "8411451136", "note": "색만 다르게 맞춰 쓰기 좋은 니트 목도리예요. 12가지 색이라 취향대로 고르기 좋아요."}, {"id": "9886036565", "note": "머플러와 장갑, 미니 파우치까지 한 번에 챙기는 선물 세트예요."}, {"id": "7823185878", "note": "주말 아침 둘이 나눠 마시기 좋은 드립백 커피 세트예요."}, {"id": "7607671823", "note": "피곤한 날 서로에게 건네기 좋은 온열 눈마사지기예요."}, {"id": "7650136072", "note": "집에 들를 때 손에 들기 좋은 정갈한 한과 선물 세트예요."}, {"id": "9718860732", "note": "남녀 모두 어울리는 단색 머플러예요. 선물 포장까지 되어 있어요."}], "friend": [{"id": "9521357914", "note": "한 잔씩 나눠 마시기 좋은 과테말라 드립백 커피예요."}, {"id": "9705620630", "note": "커피를 좋아하는 친구에게 건네기 좋은 드립백 선물세트예요."}, {"id": "9071772303", "note": "산미 있는 커피를 즐기는 친구에게 잘 맞는 드립백이에요."}, {"id": "9847491893", "note": "추운 날 챙겨 주기 좋은 핫팩 3종 선물세트예요."}, {"id": "6760966182", "note": "종류별로 골라 쓰는 재미가 있는 핫팩 꾸러미예요."}, {"id": "9831854634", "note": "겨울에 나눠 신기 좋은 알록달록한 양말 10종 세트예요."}, {"id": "9813120310", "note": "명인이 만든 전통한과라 어른께도 친구에게도 어울리는 선물이에요."}, {"id": "7607671823", "note": "밤샘한 친구에게 건네기 좋은 온열 눈마사지기예요."}], "items": {"9706027875": {"name": "곰돌이샵 뽀글뽀글 귀여운 곰돌이 부클 방한 슬리퍼 양털 실내화 커플 겨울 털 슬리퍼", "price": 7890, "url": "https://link.coupang.com/a/jNi2x4y7FY", "rocket": true, "img": "snap_img/snap_9706027875.jpg"}, "9184068664": {"name": "누아트 충전식 양면발열 휴대용 커플 캠핑 듀얼 마그네틱 C타입 양손 손난로 6000mAh", "price": 13900, "url": "https://link.coupang.com/a/jNiZKN7udE", "rocket": true, "img": "snap_img/snap_9184068664.jpg"}, "8411451136": {"name": "살림대표 포근한 니트 목도리 12컬러", "price": 8880, "url": "https://link.coupang.com/a/jO0rtBDKOy", "rocket": true, "img": "snap_img/snap_8411451136.jpg"}, "9886036565": {"name": "알파카 블룸 알파카 터치 무지 머플러 3종 세트 니트 핑거홀 장갑 미니 파우치 선물", "price": 29900, "url": "https://link.coupang.com/a/jO0sBobhO9", "rocket": false, "img": "snap_img/snap_9886036565.jpg"}, "7823185878": {"name": "르시랑스 버라이어티 드립백커피 세트", "price": 16600, "url": "https://link.coupang.com/a/jNi2iC77Wm", "rocket": true, "img": "snap_img/snap_7823185878.jpg"}, "7607671823": {"name": "듀플렉스 쎄라아이 무선 온열 눈마사지기", "price": 31320, "url": "https://link.coupang.com/a/jNi1XcbJnw", "rocket": true, "img": "snap_img/snap_7607671823.jpg"}, "7650136072": {"name": "수담한과 고급지함1호 예담 2단구성 한과 선물 세트", "price": 21900, "url": "https://link.coupang.com/a/jO0r2AyJHw", "rocket": true, "img": "snap_img/snap_7650136072.jpg"}, "9718860732": {"name": "RULE 룰 부드러운 단색 머플러 남자 여자 목도리 선물 포장", "price": 46500, "url": "https://link.coupang.com/a/jO0rkUjTFY", "rocket": true, "img": "snap_img/snap_9718860732.jpg"}, "9521357914": {"name": "구름상상 과테말라 드립백 커피, 10g, 1개, 17개입", "price": 12600, "url": "https://link.coupang.com/a/jO0KobpmXA", "rocket": true, "img": "snap_img/snap_9521357914.jpg"}, "9705620630": {"name": "스타벅스 드립백 프리미엄 온라인 25p 선물세트", "price": 38310, "url": "https://link.coupang.com/a/jO0w8P66IC", "rocket": false, "img": "snap_img/snap_9705620630.jpg"}, "9071772303": {"name": "드립핑크 에티오피아 예가체프 드립백 커피 산미강함, 10g, 1개, 20개입", "price": 11600, "url": "https://link.coupang.com/a/jNi19GCBSS", "rocket": true, "img": "snap_img/snap_9071772303.jpg"}, "9847491893": {"name": "하루온 붙이는핫팩 군인핫팩 발난로 3종 선물세트, 1세트", "price": 19800, "url": "https://link.coupang.com/a/jO0tI9tnq0", "rocket": false, "img": "snap_img/snap_9847491893.jpg"}, "6760966182": {"name": "핫데이핫팩 선물하기 좋은 버라이어티팩", "price": 14800, "url": "https://link.coupang.com/a/jO0tSkyNnE", "rocket": false, "img": "snap_img/snap_6760966182.jpg"}, "9831854634": {"name": "크리스마스 양말 선물 10종 세트 국산 (사은품 양말 1종, 쇼핑백 포함)", "price": 34900, "url": "https://link.coupang.com/a/jO0v9VmXqS", "rocket": true, "img": "snap_img/snap_9831854634.jpg"}, "9813120310": {"name": "창평한과 선물세트 연화 / 명인이 만든 전통한과, 352g, 1개", "price": 55000, "url": "https://link.coupang.com/a/jO0rTQaOzs", "rocket": true, "img": "snap_img/snap_9813120310.jpg"}}};
+  var PAGE_URL = 'https://today-life.github.io/gunghap.html';
+  // 여행지·숙소 데이터는 같은 폴더의 지역별-여행지.json을 읽어서 쓴다 (불러오는 동안 null)
+  var TRAVEL = null;
+  var TRAVEL_LINES = {
+    'couple': [
+      '둘만의 바람을 쐬며 이야기 나누기 좋은 곳이에요.',
+      '손잡고 천천히 걷기 좋은 데이트 코스예요.',
+      '사진 한 장 남겨 두고 싶은 설레는 장소예요.',
+      '마음이 한층 가까워질 만한 다정한 나들이예요.',
+      '둘만의 나들이로 다녀오면 좋을 곳이에요.',
+      '둘만의 작은 추억을 만들기 좋은 곳이에요.'
+    ],
+    'friend': [
+      '친구와 수다 떨며 걷기 좋은 곳이에요.',
+      '훌쩍 다녀오기 좋은 우정 나들이예요.',
+      '오랜만에 만난 친구와 어울리는 곳이에요.',
+      '같이 사진 찍고 놀기 좋은 곳이에요.',
+      '기분 전환하기 좋은 나들이 코스예요.',
+      '친구와 좋은 추억 하나 남기기 좋은 곳이에요.'
+    ]
+  };
+
+  var REL = {
+    couple: {
+      label: '연인 궁합',
+      join: ' ♥ ',
+      desc: '설레는 사이에 어울리는 해석과 커플 아이템 하나를 추천해 드려요.',
+      itemLabel: '커플 아이템',
+      shopTitle: '연인에게 어울리는 커플 아이템 하나',
+      headlines: [
+        '서로 빈틈을 채워 주는 다정한 짝',
+        '말이 통해서 더 오래 가는 사이',
+        '함께 있을수록 편안해지는 궁합',
+        '작은 설렘을 오래 데우는 사이',
+        '서로의 하루를 반짝이게 하는 짝',
+        '한 걸음씩 가까워질수록 단단해지는 사이',
+        '웃음이 닮아 가는 다정한 궁합',
+        '서로에게 쉼표가 되어 주는 사이',
+        '마음을 여는 데 오래 걸리지 않는 짝',
+        '평범한 날을 특별하게 만드는 사이',
+        '서로의 장점을 더 크게 보아 주는 짝',
+        '천천히, 그러나 오래 이어질 궁합',
+        '이야기가 끊이지 않는 즐거운 짝',
+        '곁에 있으면 마음이 놓이는 사이',
+        '서로에게 좋은 소식이 되어 주는 짝',
+        '작은 배려가 쌓여 큰 믿음이 되는 사이'
+      ],
+      rows: [
+        { icon: 'chat', name: '대화·케미', advice: [
+          '말을 던지면 받아 주는 속도가 잘 맞아요. 사소한 일상 얘기도 재미있게 이어져요.',
+          '표정만 봐도 무슨 말인지 알아채는 편이에요. 이야기가 끊이지 않는 한 쌍이에요.',
+          '농담의 결이 비슷해서 대화하다 보면 웃음이 먼저 나요.',
+          '서로의 이야기에 고개를 끄덕여 주는 다정함이 있어요. 오늘 있었던 일을 나누기 좋아요.',
+          '질문 하나에 대답 열 개가 돌아오는 사이예요. 대화의 온도가 서로 잘 맞아요.'
+        ] },
+        { icon: 'heart', name: '믿음·배려', advice: [
+          '한 번 믿으면 끝까지 챙기는 편이에요. 늦은 약속도 서로의 사정으로 잘 이해해 줘요.',
+          '기다리는 쪽도, 늦는 쪽도 서로를 배려할 줄 알아요.',
+          '힘든 날에 말없이 곁을 지켜 주는 든든함이 있어요.',
+          '작은 약속도 가볍게 넘기지 않는 성실함이 서로를 편하게 해요.',
+          '서운한 일이 있어도 차분히 이야기로 풀어 갈 수 있는 사이예요.'
+        ] },
+        { icon: 'star', name: '설렘·재미', advice: [
+          '새로운 곳을 같이 가면 즐거움이 두 배가 되는 한 쌍이에요.',
+          '같이 있으면 말도 없이 웃게 되는 순간이 자주 생겨요.',
+          '작은 이벤트 하나에도 오래 기억하는 설렘이 있어요.',
+          '맛집이나 드라마 취향이 잘 맞아서 함께 즐길 거리가 많아요.',
+          '둘만의 장난이 통해서 평범한 하루도 특별해져요.'
+        ] },
+        { icon: 'home', name: '함께하는 생활', advice: [
+          '생활 리듬이 비슷해서 같이 있어도 편안해요. 작은 습관도 서로 맞춰 가기 쉬워요.',
+          '집에서 보내는 시간이 지루하지 않은 사이예요.',
+          '서로의 생활을 존중하면서 자연스럽게 맞춰 가는 편이에요.',
+          '함께 계획을 세우면 일이 잘 풀리는 한 쌍이에요.',
+          '작은 집안일도 나눠 하면 금세 끝날 만큼 손발이 잘 맞아요.'
+        ] }
+      ]
+    },
+    friend: {
+      label: '친구 궁합',
+      join: ' · ',
+      desc: '오래 가는 사이에 어울리는 해석과 우정 아이템 하나를 추천해 드려요.',
+      itemLabel: '우정 아이템',
+      shopTitle: '친구에게 어울리는 우정 아이템 하나',
+      headlines: [
+        '말하지 않아도 통하는 단짝',
+        '오래될수록 더 편안해지는 우정',
+        '웃음 버튼이 서로 맞는 사이',
+        '서로의 이야기를 끝까지 들어 주는 짝',
+        '어색함 없이 오래 이어질 우정',
+        '함께 있으면 시간이 빨리 가는 사이',
+        '서로를 편하게 해 주는 좋은 친구',
+        '작은 부탁도 반갑게 들어 주는 사이',
+        '닮은 점도 다른 점도 재미있는 짝',
+        '힘든 날에 먼저 생각나는 친구',
+        '오래 봐도 미운 점이 귀여운 사이',
+        '서로에게 좋은 자극이 되는 친구',
+        '어디서 만나도 이야기가 통하는 짝',
+        '서로의 편을 들어 주는 든든한 사이',
+        '함께 계획 세우는 게 즐거운 친구',
+        '한 잔의 차처럼 편안한 사이'
+      ],
+      rows: [
+        { icon: 'chat', name: '대화·케미', advice: [
+          '사소한 일상 얘기도 재미있게 이어지는 사이예요. 말을 던지면 받아 주는 속도가 잘 맞아요.',
+          '오랜만에 만나도 어제 본 것처럼 이야기가 자연스럽게 이어져요.',
+          '농담의 결이 비슷해서 둘이 있으면 웃음이 끊이지 않아요.',
+          '고민을 꺼내면 판단하지 않고 끝까지 들어 주는 사이예요.',
+          '말이 잘 통해서 짧은 통화도 길게 느껴져요.'
+        ] },
+        { icon: 'heart', name: '믿음·의리', advice: [
+          '비밀이나 고민도 편하게 꺼내 놓을 수 있는 사이예요.',
+          '어려운 일이 생기면 누구보다 먼저 달려와 줄 든든함이 있어요.',
+          '약속을 가볍게 여기지 않아서 함께할수록 믿음이 쌓여요.',
+          '솔직한 말도 상처 없이 건넬 수 있을 만큼 서로를 잘 알아요.',
+          '편이 갈리는 일이 있어도 서로를 탓하지 않는 성숙함이 있어요.'
+        ] },
+        { icon: 'star', name: '함께하는 재미', advice: [
+          '같이 놀면 시간이 빨리 가는 사이예요. 웃음 포인트가 잘 맞아요.',
+          '맛집이나 취미 취향이 비슷해서 함께 즐길 거리가 많아요.',
+          '둘만의 오래된 농담이 있어서 한마디면 바로 웃음이 터져요.',
+          '가볍게 떠나는 나들이도 이 둘이면 특별한 기억이 돼요.',
+          '같이 있으면 말도 없이 편하게 어울릴 수 있는 사이예요.'
+        ] },
+        { icon: 'sprout', name: '오래 가는 정', advice: [
+          '오랜 시간이 지나도 처음 같은 편안함이 남아 있는 사이예요.',
+          '떨어져 지내도 다시 만나면 금세 예전처럼 돌아가요.',
+          '서로의 변화를 반갑게 받아 주는 넉넉한 우정이에요.',
+          '작은 부탁도 반갑게 들어 주는 사이예요.',
+          '오래 볼수록 더 편해지는, 천천히 오래 갈 우정이에요.'
+        ] }
+      ]
+    }
+  };
+
+  var ELEMENT_PAIRS = (function () {
+    var list = [
+      ['나무', '나무', '같은 나무의 기운이라 함께 클수록 든든한 조합이에요.'],
+      ['불', '불', '같은 불의 기운이라 열정이 두 배가 되는 조합이에요.'],
+      ['흙', '흙', '같은 흙의 기운이라 포근하고 든든한 조합이에요.'],
+      ['쇠', '쇠', '같은 쇠의 기운이라 의리가 단단한 조합이에요.'],
+      ['물', '물', '같은 물의 기운이라 말이 잘 통하는 조합이에요.'],
+      ['나무', '불', '나무가 불을 피워 주는 조합이라 서로의 열정을 살려 줘요.'],
+      ['나무', '흙', '나무가 흙을 붙들어 주는 조합이라 서로에게 편안한 쉼터가 돼요.'],
+      ['나무', '쇠', '서로 다른 결이 만나 균형을 잡는 조합이라 알수록 배울 게 많아요.'],
+      ['나무', '물', '물이 나무를 자라게 하는 조합이라 서로를 잘 키워 줘요.'],
+      ['불', '흙', '불이 흙을 따뜻하게 하는 조합이라 곁에 있으면 마음이 놓여요.'],
+      ['불', '쇠', '불이 쇠를 다듬는 조합이라 서로를 더 빛나게 해 줘요.'],
+      ['불', '물', '서로 다른 온도가 만나 조화를 이루는 조합이라 신선한 자극이 돼요.'],
+      ['흙', '쇠', '흙이 쇠를 품어 주는 조합이라 든든한 믿음이 쌓여요.'],
+      ['흙', '물', '물과 흙이 만나 싹을 틔우는 조합이라 함께하면 결실이 보여요.'],
+      ['쇠', '물', '쇠가 물을 길어 올려 주는 조합이라 서로에게 시원한 바람이 돼요.']
+    ];
+    var map = {};
+    for (var i = 0; i < list.length; i++) {
+      map[list[i][0] + '|' + list[i][1]] = list[i][2];
+      map[list[i][1] + '|' + list[i][0]] = list[i][2];
+    }
+    return map;
+  })();
+
+  var ELEMENT_FLAVOR = { '나무': '싱그러운 숨결', '불': '따뜻한 불빛', '흙': '포근한 안정', '쇠': '단단한 믿음', '물': '맑은 지혜' };
+
+  function objParticle(word) {
+    var s = String(word);
+    if (!s) return '';
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '을';
+    return (c - 0xAC00) % 28 === 0 ? '를' : '을';
+  }
+  var ELEMENT_BY_DIGIT = { '0': '쇠', '1': '쇠', '2': '물', '3': '물', '4': '나무', '5': '나무', '6': '불', '7': '불', '8': '흙', '9': '흙' };
+
+  function $(id) { return document.getElementById(id); }
+
+  function normName(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u200B-\u200D\uFEFF]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function hash32(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507);
+    h ^= h >>> 13; h = Math.imul(h, 3266489909);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function seasonInfo(b) {
+    if (!b) return null;
+    var p = String(b).split('-');
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (!y || !m) return null;
+    var season = (m >= 3 && m <= 5) ? '봄' : (m >= 6 && m <= 8) ? '여름' : (m >= 9 && m <= 11) ? '가을' : '겨울';
+    var element = ELEMENT_BY_DIGIT[String(y % 10)] || '';
+    return { season: season, element: element };
+  }
+
+  function buildSeasonLine(n1, b1, n2, b2) {
+    var s1 = seasonInfo(b1), s2 = seasonInfo(b2);
+    if (s1 && s2) {
+      var phrase = ELEMENT_PAIRS[s1.element + '|' + s2.element] || '';
+      return n1 + '님은 ' + s1.season + '에 태어나 ' + s1.element + '의 기운을, ' +
+        n2 + '님은 ' + s2.season + '에 태어나 ' + s2.element + '의 기운을 품었어요. ' + phrase;
+    }
+    if (s1) {
+      return n1 + '님은 ' + s1.season + '에 태어나 ' + s1.element + '의 기운을 품었어요. 그 기운이 ' +
+        n2 + '님과의 사이에 ' + ELEMENT_FLAVOR[s1.element] + objParticle(ELEMENT_FLAVOR[s1.element]) + ' 더해 줘요.';
+    }
+    if (s2) {
+      return n2 + '님은 ' + s2.season + '에 태어나 ' + s2.element + '의 기운을 품었어요. 그 기운이 ' +
+        n1 + '님과의 사이에 ' + ELEMENT_FLAVOR[s2.element] + objParticle(ELEMENT_FLAVOR[s2.element]) + ' 더해 줘요.';
+    }
+    return '';
+  }
+
+  // 이름 두 개와 생일, 관계만으로 결정되는 궁합 (같은 입력 → 언제나 같은 결과)
+  function compute(relKey, n1, b1, n2, b2) {
+    var rel = REL[relKey];
+    var a = [normName(n1), normName(n2)];
+    var bb = [b1 || '', b2 || ''];
+    var pairs = [[a[0], bb[0]], [a[1], bb[1]]];
+    pairs.sort(function (p, q) {
+      if (p[0] !== q[0]) return p[0] < q[0] ? -1 : 1;
+      if (p[1] !== q[1]) return p[1] < q[1] ? -1 : 1;
+      return 0;
+    });
+    var key = relKey + '|' + pairs[0][0] + '|' + pairs[0][1] + '|' + pairs[1][0] + '|' + pairs[1][1];
+    var seed = hash32(key);
+    var rnd = mulberry32(seed);
+
+    var score = 82 + Math.floor(rnd() * 18); // 82 ~ 99점
+    var headline = rel.headlines[Math.floor(rnd() * rel.headlines.length)];
+    var fiveChance = (score - 78) / 21; // 점수가 높을수록 별이 다섯 개일 확률이 높아요
+    var rows = [];
+    for (var i = 0; i < rel.rows.length; i++) {
+      var r = rel.rows[i];
+      var stars = rnd() < fiveChance ? 5 : 4;
+      var advice = r.advice[Math.floor(rnd() * r.advice.length)];
+      rows.push({ icon: r.icon, name: r.name, stars: stars, advice: advice });
+    }
+
+    var pool = POOL[relKey];
+    var pick = pool[Math.floor(rnd() * pool.length)];
+    var base = POOL.items[pick.id];
+    var item = {
+      id: pick.id,
+      name: base.name,
+      price: base.price,
+      url: base.url,
+      rocket: !!base.rocket,
+      img: base.img,
+      note: pick.note
+    };
+
+    var seasonLine = buildSeasonLine(a[0], bb[0], a[1], bb[1]);
+
+    return {
+      relKey: relKey,
+      relLabel: rel.label,
+      baseKey: key,
+      names: a,
+      score: score,
+      stars: score >= 90 ? 5 : 4,
+      headline: headline,
+      rows: rows,
+      seasonLine: seasonLine,
+      item: item,
+      seed: seed
+    };
+  }
+
+  function starsHtml(n, big) {
+    var s = '<span class="stars' + (big ? ' lg' : '') + '" role="img" aria-label="별점 다섯 개 중 ' + n + '개">';
+    for (var i = 1; i <= 5; i++) {
+      s += '<svg class="glyph' + (i <= n ? ' on' : '') + '" aria-hidden="true"><use href="#glyph-star"></use></svg>';
+    }
+    return s + '</span>';
+  }
+
+  function formatPrice(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+
+  // ---------------- 입력 화면 ----------------
+  var currentRel = 'couple';
+
+  function fillYears(sel) {
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = '해';
+    sel.appendChild(ph);
+    for (var y = 2012; y >= 1945; y--) {
+      var o = document.createElement('option');
+      o.value = String(y); o.textContent = y + '년';
+      sel.appendChild(o);
+    }
+  }
+
+  function fillMonths(sel) {
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = '월';
+    sel.appendChild(ph);
+    for (var m = 1; m <= 12; m++) {
+      var o = document.createElement('option');
+      o.value = String(m); o.textContent = m + '월';
+      sel.appendChild(o);
+    }
+  }
+
+  function fillDays(sel, last, keep) {
+    sel.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = '일';
+    sel.appendChild(ph);
+    for (var d = 1; d <= last; d++) {
+      var o = document.createElement('option');
+      o.value = String(d); o.textContent = d + '일';
+      sel.appendChild(o);
+    }
+    if (keep && Number(keep) <= last) sel.value = String(Number(keep));
+    else sel.value = '';
+  }
+
+  function syncDays(prefix) {
+    var ySel = $(prefix + 'Y'), mSel = $(prefix + 'M'), dSel = $(prefix + 'D');
+    var y = parseInt(ySel.value, 10) || 2000;
+    var m = parseInt(mSel.value, 10) || 0;
+    var last = m ? new Date(y, m, 0).getDate() : 31;
+    fillDays(dSel, last, dSel.value);
+    markEmpty(dSel);
+  }
+
+  function markEmpty(sel) {
+    if (sel.value === '') sel.classList.add('empty');
+    else sel.classList.remove('empty');
+  }
+
+  function setupPerson(prefix) {
+    var ySel = $(prefix + 'Y'), mSel = $(prefix + 'M'), dSel = $(prefix + 'D');
+    fillYears(ySel);
+    fillMonths(mSel);
+    fillDays(dSel, 31, '');
+    [ySel, mSel, dSel].forEach(function (s) {
+      s.addEventListener('change', function () {
+        if (s === dSel) markEmpty(dSel);
+        else { syncDays(prefix); markEmpty(s); }
+      });
+    });
+  }
+
+  function readBirth(prefix) {
+    var y = $(prefix + 'Y').value, m = $(prefix + 'M').value, d = $(prefix + 'D').value;
+    if (!y && !m && !d) return '';
+    if (!y || !m || !d) return 'partial';
+    return y + '-' + pad2(parseInt(m, 10)) + '-' + pad2(parseInt(d, 10));
+  }
+
+  function setRel(k) {
+    currentRel = k;
+    var tabs = document.querySelectorAll('.rel-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-rel') === k;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('relDesc').textContent = REL[k].desc;
+  }
+
+  function showFormError(msg, focusEl) {
+    var el = $('formError');
+    el.textContent = msg;
+    el.hidden = false;
+    if (focusEl) { try { focusEl.focus(); } catch (e) {} }
+  }
+
+  function clearFormError() {
+    var el = $('formError');
+    el.hidden = true;
+    el.textContent = '';
+    $('meName').classList.remove('bad');
+    $('youName').classList.remove('bad');
+  }
+
+  var lastResult = null;
+
+  function onGo() {
+    clearFormError();
+    var n1 = normName($('meName').value);
+    var n2 = normName($('youName').value);
+    if (!n1 && !n2) {
+      $('meName').classList.add('bad');
+      $('youName').classList.add('bad');
+      showFormError('두 분의 이름을 모두 넣어 주세요.', $('meName'));
+      return;
+    }
+    if (!n1) {
+      $('meName').classList.add('bad');
+      showFormError('내 이름을 넣어 주세요.', $('meName'));
+      return;
+    }
+    if (!n2) {
+      $('youName').classList.add('bad');
+      showFormError('상대 이름을 넣어 주세요.', $('youName'));
+      return;
+    }
+    var b1 = readBirth('me'), b2 = readBirth('you');
+    if (b1 === 'partial' || b2 === 'partial') {
+      showFormError('생년월일은 해·달·날을 모두 고르거나, 비워 두세요.');
+      return;
+    }
+    var res = compute(currentRel, n1, b1, n2, b2);
+    renderResult(res);
+  }
+
+  // ---------------- 함께 가면 좋은 여행지 · 근처 숙소 ----------------
+  var TRIP_DIRS = ['북쪽', '동북쪽', '동쪽', '동남쪽', '남쪽', '서남쪽', '서쪽', '서북쪽'];
+  var LOC_BTN_TEXT = '내 위치로 가까운 여행지 찾기';
+  var LOC_STATUS_DEFAULT = '위치를 허용하면 지금 계신 곳에서 가까운 곳으로 골라 드려요. 원하지 않으면 아래에서 지역을 직접 골라 주세요.';
+  var travelState = { mode: 'none', coords: null, regionKey: '' };
+
+  function distanceKm(lat1, lng1, lat2, lng2) {
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function quantCoord(v) { return Math.round(v * 100) / 100; }
+
+  function regionByKey(k) {
+    for (var i = 0; i < TRAVEL.regions.length; i++) {
+      if (TRAVEL.regions[i].key === k) return TRAVEL.regions[i];
+    }
+    return null;
+  }
+
+  // 위치에서 가까운 지역 3~5곳 (가장 가까운 3곳 + 세 번째 거리의 1.5배 안에 드는 4·5번째)
+  function nearbyRegions(coords) {
+    var list = [];
+    for (var i = 0; i < TRAVEL.regions.length; i++) {
+      var r = TRAVEL.regions[i];
+      list.push({ r: r, km: distanceKm(coords.lat, coords.lng, r.lat, r.lng) });
+    }
+    list.sort(function (a, b) {
+      if (a.km !== b.km) return a.km - b.km;
+      return a.r.key < b.r.key ? -1 : 1;
+    });
+    var out = [];
+    for (var j = 0; j < list.length && j < 5; j++) {
+      if (j < 3) { out.push(list[j].r); continue; }
+      if (list[j].km <= list[2].km * 1.5) out.push(list[j].r);
+    }
+    return out;
+  }
+
+  function travelContext() {
+    if (travelState.mode === 'loc' && travelState.coords) {
+      return {
+        mode: 'loc',
+        pool: nearbyRegions(travelState.coords),
+        context: 'loc|' + travelState.coords.lat.toFixed(2) + '|' + travelState.coords.lng.toFixed(2)
+      };
+    }
+    if (travelState.mode === 'region') {
+      var r = regionByKey(travelState.regionKey);
+      if (r) return { mode: 'region', pool: [r], context: 'region|' + r.key };
+    }
+    return { mode: 'none', pool: TRAVEL.regions, context: 'all' };
+  }
+
+  function normalizeForMatch(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase();
+  }
+
+  // 여행지와 가까운 숙소: near 에 여행지 이름이 있으면 그 안에서, 없으면 지역 숙소 전체에서 좌표 거리로 고른다
+  function hotelForTrip(region, trip) {
+    var np = normalizeForMatch(trip.place);
+    var toks = [np];
+    var parts = String(trip.place).split(' ');
+    if (parts.length > 1) toks.push(normalizeForMatch(parts[parts.length - 1]));
+    var matched = [];
+    for (var i = 0; i < region.hotels.length; i++) {
+      var h = region.hotels[i];
+      var hn = normalizeForMatch(h.near);
+      for (var t = 0; t < toks.length; t++) {
+        if (toks[t].length >= 2 && hn.indexOf(toks[t]) >= 0) { matched.push(h); break; }
+      }
+    }
+    var list = matched.length ? matched : region.hotels;
+    var best = null, bestKm = Infinity;
+    for (var j = 0; j < list.length; j++) {
+      var h2 = list[j];
+      var km = distanceKm(trip.lat, trip.lng, h2.lat, h2.lng);
+      if (km < bestKm - 0.001 || (Math.abs(km - bestKm) <= 0.001 && best && (h2.rating || 0) > (best.rating || 0))) {
+        bestKm = km; best = h2;
+      }
+    }
+    return best;
+  }
+
+  function pickTravel(res, ctx) {
+    var seed = hash32(String(res.baseKey || '') + '|travel|' + ctx.context);
+    var rnd = mulberry32(seed);
+    var region = ctx.pool[Math.floor(rnd() * ctx.pool.length) % ctx.pool.length];
+    var dir = TRIP_DIRS[Math.floor(rnd() * TRIP_DIRS.length) % TRIP_DIRS.length];
+    var trip = region.trips[dir];
+    if (!trip) {
+      var keys = Object.keys(region.trips).sort();
+      dir = keys[Math.floor(rnd() * keys.length) % keys.length];
+      trip = region.trips[dir];
+    }
+    var hotel = hotelForTrip(region, trip);
+    var lines = TRAVEL.lines[res.relKey] || TRAVEL.lines.couple;
+    var relLine = lines[Math.floor(rnd() * lines.length) % lines.length];
+    return { mode: ctx.mode, region: region, dir: dir, trip: trip, hotel: hotel, relLine: relLine };
+  }
+
+  function subjParticle(word) {
+    var s = String(word);
+    if (!s) return '이';
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '이';
+    return (c - 0xAC00) % 28 === 0 ? '가' : '이';
+  }
+
+  function formatNum(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function fillRegionSelect() {
+    var sel = $('regionSel');
+    if (!sel) return;
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = '지역을 골라 주세요';
+    sel.appendChild(ph);
+    for (var i = 0; i < TRAVEL.regions.length; i++) {
+      var o = document.createElement('option');
+      o.value = TRAVEL.regions[i].key;
+      o.textContent = TRAVEL.regions[i].name;
+      sel.appendChild(o);
+    }
+  }
+
+  function setLocStatus(text, on) {
+    var el = $('locStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('on', !!on);
+  }
+
+  function onLocClick() {
+    var btn = $('locBtn');
+    if (!TRAVEL) return;
+    if (!navigator.geolocation) {
+      setLocStatus('이 브라우저에서는 위치를 쓸 수 없어요. 아래에서 지역을 직접 골라 주세요.', false);
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '위치 찾는 중…';
+    setLocStatus('지금 계신 곳을 찾고 있어요.', false);
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = quantCoord(Number(pos.coords.latitude));
+        var lng = quantCoord(Number(pos.coords.longitude));
+        if (!isFinite(lat) || !isFinite(lng)) {
+          btn.disabled = false; btn.textContent = LOC_BTN_TEXT;
+          setLocStatus('위치를 가져오지 못했어요. 아래에서 지역을 직접 골라 주세요.', false);
+          return;
+        }
+        travelState.mode = 'loc';
+        travelState.coords = { lat: lat, lng: lng };
+        travelState.regionKey = '';
+        var sel = $('regionSel');
+        if (sel) { sel.value = ''; markEmpty(sel); }
+        var pool = nearbyRegions(travelState.coords);
+        var names = [];
+        for (var i = 0; i < pool.length; i++) names.push(pool[i].name);
+        btn.disabled = false;
+        btn.textContent = '위치 다시 찾기';
+        setLocStatus('지금 계신 곳에서 가까운 곳: ' + names.join(', '), true);
+      }, function (err) {
+        btn.disabled = false;
+        btn.textContent = LOC_BTN_TEXT;
+        if (err && err.code === 1) {
+          setLocStatus('위치 권한을 허용하지 않으셨어요. 아래에서 지역을 직접 골라 주세요.', false);
+        } else {
+          setLocStatus('위치를 가져오지 못했어요. 아래에서 지역을 직접 골라 주세요.', false);
+        }
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = LOC_BTN_TEXT;
+      setLocStatus('위치를 가져오지 못했어요. 아래에서 지역을 직접 골라 주세요.', false);
+    }
+  }
+
+  function onRegionChange() {
+    var sel = $('regionSel');
+    var val = sel.value;
+    markEmpty(sel);
+    var btn = $('locBtn');
+    if (val) {
+      var r = regionByKey(val);
+      if (r) {
+        travelState.mode = 'region';
+        travelState.regionKey = r.key;
+        travelState.coords = null;
+        if (btn) { btn.disabled = false; btn.textContent = LOC_BTN_TEXT; }
+        setLocStatus('‘' + r.name + '’으로 골라 드려요. 그 근처 여행지와 숙소를 함께 알려 드려요.', true);
+        return;
+      }
+    }
+    travelState.mode = 'none';
+    travelState.regionKey = '';
+    travelState.coords = null;
+    if (btn) { btn.disabled = false; btn.textContent = LOC_BTN_TEXT; }
+    setLocStatus(LOC_STATUS_DEFAULT, false);
+  }
+
+  function resetTravelPick() {
+    travelState.mode = 'none';
+    travelState.coords = null;
+    travelState.regionKey = '';
+    var sel = $('regionSel');
+    if (sel) { sel.value = ''; markEmpty(sel); }
+    var btn = $('locBtn');
+    if (btn) { btn.disabled = false; btn.textContent = LOC_BTN_TEXT; }
+    setLocStatus(LOC_STATUS_DEFAULT, false);
+  }
+
+  function setTravelLoading(on) {
+    var btn = $('locBtn'), sel = $('regionSel');
+    if (btn) btn.disabled = !!on;
+    if (sel) sel.disabled = !!on;
+  }
+
+  function onTravelFail() {
+    TRAVEL = null;
+    var pick = $('travelPick');
+    if (pick) pick.hidden = true;
+    var sec = $('travelSection');
+    if (sec) sec.hidden = true;
+  }
+
+  // 지역별-여행지.json을 읽어 화면이 쓰는 모양으로 맞춘다. 사진은 hotel_img/ 상대 경로 그대로.
+  function loadTravel() {
+    if (!window.fetch) { onTravelFail(); return; }
+    setTravelLoading(true);
+    fetch('./지역별-여행지.json', { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (src) {
+        if (!src || !src.regions) throw new Error('bad data');
+        var regions = [];
+        for (var i = 0; i < src.regions.length; i++) {
+          var r = src.regions[i];
+          var trips = {};
+          for (var d = 0; d < TRIP_DIRS.length; d++) {
+            var dir = TRIP_DIRS[d];
+            var t = r.trips && r.trips[dir];
+            if (!t) continue;
+            trips[dir] = { place: t.place, note: t.note, lat: t.lat, lng: t.lng };
+          }
+          var hotels = [];
+          for (var j = 0; j < r.hotels.length; j++) {
+            var h = r.hotels[j];
+            if (!h || typeof h.link !== 'string' || h.link.indexOf('https://athog.me/') !== 0) continue;
+            hotels.push({
+              name: h.name, note: h.note || '', near: h.near || '', link: h.link,
+              rating: h.rating, reviews: h.reviews, stars: h.stars,
+              lat: h.lat, lng: h.lng, img: h.photo || ''
+            });
+          }
+          if (!Object.keys(trips).length || !hotels.length) continue;
+          regions.push({
+            key: r.key, name: r.name,
+            lat: r.center.lat, lng: r.center.lng,
+            trips: trips, hotels: hotels
+          });
+        }
+        if (!regions.length) throw new Error('no regions');
+        TRAVEL = { dirs: TRIP_DIRS, lines: TRAVEL_LINES, regions: regions };
+        fillRegionSelect();
+        setTravelLoading(false);
+        if (lastResult && $('resultView').hidden === false) {
+          lastResult.travel = pickTravel(lastResult, travelContext());
+          renderTravel(lastResult);
+          $('travelSection').hidden = false;
+        }
+      })
+      .catch(function () { onTravelFail(); });
+  }
+
+  function renderTravel(res) {
+    var t = res.travel;
+    if (!t || !t.hotel) return;
+    var basis = t.mode === 'loc' ? '지금 계신 곳에서 가까운 곳' : (t.mode === 'region' ? '고르신 지역 근처' : '전국 곳곳에서');
+    $('tripBasis').textContent = basis;
+    $('tripArea').textContent = t.region.name + ' · ' + t.dir;
+    $('tripPlace').textContent = t.trip.place;
+    $('tripLead').textContent = '두 분의 이름을 풀면 ' + t.region.name + ' 쪽, ' + t.trip.place + subjParticle(t.trip.place) + ' 어울려요.';
+    $('tripNote').textContent = t.trip.note || '';
+    var nearLine = t.mode === 'loc'
+      ? '지금 계신 곳에서 가까워서 주말에 다녀오기 좋아요.'
+      : (t.mode === 'region' ? '고르신 지역 근처라 주말에 다녀오기 좋아요.' : '전국 곳곳에서 주말에 다녀오기 좋은 곳을 골라 봤어요.');
+    $('tripLine').textContent = (t.relLine ? t.relLine + ' ' : '') + nearLine;
+
+    var h = t.hotel;
+    $('hotelName').textContent = h.name;
+    var meta = [];
+    if (h.rating != null) meta.push('평점 ' + Number(h.rating).toFixed(1));
+    if (h.reviews != null) meta.push('리뷰 ' + formatNum(h.reviews) + '개');
+    if (h.stars != null && h.stars >= 3) meta.push(h.stars + '성급');
+    $('hotelRating').textContent = meta.join(' · ');
+    $('hotelRatingRow').hidden = !meta.length;
+    $('hotelNear').textContent = h.near || '';
+    $('hotelNear').hidden = !h.near;
+    $('hotelNote').textContent = h.note || '';
+    $('hotelNote').hidden = !h.note;
+    $('hotelLink').href = h.link;
+
+    var thumb = $('hotelThumb'), img = $('hotelImg');
+    if (h.img) {
+      if (img.getAttribute('src') !== h.img) {
+        img.alt = h.name + ' 사진';
+        img.src = h.img;
+      }
+      thumb.hidden = false;
+    } else {
+      thumb.hidden = true;
+      img.removeAttribute('src');
+      img.alt = '';
+    }
+  }
+
+  // ---------------- 결과 화면 ----------------
+  function renderResult(res) {
+    var rel = REL[res.relKey];
+    lastResult = res;
+
+    $('heroLabel').textContent = rel.label;
+    $('heroNames').textContent = res.names[0] + rel.join + res.names[1];
+    $('scoreNum').textContent = String(res.score);
+    $('scoreStars').innerHTML = starsHtml(res.stars, true);
+    $('heroLine').textContent = res.headline;
+    $('heroSub').textContent = res.seasonLine
+      ? '이름과 생일의 기운을 견주어 본 결과예요. 재미로 봐 주세요.'
+      : '이름의 소리와 기운을 견주어 본 결과예요. 재미로 봐 주세요.';
+
+    var html = '';
+    for (var i = 0; i < res.rows.length; i++) {
+      var r = res.rows[i];
+      html += '<div class="row">' +
+        '<div class="row-head">' +
+        '<span class="row-name"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + r.icon + '"></use></svg>' + r.name + '</span>' +
+        starsHtml(r.stars, false) +
+        '</div>' +
+        '<p class="advice"></p>' +
+        '</div>';
+    }
+    $('lifeCard').innerHTML = html;
+    var advEls = $('lifeCard').querySelectorAll('.advice');
+    for (var j = 0; j < advEls.length; j++) advEls[j].textContent = res.rows[j].advice;
+
+    if (res.seasonLine) {
+      $('seasonCard').hidden = false;
+      $('seasonLine').textContent = res.seasonLine;
+    } else {
+      $('seasonCard').hidden = true;
+      $('seasonLine').textContent = '';
+    }
+
+    $('shopTitle').textContent = rel.shopTitle;
+    $('recCat').textContent = rel.itemLabel;
+    $('recName').textContent = res.item.name;
+    $('recPrice').textContent = formatPrice(res.item.price);
+    $('recRocket').hidden = !res.item.rocket;
+    $('recNote').textContent = res.item.note;
+    $('recBuy').href = res.item.url;
+    $('recImg').alt = res.item.name + ' 상품 이미지';
+    $('recImg').src = res.item.img;
+
+    if (TRAVEL && TRAVEL.regions.length) {
+      res.travel = pickTravel(res, travelContext());
+      renderTravel(res);
+      $('travelSection').hidden = false;
+    } else {
+      res.travel = null;
+      $('travelSection').hidden = true;
+    }
+
+    $('formView').hidden = true;
+    $('resultView').hidden = false;
+    document.body.setAttribute('data-view', 'result');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function onAgain() {
+    resetTravelPick();
+    $('resultView').hidden = true;
+    $('formView').hidden = false;
+    document.body.setAttribute('data-view', 'form');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { $('meName').focus(); } catch (e) {}
+  }
+
+  // ---------------- 결과 카드 이미지 ----------------
+  var SAVE_TEXT = '이미지로 저장';
+  var SHARE_TEXT = '공유하기';
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function cardWrap(ctx, text, maxW) {
+    var out = [];
+    var paras = String(text || '').split('\n');
+    for (var p = 0; p < paras.length; p++) {
+      var words = paras[p].split(' ');
+      var line = '';
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          out.push(line);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+
+  function cardStars(ctx, x, y, n, size, alignRight) {
+    var step = size * 1.08;
+    var sx = alignRight ? x - step * 5 : x;
+    ctx.font = '700 ' + size + 'px ' + ctx.canvas._fam;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    for (var i = 0; i < 5; i++) {
+      ctx.fillStyle = i < n ? '#FFC94D' : 'rgba(255,255,255,0.18)';
+      ctx.fillText('★', sx + i * step, y);
+    }
+  }
+
+  var IMG_CACHE = {};
+
+  function preloadImages() {
+    var items = POOL.items;
+    for (var id in items) {
+      if (!Object.prototype.hasOwnProperty.call(items, id)) continue;
+      var im = new Image();
+      im.src = items[id].img;
+      IMG_CACHE[id] = im;
+    }
+  }
+
+  function buildCard(res) {
+    var W = 1080;
+    var PAD = 76;
+    var innerW = W - PAD * 2;
+    var fam = 'sans-serif';
+    try { fam = getComputedStyle(document.body).fontFamily || fam; } catch (e) {}
+    var cvs = document.createElement('canvas');
+    var ctx = cvs.getContext('2d');
+    cvs._fam = fam;
+
+    function font(weight, size) { return weight + ' ' + size + 'px ' + fam; }
+
+    var rel = REL[res.relKey];
+    var subText = res.seasonLine
+      ? '이름과 생일의 기운을 견주어 본 결과예요. 재미로 봐 주세요.'
+      : '이름의 소리와 기운을 견주어 본 결과예요. 재미로 봐 주세요.';
+
+    ctx.font = font(700, 46);
+    var totalLines = cardWrap(ctx, res.headline, innerW - 88);
+    ctx.font = font(400, 26);
+    var subLines = cardWrap(ctx, subText, innerW - 88);
+
+    var rows = [];
+    for (var i = 0; i < res.rows.length; i++) {
+      ctx.font = font(400, 28);
+      rows.push({
+        name: res.rows[i].name,
+        stars: res.rows[i].stars,
+        lines: cardWrap(ctx, res.rows[i].advice, innerW)
+      });
+    }
+
+    var seasonLines = [];
+    if (res.seasonLine) {
+      ctx.font = font(400, 28);
+      seasonLines = cardWrap(ctx, res.seasonLine, innerW - 80);
+    }
+
+    var itemImg = IMG_CACHE[res.item.id] || $('recImg');
+    var hasImg = !!(itemImg && itemImg.complete && itemImg.naturalWidth > 0);
+    var IMGSZ = 200;
+    var itemPad = 36;
+    var itemTextW = hasImg ? innerW - itemPad * 2 - IMGSZ - 32 : innerW - itemPad * 2;
+    ctx.font = font(700, 32);
+    var itemNameLines = cardWrap(ctx, res.item.name, itemTextW);
+    ctx.font = font(400, 26);
+    var itemNoteLines = cardWrap(ctx, res.item.note, itemTextW);
+
+    // ---- 높이 계산 ----
+    var y = 92;
+    var headLabelY = y;
+    var titleSize = 58;
+    var namesText = res.names[0] + rel.join + res.names[1];
+    ctx.font = font(700, titleSize);
+    while (ctx.measureText(namesText).width > innerW && titleSize > 34) {
+      titleSize -= 2;
+      ctx.font = font(700, titleSize);
+    }
+    var titleY = y + 46;
+    var metaY = titleY + titleSize + 24;
+    y = metaY + 44 + 48;
+
+    var heroTop = y;
+    var totalLH = 62, subLH = 40, advLH = 42;
+    var heroH = 44 + 34 + 14 + 96 + 24 + totalLines.length * totalLH + 14 + subLines.length * subLH + 44;
+    y = heroTop + heroH + 46;
+
+    var rowHeights = [];
+    for (var r = 0; r < rows.length; r++) {
+      var rh = 44 + 14 + rows[r].lines.length * advLH + 34;
+      rowHeights.push(rh);
+      y += rh;
+    }
+
+    var seasonTop = 0, seasonH = 0;
+    if (seasonLines.length) {
+      seasonTop = y + 8;
+      seasonH = 40 + 34 + 14 + seasonLines.length * 42 + 40;
+      y = seasonTop + seasonH + 50;
+    } else {
+      y += 16;
+    }
+
+    var travelTop = 0, travelH = 0, tripCardLines = [], hotelCardLines = [];
+    var travel = res.travel;
+    if (travel) {
+      ctx.font = font(700, 36);
+      tripCardLines = cardWrap(ctx, travel.region.name + ' · ' + travel.trip.place, innerW - 72);
+      ctx.font = font(400, 28);
+      hotelCardLines = cardWrap(ctx, '추천 숙소 · ' + travel.hotel.name, innerW - 72);
+      travelTop = y;
+      travelH = 38 + 30 + 14 + tripCardLines.length * 46 + 10 + hotelCardLines.length * 40 + 38;
+      y = travelTop + travelH + 46;
+    }
+
+    var itemTop = y;
+    var itemTextH = 30 + 12 + itemNameLines.length * 46 + 10 + 48 + 16 + itemNoteLines.length * 38;
+    var itemH = itemPad * 2 + Math.max(itemTextH, hasImg ? IMGSZ : 0);
+    y = itemTop + itemH + 56;
+
+    var signY = y;
+    var tagY = signY + 44;
+    var H = tagY + 36 + 76;
+
+    cvs.width = W;
+    cvs.height = H;
+    ctx = cvs.getContext('2d');
+    cvs._fam = fam;
+
+    // ---- 배경 ----
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0C1020');
+    bg.addColorStop(0.55, '#131A32');
+    bg.addColorStop(1, '#1C2550');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * 0.82, 40, 0, W * 0.82, 40, 620);
+    glow.addColorStop(0, 'rgba(255,209,102,0.16)');
+    glow.addColorStop(1, 'rgba(255,209,102,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, 700);
+
+    var seed = (res.seed >>> 0) || 20260426;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    for (var st = 0; st < 110; st++) {
+      var sx = rnd() * W, sy = rnd() * H, sr = 1 + rnd() * 2.4;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fillStyle = rnd() > 0.86 ? 'rgba(255,214,130,0.55)' : 'rgba(255,255,255,' + (0.12 + rnd() * 0.3) + ')';
+      ctx.fill();
+    }
+
+    // ---- 머리 ----
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#8F9AB8';
+    ctx.font = font(600, 30);
+    ctx.fillText('오늘의 운세', PAD, headLabelY);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = font(700, titleSize);
+    ctx.fillText(namesText, PAD, titleY);
+    ctx.fillStyle = '#B4BCCB';
+    ctx.font = font(400, 30);
+    ctx.fillText(rel.label + ' · 재미로 보는 기분 좋은 궁합', PAD, metaY);
+
+    // ---- 점수 패널 ----
+    ctx.fillStyle = 'rgba(255,255,255,0.065)';
+    cardRoundRect(ctx, PAD, heroTop, innerW, heroH, 34);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,209,102,0.33)';
+    ctx.lineWidth = 2;
+    cardRoundRect(ctx, PAD, heroTop, innerW, heroH, 34);
+    ctx.stroke();
+
+    var hx = PAD + 44;
+    var hy = heroTop + 44;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFD166';
+    ctx.font = font(600, 30);
+    ctx.fillText('기분 좋은 궁합 점수', hx, hy);
+    hy += 34 + 14;
+
+    var scoreStr = String(res.score);
+    ctx.fillStyle = '#FFD166';
+    ctx.font = font(700, 92);
+    ctx.fillText(scoreStr, hx, hy);
+    var sw = ctx.measureText(scoreStr).width;
+    ctx.font = font(700, 40);
+    ctx.fillText('점', hx + sw + 8, hy + 48);
+    var uw = ctx.measureText('점').width;
+    cardStars(ctx, hx + sw + 8 + uw + 28, hy + 32, res.stars, 46, false);
+
+    hy += 96 + 24;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = font(700, 46);
+    for (var tl = 0; tl < totalLines.length; tl++) {
+      ctx.fillText(totalLines[tl], hx, hy);
+      hy += totalLH;
+    }
+    hy += 14;
+    ctx.fillStyle = '#A7B0C6';
+    ctx.font = font(400, 26);
+    for (var sl = 0; sl < subLines.length; sl++) {
+      ctx.fillText(subLines[sl], hx, hy);
+      hy += subLH;
+    }
+
+    // ---- 세부 궁합 ----
+    var ry = heroTop + heroH + 46;
+    for (var i2 = 0; i2 < rows.length; i2++) {
+      var row = rows[i2];
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = font(700, 36);
+      ctx.fillText(row.name, PAD, ry);
+      cardStars(ctx, PAD + innerW, ry + 1, row.stars, 34, true);
+      ry += 44 + 14;
+      ctx.fillStyle = '#B9C1D4';
+      ctx.font = font(400, 28);
+      for (var li = 0; li < row.lines.length; li++) {
+        ctx.fillText(row.lines[li], PAD, ry);
+        ry += advLH;
+      }
+      ry += 34;
+      if (i2 < rows.length - 1) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(PAD, ry - 17);
+        ctx.lineTo(PAD + innerW, ry - 17);
+        ctx.stroke();
+      }
+    }
+
+    // ---- 생일 한 줄 ----
+    if (seasonLines.length) {
+      ctx.fillStyle = 'rgba(255,255,255,0.055)';
+      cardRoundRect(ctx, PAD, seasonTop, innerW, seasonH, 30);
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFD166';
+      ctx.font = font(600, 28);
+      ctx.fillText('생일로 한 줄 더', PAD + 40, seasonTop + 38);
+      ctx.fillStyle = '#DCE3F2';
+      ctx.font = font(400, 28);
+      var sy2 = seasonTop + 38 + 34 + 14;
+      for (var sli = 0; sli < seasonLines.length; sli++) {
+        ctx.fillText(seasonLines[sli], PAD + 40, sy2);
+        sy2 += 42;
+      }
+    }
+
+    // ---- 함께 가면 좋은 여행지 · 추천 숙소 ----
+    if (travel) {
+      ctx.fillStyle = 'rgba(255,209,102,0.075)';
+      cardRoundRect(ctx, PAD, travelTop, innerW, travelH, 30);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,209,102,0.28)';
+      ctx.lineWidth = 2;
+      cardRoundRect(ctx, PAD, travelTop, innerW, travelH, 30);
+      ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFD166';
+      ctx.font = font(600, 26);
+      ctx.fillText('함께 가면 좋은 여행지', PAD + 36, travelTop + 38);
+      var tvy = travelTop + 38 + 30 + 14;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = font(700, 36);
+      for (var tvi = 0; tvi < tripCardLines.length; tvi++) {
+        ctx.fillText(tripCardLines[tvi], PAD + 36, tvy);
+        tvy += 46;
+      }
+      tvy += 10;
+      ctx.fillStyle = '#B9C1D4';
+      ctx.font = font(400, 28);
+      for (var hvi = 0; hvi < hotelCardLines.length; hvi++) {
+        ctx.fillText(hotelCardLines[hvi], PAD + 36, tvy);
+        tvy += 40;
+      }
+    }
+
+    // ---- 추천 아이템 ----
+    ctx.fillStyle = 'rgba(255,255,255,0.055)';
+    cardRoundRect(ctx, PAD, itemTop, innerW, itemH, 30);
+    ctx.fill();
+
+    if (hasImg) {
+      var ix = PAD + innerW - itemPad - IMGSZ;
+      var iy = itemTop + itemPad;
+      ctx.save();
+      cardRoundRect(ctx, ix, iy, IMGSZ, IMGSZ, 24);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(ix, iy, IMGSZ, IMGSZ);
+      ctx.drawImage(itemImg, ix, iy, IMGSZ, IMGSZ);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.lineWidth = 2;
+      cardRoundRect(ctx, ix, iy, IMGSZ, IMGSZ, 24);
+      ctx.stroke();
+    }
+
+    var tx = PAD + itemPad;
+    var ty = itemTop + itemPad;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFD166';
+    ctx.font = font(600, 24);
+    ctx.fillText(rel.itemLabel, tx, ty);
+    ty += 30 + 12;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = font(700, 32);
+    for (var ni = 0; ni < itemNameLines.length; ni++) {
+      ctx.fillText(itemNameLines[ni], tx, ty);
+      ty += 46;
+    }
+    ty += 10;
+    ctx.fillStyle = '#FFD166';
+    ctx.font = font(700, 38);
+    ctx.fillText(formatPrice(res.item.price), tx, ty);
+    ty += 48 + 16;
+    ctx.fillStyle = '#A7B0C6';
+    ctx.font = font(400, 26);
+    for (var ti = 0; ti < itemNoteLines.length; ti++) {
+      ctx.fillText(itemNoteLines[ti], tx, ty);
+      ty += 38;
+    }
+
+    // ---- 꼬리 ----
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#C7D2EE';
+    ctx.font = font(700, 34);
+    ctx.fillText('이름 궁합', W / 2, signY);
+    ctx.fillStyle = '#8F9AB8';
+    ctx.font = font(400, 26);
+    ctx.fillText('오늘의 운세 · 재미로 보는 기분 좋은 궁합', W / 2, tagY);
+
+    return cvs;
+  }
+
+  function flashBtn(btn, text, back) {
+    if (!btn) return;
+    btn.textContent = text;
+    setTimeout(function () { btn.textContent = back; }, 2400);
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl).split(',');
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'image/png' });
+  }
+
+  function downloadCardCanvas(cvs, res) {
+    var url = cvs.toDataURL('image/png');
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '이름궁합_' + res.names[0] + '_' + res.names[1] + '.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function saveCardClick() {
+    var btn = $('saveCard');
+    if (!lastResult) return;
+    var cvs;
+    try { cvs = buildCard(lastResult); } catch (e) { flashBtn(btn, '저장하지 못했어요', SAVE_TEXT); return; }
+    var dataUrl;
+    try { dataUrl = cvs.toDataURL('image/png'); } catch (e) { flashBtn(btn, '저장하지 못했어요', SAVE_TEXT); return; }
+
+    var file = null;
+    try {
+      if (typeof Blob === 'function' && typeof File === 'function' && typeof atob === 'function') {
+        file = new File([dataUrlToBlob(dataUrl)], '이름궁합_' + lastResult.names[0] + '_' + lastResult.names[1] + '.png', { type: 'image/png' });
+      }
+    } catch (e) { file = null; }
+
+    var can = false;
+    try {
+      if (file && navigator.share && navigator.canShare) can = !!navigator.canShare({ files: [file] });
+    } catch (e) { can = false; }
+
+    if (can) {
+      navigator.share({ files: [file], title: '이름 궁합' })
+        .then(function () { flashBtn(btn, '공유했어요', SAVE_TEXT); })
+        .catch(function (e) {
+          if (e && e.name === 'AbortError') return;
+          try { downloadCardCanvas(cvs, lastResult); flashBtn(btn, '저장했어요', SAVE_TEXT); } catch (e2) { flashBtn(btn, '저장하지 못했어요', SAVE_TEXT); }
+        });
+      return;
+    }
+
+    try {
+      downloadCardCanvas(cvs, lastResult);
+      flashBtn(btn, '저장했어요', SAVE_TEXT);
+    } catch (e) { flashBtn(btn, '저장하지 못했어요', SAVE_TEXT); }
+  }
+
+  function resultShareText(res) {
+    var rel = REL[res.relKey];
+    var text = res.names[0] + rel.join + res.names[1] + ' — ' + rel.label + ' ' + res.score + '점\n' + res.headline;
+    if (res.travel && res.travel.hotel) {
+      text += '\n함께 가면 좋은 여행지: ' + res.travel.region.name + ' · ' + res.travel.trip.place;
+      text += '\n근처 숙소: ' + res.travel.hotel.name;
+    }
+    return text;
+  }
+
+  function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.catch) p.catch(function () {});
+        return true;
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return true;
+    } catch (e2) { return false; }
+  }
+
+  function shareCardClick() {
+    var btn = $('shareCard');
+    if (!lastResult) return;
+    var text = resultShareText(lastResult) + '\n' + PAGE_URL;
+    if (!navigator.share) {
+      flashBtn(btn, copyText(text) ? '결과와 링크를 복사했어요' : '복사하지 못했어요', SHARE_TEXT);
+      return;
+    }
+    navigator.share({ title: '이름 궁합', text: text })
+      .then(function () { flashBtn(btn, '공유했어요', SHARE_TEXT); })
+      .catch(function (e) {
+        if (e && e.name === 'AbortError') return;
+        flashBtn(btn, copyText(text) ? '결과와 링크를 복사했어요' : '복사하지 못했어요', SHARE_TEXT);
+      });
+  }
+
+  // ---------------- 이벤트 연결 ----------------
+  setupPerson('me');
+  setupPerson('you');
+  loadTravel();
+  $('locBtn').addEventListener('click', onLocClick);
+  $('regionSel').addEventListener('change', onRegionChange);
+  $('hotelImg').addEventListener('error', function () { var th = $('hotelThumb'); if (th) th.hidden = true; });
+
+  var tabEls = document.querySelectorAll('.rel-tab');
+  for (var t = 0; t < tabEls.length; t++) {
+    tabEls[t].addEventListener('click', function () {
+      setRel(this.getAttribute('data-rel'));
+    });
+  }
+
+  $('goBtn').addEventListener('click', onGo);
+  $('meName').addEventListener('keydown', function (e) { if (e.key === 'Enter') onGo(); });
+  $('youName').addEventListener('keydown', function (e) { if (e.key === 'Enter') onGo(); });
+  $('meName').addEventListener('input', clearFormError);
+  $('youName').addEventListener('input', clearFormError);
+  $('againBtn').addEventListener('click', onAgain);
+  $('saveCard').addEventListener('click', saveCardClick);
+  $('shareCard').addEventListener('click', shareCardClick);
+
+  try { preloadImages(); } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  try {
+    var BASE = 'https://abacus.jasoncameron.dev/hit/';
+    var NS = 'todaylife-bungeo-7f3k';
+    // 주인 기기 표시(?me=1 로 한 번 열면 이 브라우저는 카운트하지 않는다, ?me=0 이면 해제)
+    try {
+      var q = (location.search || '');
+      if (q.indexOf('me=1') >= 0) localStorage.setItem('tl_me', '1');
+      if (q.indexOf('me=0') >= 0) localStorage.removeItem('tl_me');
+      if (localStorage.getItem('tl_me') === '1') return;
+    } catch (e) {}
+    var r = (document.referrer || '').toLowerCase();
+    // 오늘의 운세(메인) 등 같은 사이트 안에서 넘어온 경우는 새 방문으로 세지 않는다
+    try {
+      if (r && new URL(r).origin === location.origin) return;
+    } catch (e) {}
+    var d = new Date();
+    var kst = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
+    var day = kst.getFullYear() + '-' + ('0' + (kst.getMonth() + 1)).slice(-2) + '-' + ('0' + kst.getDate()).slice(-2);
+    function hit(key) {
+      var url = BASE + NS + '/' + key + '';
+      if (window.fetch) fetch(url, { mode: 'no-cors', cache: 'no-store' }).catch(function () {});
+      else { var img = new Image(); img.src = url; }
+    }
+    hit('total');
+    hit('d-' + day);
+    var src = 'direct';
+    if (r) {
+      if (r.indexOf('threads') >= 0) src = 'threads';
+      else if (r.indexOf('instagram') >= 0) src = 'instagram';
+      else if (r.indexOf('naver') >= 0) src = 'naver';
+      else if (r.indexOf('google') >= 0) src = 'google';
+      else if (r.indexOf('daum') >= 0 || r.indexOf('kakao') >= 0) src = 'daumkakao';
+      else src = 'other';
+    }
+    hit('ref-' + src);
+  } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  // 숙소·상품 제휴 링크가 눌린 횟수 세기 (링크별). 주인 기기(?me=1)는 세지 않는다.
+  try {
+    var BASE = 'https://abacus.jasoncameron.dev/hit/';
+    var NS = 'todaylife-bungeo-7f3k';
+    try { if (localStorage.getItem('tl_me') === '1') return; } catch (e) {}
+    function hit(key) {
+      var url = BASE + NS + '/' + key;
+      try {
+        if (window.fetch) { fetch(url, { mode: 'no-cors', cache: 'no-store', keepalive: true }).catch(function () {}); return; }
+      } catch (e) {}
+      var img = new Image(); img.src = url;
+    }
+    function ymd() {
+      var d = new Date();
+      var k = new Date(d.getTime() + (9 * 60 + d.getTimezoneOffset()) * 60000);
+      return k.getFullYear() + ('0' + (k.getMonth() + 1)).slice(-2) + ('0' + k.getDate()).slice(-2);
+    }
+    document.addEventListener('click', function (ev) {
+      var el = ev.target;
+      while (el && el !== document && !(el.tagName && el.tagName.toUpperCase() === 'A')) el = el.parentElement;
+      if (!el || !el.getAttribute) return;
+      var href = el.getAttribute('href') || '';
+      var m = href.match(/^https?:\/\/athog\.me\/([A-Za-z0-9]+)/);
+      var kind = '';
+      if (m) kind = 'a';
+      else {
+        m = href.match(/^https?:\/\/link\.coupang\.com\/a\/([A-Za-z0-9]+)/);
+        if (m) kind = 'c';
+      }
+      if (!kind) return;
+      var code = m[1].toLowerCase();
+      hit('cl-' + kind + '-' + code);
+      hit('clt-' + kind);
+      hit('cld-' + ymd() + '-' + kind);
+    }, true);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

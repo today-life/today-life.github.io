@@ -138,6 +138,13 @@ body{
 .pick-row select#by{flex:1.3}
 .pick-row select.empty{color:var(--faint)}
 .pick-row select:focus{outline:2px solid var(--key);outline-offset:-2px}
+.field-opt{margin-left:4px;font-size:12px;font-weight:500;color:var(--faint)}
+.time-select{
+  appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;min-height:46px;border:none;border-radius:12px;
+  background:var(--fill);color:var(--text);font:inherit;font-size:15px;padding:0 12px;text-align:left;text-align-last:left;
+}
+.time-select:focus{outline:2px solid var(--key);outline-offset:-2px}
+.time-note{margin:10px 2px 0;font-size:12.5px;line-height:1.5;color:var(--quiet);min-height:1.5em}
 .zodiac-preview{
   margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);
   font-size:13.5px;line-height:1.5;color:var(--quiet);
@@ -344,6 +351,10 @@ body{
         <select id="bd" class="empty" aria-label="태어난 날"></select>
       </div>
       <p class="zodiac-preview" id="zodiacPreview" role="status">해를 고르면 2027년 신년운세의 띠를 함께 알려 드려요.</p>
+
+      <label class="field-label field-gap" for="bt">태어난 시간 <span class="field-opt">선택</span></label>
+      <select id="bt" class="time-select" aria-label="태어난 시간(시진)" aria-describedby="timeNote"></select>
+      <p class="time-note" id="timeNote" role="status">시간을 고르면 시주(時柱)까지 함께 봐 드려요. 모르면 ‘시간 모름’ 그대로 두셔도 돼요.</p>
     </div>
 
     <div class="card year-note">
@@ -353,7 +364,7 @@ body{
 
     <button type="button" class="btn key go" id="goBtn">2027 신년운세 보기</button>
     <p class="form-error" id="formError" role="alert" hidden></p>
-    <p class="privacy-note">생년월일은 신년운세를 보는 데에만 쓰고, 어디에도 보내지 않아요.</p>
+    <p class="privacy-note">생년월일과 시간은 신년운세를 보는 데에만 쓰고, 어디에도 보내지 않아요.</p>
   </section>
 
   <!-- 결과 화면 -->
@@ -417,6 +428,7 @@ body{
     </section>
 
     <p class="basis-note" id="basisNote"></p>
+    <p class="basis-note" id="timeHint"></p>
 
     <section class="more" aria-label="오늘의 운세에서 더 보기">
       <h2 class="theme-title">오늘의 운세에서 더 보기</h2>
@@ -477,7 +489,7 @@ body{
     </div>
   </section>
 
-  <p class="foot"><a class="foot-link" href="./index.html">← 오늘의 운세로</a><br>2027 신년운세는 재미로 보는 기분 좋은 해석이에요.<br>같은 생년월일을 넣으면 언제나 같은 결과가 나와요.</p>
+  <p class="foot"><a class="foot-link" href="./index.html">← 오늘의 운세로</a><br>2027 신년운세는 재미로 보는 기분 좋은 해석이에요.<br>같은 생년월일과 시간을 넣으면 언제나 같은 결과가 나와요.</p>
 </main>
 
 <script>
@@ -492,6 +504,21 @@ body{
   var BRANCHES_H = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
   var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
   var STEM_ELEM = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4]; // 목 화 토 금 수
+  // 12시진 — 시각 구간(30분 기준)과 지지 오행(목0 화1 토2 금3 수4)
+  var SJIN = [
+    { name: '자시', han: '子時', range: '23:30~01:29', elem: 4 },
+    { name: '축시', han: '丑時', range: '01:30~03:29', elem: 2 },
+    { name: '인시', han: '寅時', range: '03:30~05:29', elem: 0 },
+    { name: '묘시', han: '卯時', range: '05:30~07:29', elem: 0 },
+    { name: '진시', han: '辰時', range: '07:30~09:29', elem: 2 },
+    { name: '사시', han: '巳時', range: '09:30~11:29', elem: 1 },
+    { name: '오시', han: '午時', range: '11:30~13:29', elem: 1 },
+    { name: '미시', han: '未時', range: '13:30~15:29', elem: 2 },
+    { name: '신시', han: '申時', range: '15:30~17:29', elem: 3 },
+    { name: '유시', han: '酉時', range: '17:30~19:29', elem: 3 },
+    { name: '술시', han: '戌時', range: '19:30~21:29', elem: 2 },
+    { name: '해시', han: '亥時', range: '21:30~23:29', elem: 4 }
+  ];
   var ELEM_NAME = ['목', '화', '토', '금', '수'];
   var ELEM_H = ['木', '火', '土', '金', '水'];
   var WEEKDAYS_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
@@ -549,6 +576,20 @@ body{
     if (zIdx === 1) return { adj: -0.08, text: '소띠는 양띠와 부딪히는 자리가 있어 한 박자 쉬어 가면 좋아요' };
     if (zIdx === 7) return { adj: 0.04, text: '양띠에게 2027년은 고향처럼 반가운 해예요' };
     return { adj: 0, text: '' };
+  }
+  // 시주(時柱) 오행, 또는 음력의 시진 지지 오행과 2027 정미년의 관계
+  //   who: 양력은 '시주', 음력은 시진 이름(예: '오시')
+  function hourRelationTo2027(elem, who) {
+    if (elem === 1) return { adj: 0.16, text: who + '의 불 기운이 2027년의 불과 만나 힘을 보태 줘요' };
+    if (elem === 0) return { adj: 0.26, text: who + '의 나무 기운이 2027년의 불씨를 키워 줘요' };
+    if (elem === 2) return { adj: 0.30, text: who + '의 흙 기운이 2027년의 따뜻한 불을 받아 든든해요' };
+    if (elem === 3) return { adj: -0.24, text: who + '의 쇠 기운이 2027년의 불과 부딪혀 페이스를 조절하는 게 좋아요' };
+    return { adj: -0.06, text: who + '의 물 기운이 2027년의 불을 차분하게 다독여 줘요' };
+  }
+  // 오자둔일(五子遁日): 일간에 따라 子시의 천간이 정해진다
+  //   갑·기일 → 甲子, 을·경일 → 丙子, 병·신일 → 戊子, 정·임일 → 庚子, 무·계일 → 壬子
+  function hourStemOf(dayStem, hourIdx) {
+    return (((dayStem % 5) * 2) + hourIdx) % 10;
   }
 
   // ---------------- 문구 풀 ----------------
@@ -770,7 +811,10 @@ body{
   // ---------------- 계산 ----------------
   function compute(birth) {
     var y = birth.y, m = birth.m, d = birth.d, cal = birth.cal;
-    var seedKey = cal + '|' + y + '-' + pad2(m) + '-' + pad2(d) + '|ny2027';
+    var hourIdx = (typeof birth.hour === 'number' && birth.hour >= 0 && birth.hour <= 11) ? birth.hour : -1;
+    var sj = hourIdx >= 0 ? SJIN[hourIdx] : null;
+    // 시간을 고르지 않으면(시간 모름) 예전과 똑같은 씨앗으로 계산한다.
+    var seedKey = cal + '|' + y + '-' + pad2(m) + '-' + pad2(d) + (sj ? '|' + sj.name : '') + '|ny2027';
     var r = rngFor([seedKey]);
 
     var yearPillar = ((y - 4) % 60 + 60) % 60;
@@ -780,11 +824,31 @@ body{
     var yearElem = STEM_ELEM[yearStem];
 
     var dayPillar = cal === 'solar' ? dayPillarIndex(y, m, d) : -1;
+    var dayStem = dayPillar >= 0 ? dayPillar % 10 : -1;
+
+    // 시주(時柱): 양력은 일간으로 오자둔일 계산, 음력은 일주를 따로 보지 않아 시진 지지 오행만 곁들인다.
+    var hourStem = -1, hourPillarText = '', hourElem = -1;
+    if (sj) {
+      if (cal === 'solar') {
+        hourStem = hourStemOf(dayStem, hourIdx);
+        hourPillarText = STEMS[hourStem] + BRANCHES[hourIdx] + '(' + STEMS_H[hourStem] + BRANCHES_H[hourIdx] + ')';
+        hourElem = STEM_ELEM[hourStem];
+      } else {
+        hourElem = sj.elem;
+      }
+    }
+    var hourShort = sj ? (cal === 'solar' ? sj.name + ' · ' + hourPillarText + ' 시주' : sj.name + '(' + sj.han + ')') : '';
+
     var personElem = cal === 'solar' ? STEM_ELEM[dayPillar % 10] : yearElem;
 
     var rel = relationTo2027(personElem);
     var zn = zodiacNote(zIdx);
     var adj = rel.adj + zn.adj * 0.7;
+    var hourRel = null;
+    if (sj) {
+      hourRel = hourRelationTo2027(hourElem, cal === 'solar' ? '시주' : sj.name);
+      adj += hourRel.adj * 0.45; // 시주는 곁들여 보는 기운이라 영향을 살짝만 더한다
+    }
 
     function tri() { return r() + r() - 1; }
     var total = clamp(Math.round(3.25 + adj * 0.9 + tri() * 1.45), 1, 5);
@@ -820,14 +884,22 @@ body{
 
     var calLabel = cal === 'lunar' ? '음력 ' : '';
     var birthLine = calLabel + y + '년 ' + m + '월 ' + d + '일생';
-    var birthShort = y + '.' + pad2(m) + '.' + pad2(d) + (cal === 'lunar' ? ' 음력' : '') + '생 · ' + ZODIAC[zIdx] + '띠 · ' + yearPillarText + '년';
+    var birthShort = y + '.' + pad2(m) + '.' + pad2(d) + (cal === 'lunar' ? ' 음력' : '') + '생'
+      + (sj ? ' · ' + hourShort : '')
+      + ' · ' + ZODIAC[zIdx] + '띠 · ' + yearPillarText + '년';
 
-    var heroSub = birthLine + ' · ' + rel.text + (zn.text ? '. ' + zn.text + '.' : '.');
+    var heroSub = birthLine + (sj ? ' · ' + hourShort : '') + ' · ' + rel.text + (zn.text ? '. ' + zn.text + '.' : '.');
+    if (hourRel) heroSub += ' ' + hourRel.text + '.';
     if (heroSub.charAt(heroSub.length - 1) !== '.') heroSub += '.';
 
-    var basis = cal === 'solar'
-      ? '양력 ' + y + '년 ' + m + '월 ' + d + '일생은 태어난 날의 기운 ' + dayPillarText + '과 해의 기운 ' + yearPillarText + ', ' + ZODIAC[zIdx] + '띠를 함께 봤어요.'
-      : '음력 ' + y + '년 ' + m + '월 ' + d + '일생은 해의 기운 ' + yearPillarText + ', ' + ZODIAC[zIdx] + '띠를 중심으로 봤어요. 음력 생일은 띠와 해의 기운으로 풀이해요.';
+    var basis;
+    if (cal === 'solar') {
+      basis = '양력 ' + y + '년 ' + m + '월 ' + d + '일생은 태어난 날의 기운 ' + dayPillarText + '과 해의 기운 ' + yearPillarText + ', ' + ZODIAC[zIdx] + '띠를 함께 봤어요.';
+      if (sj) basis += ' 태어난 시간 ' + sj.name + '의 시주 ' + hourPillarText + '는 ' + ELEM_NAME[hourElem] + ' 기운이라, 이 기운도 곁들여 봤어요.';
+    } else {
+      basis = '음력 ' + y + '년 ' + m + '월 ' + d + '일생은 해의 기운 ' + yearPillarText + ', ' + ZODIAC[zIdx] + '띠를 중심으로 봤어요. 음력 생일은 띠와 해의 기운으로 풀이해요.';
+      if (sj) basis += ' 일주는 따로 보지 않고 태어난 시간 ' + sj.name + '(' + sj.han + ')의 ' + ELEM_NAME[hourElem] + ' 기운을 곁들여, 띠·해의 기운·시진을 중심으로 풀이해요.';
+    }
 
     return {
       seedKey: seedKey,
@@ -847,6 +919,15 @@ body{
       headline: headline,
       relText: rel.text,
       zodiacText: zn.text,
+      hourChosen: !!sj,
+      hourIdx: hourIdx,
+      hourName: sj ? sj.name : '',
+      hourHan: sj ? sj.han : '',
+      hourRange: sj ? sj.range : '',
+      hourPillarText: hourPillarText,
+      hourElem: hourElem,
+      hourShort: hourShort,
+      hourRelText: hourRel ? hourRel.text : '',
       heroSub: heroSub,
       cats: cats,
       lucky: {
@@ -893,6 +974,33 @@ body{
     for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '일</option>';
     sel.innerHTML = html;
   }
+  function fillTimes(sel) {
+    var html = '<option value="unknown" selected>시간 모름</option>';
+    for (var i = 0; i < SJIN.length; i++) {
+      html += '<option value="' + i + '">' + SJIN[i].name + ' (' + SJIN[i].range + ')</option>';
+    }
+    sel.innerHTML = html;
+  }
+  function updateTimeNote() {
+    var el = $('timeNote');
+    var tv = $('bt').value;
+    if (tv === 'unknown' || tv === '') {
+      el.textContent = '시간을 고르면 시주(時柱)까지 함께 봐 드려요. 모르면 ‘시간 모름’ 그대로 두셔도 돼요.';
+      return;
+    }
+    var idx = parseInt(tv, 10);
+    var sj = SJIN[idx];
+    if (!sj) { el.textContent = ''; return; }
+    var y = parseInt($('by').value, 10), m = parseInt($('bm').value, 10), d = parseInt($('bd').value, 10);
+    if (currentCal === 'solar' && y && m && d) {
+      var hs = hourStemOf(dayPillarIndex(y, m, d) % 10, idx);
+      el.textContent = sj.name + '(' + sj.han + ') ' + sj.range + ' · 시주 ' + STEMS[hs] + BRANCHES[idx] + '(' + STEMS_H[hs] + BRANCHES_H[idx] + ') · ' + ELEM_NAME[STEM_ELEM[hs]] + ' 기운';
+    } else if (currentCal === 'lunar') {
+      el.textContent = sj.name + '(' + sj.han + ') ' + sj.range + ' · 음력은 시진의 ' + ELEM_NAME[sj.elem] + ' 기운을 곁들여 봐요';
+    } else {
+      el.textContent = sj.name + '(' + sj.han + ') ' + sj.range + ' · 해·달·날을 고르면 시주까지 미리 보여 드려요';
+    }
+  }
   function syncDays() {
     var y = parseInt($('by').value, 10), m = parseInt($('bm').value, 10);
     var dSel = $('bd');
@@ -935,11 +1043,15 @@ body{
     $('calDesc').textContent = calDesc();
     syncDays();
     updateZodiacPreview();
+    updateTimeNote();
   }
   function readBirth() {
     var y = $('by').value, m = $('bm').value, d = $('bd').value;
     if (!y || !m || !d) return null;
-    return { y: parseInt(y, 10), m: parseInt(m, 10), d: parseInt(d, 10), cal: currentCal };
+    var tv = $('bt') ? $('bt').value : 'unknown';
+    var hour = (tv !== '' && tv !== 'unknown') ? parseInt(tv, 10) : null;
+    if (hour !== null && !(hour >= 0 && hour <= 11)) hour = null;
+    return { y: parseInt(y, 10), m: parseInt(m, 10), d: parseInt(d, 10), cal: currentCal, hour: hour };
   }
   function showFormError(msg, focusEl) {
     var el = $('formError');
@@ -1001,6 +1113,14 @@ body{
     $('halfFirst').textContent = res.halfFirst;
     $('halfSecond').textContent = res.halfSecond;
     $('basisNote').textContent = res.basis;
+    var th = $('timeHint');
+    if (res.hourChosen) {
+      th.hidden = true;
+      th.textContent = '';
+    } else {
+      th.hidden = false;
+      th.textContent = '태어난 시간을 고르면 조금 더 세밀하게 봐 드려요.';
+    }
 
     $('formView').hidden = true;
     $('resultView').hidden = false;
@@ -1134,7 +1254,12 @@ body{
     y += 60 + 22;
 
     ctx.fillStyle = '#B4BCCB';
-    ctx.font = font(500, 29);
+    var bsSize = 29;
+    ctx.font = font(500, bsSize);
+    while (ctx.measureText(res.birthShort).width > W - 110 && bsSize > 19) {
+      bsSize -= 1;
+      ctx.font = font(500, bsSize);
+    }
     ctx.fillText(res.birthShort, CX, y);
     y += 60;
 
@@ -1353,7 +1478,7 @@ body{
   function resultShareText(res) {
     var lines = [];
     lines.push('2027 신년운세 — 정미년(丁未年)');
-    lines.push(res.birthLine + ' · ' + res.zodiac + '띠 · ' + res.yearPillarText + '년');
+    lines.push(res.birthLine + (res.hourChosen ? ' · ' + res.hourShort : '') + ' · ' + res.zodiac + '띠 · ' + res.yearPillarText + '년');
     lines.push('올해의 키워드: ' + res.keyword);
     lines.push(res.headline);
     lines.push('');
@@ -1407,20 +1532,29 @@ body{
   fillYears($('by'));
   fillMonths($('bm'));
   fillDays($('bd'), 31);
+  fillTimes($('bt'));
+  updateTimeNote();
 
   $('by').addEventListener('change', function () {
     if (this.value) this.classList.remove('empty');
     syncDays();
     updateZodiacPreview();
+    updateTimeNote();
     clearFormError();
   });
   $('bm').addEventListener('change', function () {
     if (this.value) this.classList.remove('empty');
     syncDays();
+    updateTimeNote();
     clearFormError();
   });
   $('bd').addEventListener('change', function () {
     if (this.value) this.classList.remove('empty');
+    updateTimeNote();
+    clearFormError();
+  });
+  $('bt').addEventListener('change', function () {
+    updateTimeNote();
     clearFormError();
   });
 
@@ -1437,6 +1571,9 @@ body{
   window.__NY27__ = {
     compute: compute,
     buildCard: buildCard,
+    hourStemOf: hourStemOf,
+    dayPillarIndex: dayPillarIndex,
+    SJIN: SJIN,
     getLast: function () { return lastResult; }
   };
 })();

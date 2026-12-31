@@ -42,7 +42,14 @@ button:disabled{opacity:.5;cursor:default}
 .st{font-size:12px;font-weight:600}
 .st.ok{color:var(--ok)} .st.no{color:var(--no)} .st.wait{color:var(--sub)}
 .copy{font-size:12px;padding:6px 10px;border-radius:8px}
-.hidden{display:none}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(15,20,35,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.hidden{display:none}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:360px;width:100%}
+.mbox p{margin:0 0 14px;font-size:14px;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--card);
+  padding:11px 16px;border-radius:10px;font-size:13px;z-index:60;max-width:90%;text-align:center}
+.toast.hidden{display:none}
 .bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
 .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 .use{margin:0 0 4px}
@@ -156,14 +163,14 @@ function showSetup(){
 $('save').onclick = () => {
   const k = $('key').value.trim().replace(/[^A-Za-z0-9_-]/g, '');
   const t = $('tok').value.trim();
-  if (!k) { alert('올리는 곳 이름을 넣어 주세요.'); return; }
-  if (!t) { alert('깃허브 열쇠를 넣어 주세요.'); return; }
+  if (!k) { notify('올리는 곳 이름을 넣어 주세요.'); return; }
+  if (!t) { notify('깃허브 열쇠를 넣어 주세요.'); return; }
   localStorage.setItem(K1, k); localStorage.setItem(K2, t);
   $('key').value = ''; $('tok').value = '';
   showApp();
 };
-$('clear').onclick = () => {
-  if (!confirm('저장된 열쇠를 지울까요?')) return;
+$('clear').onclick = async () => {
+  if (!(await ask('저장된 열쇠를 지울까요?', '지우기'))) return;
   localStorage.removeItem(K1); localStorage.removeItem(K2);
   $('key').value = ''; $('tok').value = '';
 };
@@ -196,7 +203,7 @@ let pending = [];
 
 function addFiles(files){
   const list = files.filter(f => safeExt(f.name));
-  if (!list.length) { alert('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
+  if (!list.length) { notify('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
   pending = pending.concat(list);
   renderPending();
 }
@@ -297,8 +304,17 @@ async function del(path, sha, message){
 }
 
 async function copyText(txt, btn, back){
-  try { await navigator.clipboard.writeText(txt); btn.textContent = '복사됨'; }
-  catch(e){ prompt('주소를 복사하세요', txt); }
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){}
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ok = document.execCommand('copy'); } catch(e){}
+    ta.remove();
+  }
+  btn.textContent = ok ? '복사됨' : '복사 실패';
+  if (!ok) notify(txt);
   setTimeout(() => btn.textContent = back, 1200);
 }
 
@@ -306,7 +322,7 @@ async function upload(files){
   const key = getKey();
   if (!key || !getTok()) { $('reset').click(); return; }
   const list = files.filter(f => safeExt(f.name));
-  if (!list.length) { alert('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
+  if (!list.length) { notify('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
 
   const label = placeLabel();
   $('status').textContent = '올리는 중… 0 / ' + list.length;
@@ -355,6 +371,29 @@ async function upload(files){
 
 $('all').onclick = () => copyText(urls.join('\n'), $('all'), '주소 전부 복사');
 $('refresh').onclick = () => { $('fhint').textContent = '불러오는 중…'; loadFolders(); };
+
+function notify(text){
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.remove('hidden');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.add('hidden'), 3500);
+}
+function ask(text, okLabel){
+  return new Promise(res => {
+    const m = $('modal');
+    $('mtext').textContent = text;
+    $('mok').textContent = okLabel || '확인';
+    m.classList.remove; m.classList.remove('hidden');
+    const done = v => {
+      m.classList.add('hidden');
+      $('mok').onclick = null; $('mno').onclick = null;
+      res(v);
+    };
+    $('mok').onclick = () => done(true);
+    $('mno').onclick = () => done(false);
+  });
+}
 
 function mb(bytes){ return (bytes / 1048576).toFixed(1); }
 
@@ -408,13 +447,13 @@ async function loadFolders(){
       const dall = document.createElement('button');
       dall.className = 'copy'; dall.textContent = '모두 지우기';
       dall.onclick = async () => {
-        if (!confirm('"' + d.name + '" 폴더의 사진 ' + items.length + '장을 모두 지울까요? 되돌릴 수 없어요.')) return;
+        if (!(await ask('"' + d.name + '" 폴더의 사진 ' + items.length + '장을 모두 지울까요? 되돌릴 수 없어요.', '모두 지우기'))) return;
         dall.disabled = true; dall.textContent = '지우는 중…';
         let ok = 0;
         for (const it of items){
           try { await del(it.path, it.sha, 'delete ' + it.name); ok++; } catch(e){ }
         }
-        if (ok < items.length) alert(ok + '장만 지웠어요. 나머지는 다시 해 보세요.');
+        if (ok < items.length) notify(ok + '장만 지웠어요. 나머지는 다시 해 보세요.');
         loadFolders();
       };
       const hbtns = document.createElement('div');
@@ -458,7 +497,7 @@ async function loadFolders(){
         const dl = document.createElement('button');
         dl.className = 'del'; dl.textContent = '삭제';
         dl.onclick = async () => {
-          if (!confirm('"' + x.name + '" 을(를) 지울까요?')) return;
+          if (!(await ask('"' + x.name + '" 을(를) 지울까요?', '지우기'))) return;
           dl.disabled = true; dl.textContent = '지우는 중…';
           try {
             await del(x.path, x.sha, 'delete ' + x.name);
@@ -466,7 +505,7 @@ async function loadFolders(){
             h3.textContent = d.name + ' (' + (items.length - 1) + '장)';
           } catch (e) {
             dl.disabled = false; dl.textContent = '삭제';
-            alert('못 지웠어요 — ' + String(e.message || e));
+            notify('못 지웠어요 — ' + String(e.message || e));
           }
         };
 
@@ -485,5 +524,7 @@ async function loadFolders(){
   }
 }
 </script>
+<div class="modal hidden" id="modal"><div class="mbox"><p id="mtext"></p><div class="row"><button class="primary" id="mok">확인</button><button id="mno">취소</button></div></div></div>
+<div class="toast hidden" id="toast"></div>
 </body>
 </html>

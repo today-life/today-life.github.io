@@ -459,7 +459,7 @@ async function loadFolders(){
       const nPosted = items.filter(x => postedSet.has(x.name)).length;
       const badge = document.createElement('span');
       badge.className = 'tagbadge' + (nPosted === 0 ? '' : nPosted === items.length ? ' on' : ' some');
-      badge.textContent = nPosted === 0 ? '아직 안 올림' : nPosted === items.length ? '스레드에 다 올림' : '스레드 ' + nPosted + '/' + items.length + ' 올림';
+      badge.textContent = nPosted === 0 ? '안 올림' : nPosted === items.length ? '다 올림' : nPosted + '/' + items.length + ' 올림';
       tg.appendChild(arrow); tg.appendChild(h3); tg.appendChild(badge);
       const cbtn = document.createElement('button');
       cbtn.className = 'copy';

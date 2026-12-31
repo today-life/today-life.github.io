@@ -366,7 +366,7 @@ async function loadFolders(){
       cbtn.onclick = () => copyText(
         items.map(x => SITE + '/' + encodeURI(x.path)).join('\n'), cbtn, '폴더 주소 전부 복사');
       const dall = document.createElement('button');
-      dall.className = 'copy'; dall.textContent = '폴더 비우기';
+      dall.className = 'copy'; dall.textContent = '모두 지우기';
       dall.onclick = async () => {
         if (!confirm('"' + d.name + '" 폴더의 사진 ' + items.length + '장을 모두 지울까요? 되돌릴 수 없어요.')) return;
         dall.disabled = true; dall.textContent = '지우는 중…';

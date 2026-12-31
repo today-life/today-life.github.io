@@ -39,13 +39,25 @@ button:disabled{opacity:.5;cursor:default}
 .list li{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
 .list li:first-child{border-top:0}
 .fn{color:var(--sub);font-size:12px;word-break:break-all}
-.url{display:block;font-size:12px;color:var(--accent);word-break:break-all;margin:4px 0 6px}
 .st{font-size:12px;font-weight:600}
 .st.ok{color:var(--ok)} .st.no{color:var(--no)} .st.wait{color:var(--sub)}
 .copy{font-size:12px;padding:6px 10px;border-radius:8px}
 .hidden{display:none}
 .bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
 .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.folder{border-top:1px solid var(--line);padding:14px 0 4px}
+.folder:first-child{border-top:0;padding-top:0}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.fhead h3{font-size:15px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.ph{background:var(--fill);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph img{display:block;width:100%;height:120px;object-fit:cover;background:var(--line)}
+.ph .meta{padding:8px}
+.ph .name{font-size:11px;color:var(--ink);word-break:break-all;margin-bottom:6px}
+.ph .acts{display:flex;gap:6px;flex-wrap:wrap}
+.ph .acts a,.ph .acts button{font-size:11px;padding:5px 8px;border-radius:7px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.ph .acts button.del{color:var(--no);border-color:var(--no)}
 </style>
 </head>
 <body>
@@ -55,8 +67,8 @@ button:disabled{opacity:.5;cursor:default}
 
   <div class="card" id="setup">
     <h2>처음 한 번만 설정</h2>
-    <label for="key">올리는 곳 이름 (아무 단어나, 남이 모를 것)</label>
-    <input id="key" type="text" placeholder="예: mola-7k3p" autocomplete="off" spellcheck="false">
+    <label for="key">올리는 곳 이름 (영어·숫자, 아무 단어나, 남이 모를 것)</label>
+    <input id="key" type="text" placeholder="예: jeongjoo" autocomplete="off" spellcheck="false">
     <label for="tok">깃허브 열쇠 (한 번 넣으면 이 브라우저에만 저장돼요)</label>
     <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
     <div class="row" style="margin-top:14px">
@@ -67,7 +79,7 @@ button:disabled{opacity:.5;cursor:default}
   </div>
 
   <div class="card hidden" id="app">
-    <h2>파일 올리기</h2>
+    <h2>사진 올리기</h2>
     <label for="label">어디 여행지 사진인가요?</label>
     <input id="label" type="text" placeholder="예: 경주, 고창, 제주" autocomplete="off">
     <div class="drop" id="drop" style="margin-top:12px">여기를 눌러 고르거나, 사진을 끌어다 놓으세요<br><span style="font-size:12px">jpg · png · webp · gif</span></div>
@@ -75,10 +87,17 @@ button:disabled{opacity:.5;cursor:default}
     <div class="bar hidden" id="bar"><i></i></div>
     <p class="hint" id="status"></p>
     <ul class="list" id="out"></ul>
-    <div class="row hidden" id="allrow" style="margin-top:12px">
+    <div class="row" id="allrow" style="margin-top:12px">
       <button id="all">주소 전부 복사</button>
+      <button id="refresh">새로고침</button>
       <button id="reset">설정 바꾸기</button>
     </div>
+  </div>
+
+  <div class="card hidden" id="foldersCard">
+    <h2>올린 사진 (폴더별)</h2>
+    <div id="folders"></div>
+    <p class="hint" id="fhint"></p>
   </div>
 </div>
 
@@ -86,6 +105,7 @@ button:disabled{opacity:.5;cursor:default}
 const REPO = 'today-life/today-life.github.io';
 const BRANCH = 'main';
 const SITE = 'https://today-life.github.io';
+const RAW = 'https://raw.githubusercontent.com/today-life/today-life.github.io/main/';
 const K1 = 'yj_up_key', K2 = 'yj_up_tok', K3 = 'yj_up_label';
 
 const $ = id => document.getElementById(id);
@@ -97,6 +117,13 @@ function getTok(){ return (localStorage.getItem(K2) || '').trim(); }
 function showApp(){
   $('setup').classList.add('hidden');
   $('app').classList.remove('hidden');
+  $('foldersCard').classList.remove('hidden');
+  loadFolders();
+}
+function showSetup(){
+  $('app').classList.add('hidden');
+  $('foldersCard').classList.add('hidden');
+  $('setup').classList.remove('hidden');
 }
 
 $('save').onclick = () => {
@@ -105,6 +132,7 @@ $('save').onclick = () => {
   if (!k) { alert('올리는 곳 이름을 넣어 주세요.'); return; }
   if (!t) { alert('깃허브 열쇠를 넣어 주세요.'); return; }
   localStorage.setItem(K1, k); localStorage.setItem(K2, t);
+  $('key').value = ''; $('tok').value = '';
   showApp();
 };
 $('clear').onclick = () => {
@@ -113,12 +141,12 @@ $('clear').onclick = () => {
   $('key').value = ''; $('tok').value = '';
 };
 $('reset').onclick = () => {
-  $('app').classList.add('hidden'); $('setup').classList.remove('hidden');
   $('key').value = getKey(); $('tok').value = '';
-  $('out').innerHTML = ''; urls = []; $('allrow').classList.add('hidden');
+  showSetup();
 };
 
 if (getKey() && getTok()) showApp();
+
 const labelIn = $('label');
 labelIn.value = localStorage.getItem(K3) || '';
 labelIn.oninput = () => localStorage.setItem(K3, labelIn.value.trim());
@@ -146,39 +174,79 @@ function b64(buf){
   for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
   return btoa(s);
 }
-function safeName(name){
+function safeExt(name){
   const ext = (name.split('.').pop() || '').toLowerCase();
   return EXT[ext] || null;
 }
-function stamp(){
-  const d = new Date(), p = n => String(n).padStart(2, '0');
-  return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+function safeName(name){
+  return (name || '').replace(/[\\/:*?"<>|#%]+/g, '-').replace(/\s+/g, '-').replace(/^[.-]+|[.-]+$/g, '');
 }
 
-async function put(path, content, message){
+function headers(){
+  return {
+    'Authorization': 'Bearer ' + getTok(),
+    'Accept': 'application/vnd.github+json'
+  };
+}
+
+async function apiList(path){
+  const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path) + '?ref=' + BRANCH, { headers: headers() });
+  if (res.status === 404) return [];
+  if (!res.ok) throw new Error('목록을 못 읽었어요 (' + res.status + ')');
+  const j = await res.json();
+  return Array.isArray(j) ? j : [];
+}
+
+async function existingSha(path){
+  const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path) + '?ref=' + BRANCH, { headers: headers() });
+  if (res.status === 404) return null;
+  if (!res.ok) return null;
+  try { const j = await res.json(); return j.sha || null; } catch(e){ return null; }
+}
+
+async function put(path, content, message, sha){
+  const body = { message, content, branch: BRANCH };
+  if (sha) body.sha = sha;
   const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path), {
     method: 'PUT',
-    headers: {
-      'Authorization': 'Bearer ' + getTok(),
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ message, content, branch: BRANCH })
+    headers: Object.assign({ 'Content-Type': 'application/json' }, headers()),
+    body: JSON.stringify(body)
   });
   if (!res.ok) {
-    let msg = res.status + '';
+    let msg = '' + res.status;
     try { const j = await res.json(); msg = (j.message || msg); } catch(e){}
     throw new Error(msg);
   }
   return res.json();
 }
 
+async function del(path, sha, message){
+  const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + encodeURI(path), {
+    method: 'DELETE',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, headers()),
+    body: JSON.stringify({ message, sha, branch: BRANCH })
+  });
+  if (!res.ok) {
+    let msg = '' + res.status;
+    try { const j = await res.json(); msg = (j.message || msg); } catch(e){}
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+async function copyText(txt, btn, back){
+  try { await navigator.clipboard.writeText(txt); btn.textContent = '복사됨'; }
+  catch(e){ prompt('주소를 복사하세요', txt); }
+  setTimeout(() => btn.textContent = back, 1200);
+}
+
 async function upload(files){
   const key = getKey();
   if (!key || !getTok()) { $('reset').click(); return; }
-  const list = files.filter(f => safeName(f.name));
+  const list = files.filter(f => safeExt(f.name));
   if (!list.length) { alert('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
 
+  const label = placeLabel();
   $('status').textContent = '올리는 중… 0 / ' + list.length;
   $('bar').classList.remove('hidden');
   $('out').innerHTML = '';
@@ -187,26 +255,29 @@ async function upload(files){
 
   for (let i = 0; i < list.length; i++){
     const f = list[i];
-    const ext = safeName(f.name);
-    const base = stamp() + '-' + Math.random().toString(36).slice(2, 7);
-    const fname = base + '.' + ext;
-    const path = 'u/' + key + '/' + placeLabel() + '/' + fname;
+    const ext = safeExt(f.name);
+    let name = safeName(f.name);
+    if (!name || !name.includes('.')) name = 'photo-' + (i + 1) + '.' + ext;
+    const path = 'u/' + key + '/' + label + '/' + name;
     const li = document.createElement('li');
-    li.innerHTML = '<span class="fn"></span><span class="st wait">올리는 중…</span>';
+    li.innerHTML = '<span class="fn"></span> <span class="st wait">올리는 중…</span>';
     li.querySelector('.fn').textContent = f.name;
     $('out').prepend(li);
     try {
       const buf = await f.arrayBuffer();
-      await put(path, b64(buf), 'upload ' + fname);
+      const sha = await existingSha(path);
+      await put(path, b64(buf), 'upload ' + name, sha);
       const url = SITE + '/' + encodeURI(path);
       urls.push(url);
       li.querySelector('.st').className = 'st ok';
       li.querySelector('.st').textContent = '완료';
       const a = document.createElement('a');
       a.className = 'url'; a.href = url; a.target = '_blank'; a.textContent = url;
+      a.style.display = 'block'; a.style.fontSize = '12px'; a.style.color = 'var(--accent)';
+      a.style.wordBreak = 'break-all'; a.style.margin = '4px 0';
       const b = document.createElement('button');
       b.className = 'copy'; b.textContent = '복사';
-      b.onclick = async () => { try { await navigator.clipboard.writeText(url); b.textContent = '복사됨'; setTimeout(() => b.textContent = '복사', 1200); } catch(e){ prompt('주소를 복사하세요', url); } };
+      b.onclick = () => copyText(url, b, '복사');
       li.appendChild(a); li.appendChild(b);
     } catch (e){
       li.querySelector('.st').className = 'st no';
@@ -216,15 +287,93 @@ async function upload(files){
     $('bar').firstElementChild.style.width = ((i + 1) / list.length * 100) + '%';
     $('status').textContent = '올리는 중… ' + (i + 1) + ' / ' + list.length;
   }
-  $('status').textContent = '끝났어요. 올린 주소는 1~2분쯤 뒤에 열려요.';
+  $('status').textContent = '끝났어요. 주소는 1~2분쯤 뒤에 열려요.';
+  loadFolders();
 }
 
-$('all').onclick = async () => {
-  if (!urls.length) return;
-  const txt = urls.join('\n');
-  try { await navigator.clipboard.writeText(txt); $('all').textContent = '복사됨'; setTimeout(() => $('all').textContent = '주소 전부 복사', 1400); }
-  catch(e){ prompt('주소를 복사하세요', txt); }
-};
+$('all').onclick = () => copyText(urls.join('\n'), $('all'), '주소 전부 복사');
+$('refresh').onclick = () => { $('fhint').textContent = '불러오는 중…'; loadFolders(); };
+
+async function loadFolders(){
+  const key = getKey();
+  if (!key || !getTok()) return;
+  const box = $('folders');
+  $('fhint').textContent = '불러오는 중…';
+  try {
+    const dirs = (await apiList('u/' + key)).filter(x => x.type === 'dir');
+    box.innerHTML = '';
+    if (!dirs.length) { $('fhint').textContent = '아직 올린 사진이 없어요.'; return; }
+    for (const d of dirs){
+      const items = (await apiList('u/' + key + '/' + d.name)).filter(x => x.type === 'file');
+      const wrap = document.createElement('div');
+      wrap.className = 'folder';
+      const head = document.createElement('div');
+      head.className = 'fhead';
+      const h3 = document.createElement('h3');
+      h3.textContent = d.name + ' (' + items.length + '장)';
+      const cbtn = document.createElement('button');
+      cbtn.className = 'copy';
+      cbtn.textContent = '폴더 주소 전부 복사';
+      cbtn.onclick = () => copyText(
+        items.map(x => SITE + '/' + encodeURI(x.path)).join('\n'), cbtn, '폴더 주소 전부 복사');
+      head.appendChild(h3); head.appendChild(cbtn);
+      wrap.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      items.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+      items.forEach(x => {
+        const url = SITE + '/' + encodeURI(x.path);
+        const raw = RAW + encodeURI(x.path);
+        const card = document.createElement('div');
+        card.className = 'ph';
+        const img = document.createElement('img');
+        img.loading = 'lazy'; img.alt = x.name; img.src = raw;
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const nm = document.createElement('div');
+        nm.className = 'name'; nm.textContent = x.name;
+        const acts = document.createElement('div');
+        acts.className = 'acts';
+
+        const cp = document.createElement('button');
+        cp.textContent = '주소 복사';
+        cp.onclick = () => copyText(url, cp, '주소 복사');
+
+        const sv = document.createElement('a');
+        sv.textContent = '저장'; sv.href = url; sv.download = x.name; sv.target = '_blank';
+
+        const op = document.createElement('a');
+        op.textContent = '열기'; op.href = url; op.target = '_blank';
+
+        const dl = document.createElement('button');
+        dl.className = 'del'; dl.textContent = '삭제';
+        dl.onclick = async () => {
+          if (!confirm('"' + x.name + '" 을(를) 지울까요?')) return;
+          dl.disabled = true; dl.textContent = '지우는 중…';
+          try {
+            await del(x.path, x.sha, 'delete ' + x.name);
+            card.remove();
+            h3.textContent = d.name + ' (' + (items.length - 1) + '장)';
+          } catch (e) {
+            dl.disabled = false; dl.textContent = '삭제';
+            alert('못 지웠어요 — ' + String(e.message || e));
+          }
+        };
+
+        acts.appendChild(cp); acts.appendChild(sv); acts.appendChild(op); acts.appendChild(dl);
+        meta.appendChild(nm); meta.appendChild(acts);
+        card.appendChild(img); card.appendChild(meta);
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+      box.appendChild(wrap);
+    }
+    $('fhint').textContent = '사진을 지우면 되돌릴 수 없어요.';
+  } catch (e) {
+    $('fhint').textContent = '목록을 못 불러왔어요 — ' + String(e.message || e);
+  }
+}
 </script>
 </body>
 </html>

@@ -45,6 +45,12 @@ button:disabled{opacity:.5;cursor:default}
 .hidden{display:none}
 .bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
 .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.use{margin:0 0 4px}
+.use .row2{display:flex;justify-content:space-between;font-size:13px;margin:2px 0}
+.use .row2 b{font-weight:600}
+.ubar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 6px}
+.ubar>i{display:block;height:100%;width:0;background:var(--accent)}
+.ubar.warn>i{background:var(--no)}
 .folder{border-top:1px solid var(--line);padding:14px 0 4px}
 .folder:first-child{border-top:0;padding-top:0}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -95,6 +101,16 @@ button:disabled{opacity:.5;cursor:default}
   </div>
 
   <div class="card hidden" id="foldersCard">
+    <h2>용량</h2>
+    <div class="use" id="usage">
+      <div class="row2"><span>사이트 전체</span><b id="uAll">—</b></div>
+      <div class="ubar" id="uBar"><i></i></div>
+      <div class="row2"><span>내 사진</span><b id="uMine">—</b></div>
+    </div>
+    <p class="hint">깃허브 사이트 한도는 1GB(1,024MB)예요. 사진 한 장은 보통 3~5MB.</p>
+  </div>
+
+  <div class="card hidden" id="foldersCard2">
     <h2>올린 사진 (폴더별)</h2>
     <div id="folders"></div>
     <p class="hint" id="fhint"></p>
@@ -118,11 +134,13 @@ function showApp(){
   $('setup').classList.add('hidden');
   $('app').classList.remove('hidden');
   $('foldersCard').classList.remove('hidden');
+  $('foldersCard2').classList.remove('hidden');
   loadFolders();
 }
 function showSetup(){
   $('app').classList.add('hidden');
   $('foldersCard').classList.add('hidden');
+  $('foldersCard2').classList.add('hidden');
   $('setup').classList.remove('hidden');
 }
 
@@ -294,6 +312,25 @@ async function upload(files){
 $('all').onclick = () => copyText(urls.join('\n'), $('all'), '주소 전부 복사');
 $('refresh').onclick = () => { $('fhint').textContent = '불러오는 중…'; loadFolders(); };
 
+function mb(bytes){ return (bytes / 1048576).toFixed(1); }
+
+async function loadUsage(mineBytes, mineCount){
+  const LIMIT = 1024 * 1048576;
+  try {
+    const res = await fetch('https://api.github.com/repos/' + REPO, { headers: headers() });
+    if (!res.ok) throw new Error(res.status);
+    const j = await res.json();
+    const all = (j.size || 0) * 1024;
+    const pct = Math.min(100, all / LIMIT * 100);
+    $('uAll').textContent = mb(all) + ' MB / 1,024 MB (' + pct.toFixed(1) + '%)';
+    $('uBar').firstElementChild.style.width = pct + '%';
+    $('uBar').className = 'ubar' + (pct > 80 ? ' warn' : '');
+  } catch(e) {
+    $('uAll').textContent = '못 읽었어요';
+  }
+  $('uMine').textContent = mb(mineBytes) + ' MB · ' + mineCount + '장';
+}
+
 async function loadFolders(){
   const key = getKey();
   if (!key || !getTok()) return;
@@ -302,9 +339,12 @@ async function loadFolders(){
   try {
     const dirs = (await apiList('u/' + key)).filter(x => x.type === 'dir');
     box.innerHTML = '';
-    if (!dirs.length) { $('fhint').textContent = '아직 올린 사진이 없어요.'; return; }
+    let mineBytes = 0, mineCount = 0;
+    if (!dirs.length) { $('fhint').textContent = '아직 올린 사진이 없어요.'; loadUsage(0, 0); return; }
     for (const d of dirs){
       const items = (await apiList('u/' + key + '/' + d.name)).filter(x => x.type === 'file');
+      mineBytes += items.reduce((a, x) => a + (x.size || 0), 0);
+      mineCount += items.length;
       const wrap = document.createElement('div');
       wrap.className = 'folder';
       const head = document.createElement('div');
@@ -370,6 +410,7 @@ async function loadFolders(){
       box.appendChild(wrap);
     }
     $('fhint').textContent = '사진을 지우면 되돌릴 수 없어요.';
+    loadUsage(mineBytes, mineCount);
   } catch (e) {
     $('fhint').textContent = '목록을 못 불러왔어요 — ' + String(e.message || e);
   }

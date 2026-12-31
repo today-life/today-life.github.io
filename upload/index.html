@@ -55,6 +55,10 @@ button:disabled{opacity:.5;cursor:default}
 .folder:first-child{border-top:0;padding-top:0}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .fhead h3{font-size:15px;margin:0}
+.ftoggle{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.ftoggle .arrow{display:inline-block;width:14px;transition:transform .15s;color:var(--sub)}
+.folder.open .ftoggle .arrow{transform:rotate(90deg)}
+.grid.hidden{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
 .ph{background:var(--fill);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ph img{display:block;width:100%;height:120px;object-fit:cover;background:var(--line)}
@@ -349,18 +353,28 @@ async function loadFolders(){
       wrap.className = 'folder';
       const head = document.createElement('div');
       head.className = 'fhead';
+      const tg = document.createElement('button');
+      tg.className = 'ftoggle'; tg.type = 'button';
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow'; arrow.textContent = '▶';
       const h3 = document.createElement('h3');
       h3.textContent = d.name + ' (' + items.length + '장)';
+      tg.appendChild(arrow); tg.appendChild(h3);
       const cbtn = document.createElement('button');
       cbtn.className = 'copy';
       cbtn.textContent = '폴더 주소 전부 복사';
       cbtn.onclick = () => copyText(
         items.map(x => SITE + '/' + encodeURI(x.path)).join('\n'), cbtn, '폴더 주소 전부 복사');
-      head.appendChild(h3); head.appendChild(cbtn);
+      head.appendChild(tg); head.appendChild(cbtn);
       wrap.appendChild(head);
 
       const grid = document.createElement('div');
-      grid.className = 'grid';
+      grid.className = 'grid hidden';
+      tg.onclick = () => {
+        const open = grid.classList.toggle('hidden') === false;
+        wrap.classList.toggle('open', open);
+        if (open) grid.querySelectorAll('img').forEach(im => { if (!im.src) im.src = im.dataset.src; });
+      };
       items.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
       items.forEach(x => {
         const url = SITE + '/' + encodeURI(x.path);
@@ -368,7 +382,7 @@ async function loadFolders(){
         const card = document.createElement('div');
         card.className = 'ph';
         const img = document.createElement('img');
-        img.loading = 'lazy'; img.alt = x.name; img.src = raw;
+        img.alt = x.name; img.dataset.src = raw;
         const meta = document.createElement('div');
         meta.className = 'meta';
         const nm = document.createElement('div');

@@ -58,6 +58,9 @@ button:disabled{opacity:.5;cursor:default}
 .ubar{height:8px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 6px}
 .ubar>i{display:block;height:100%;width:0;background:var(--accent)}
 .ubar.warn>i{background:var(--no)}
+.tagbadge{font-size:11px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.tagbadge.on{color:var(--ok);border-color:var(--ok);font-weight:600}
+.tagbadge.some{color:var(--accent);border-color:var(--accent)}
 .folder{border-top:1px solid var(--line);padding:14px 0 4px}
 .folder:first-child{border-top:0;padding-top:0}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -415,7 +418,21 @@ async function loadUsage(mineBytes, mineCount){
   $('uMine').textContent = mb(mineBytes) + ' MB · ' + mineCount + '장';
 }
 
+let postedSet = null;
+async function loadPosted(){
+  postedSet = new Set();
+  try {
+    const res = await fetch('used.json?t=' + Date.now(), { cache: 'no-store' });
+    const j = await res.json();
+    for (const p of j.places) for (const g of p.groups){
+      if (!g.permalink) continue;
+      for (const f of g.photos) postedSet.add(f);
+    }
+  } catch(e){}
+}
+
 async function loadFolders(){
+  if (!postedSet) await loadPosted();
   const key = getKey();
   if (!key || !getTok()) return;
   const box = $('folders');
@@ -439,7 +456,11 @@ async function loadFolders(){
       arrow.className = 'arrow'; arrow.textContent = '▶';
       const h3 = document.createElement('h3');
       h3.textContent = d.name + ' (' + items.length + '장)';
-      tg.appendChild(arrow); tg.appendChild(h3);
+      const nPosted = items.filter(x => postedSet.has(x.name)).length;
+      const badge = document.createElement('span');
+      badge.className = 'tagbadge' + (nPosted === 0 ? '' : nPosted === items.length ? ' on' : ' some');
+      badge.textContent = nPosted === 0 ? '아직 안 올림' : nPosted === items.length ? '스레드에 다 올림' : '스레드 ' + nPosted + '/' + items.length + ' 올림';
+      tg.appendChild(arrow); tg.appendChild(h3); tg.appendChild(badge);
       const cbtn = document.createElement('button');
       cbtn.className = 'copy';
       cbtn.textContent = '폴더 주소 전부 복사';

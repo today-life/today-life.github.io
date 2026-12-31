@@ -68,7 +68,9 @@ button:disabled{opacity:.5;cursor:default}
 
   <div class="card hidden" id="app">
     <h2>파일 올리기</h2>
-    <div class="drop" id="drop">여기를 눌러 고르거나, 사진을 끌어다 놓으세요<br><span style="font-size:12px">jpg · png · webp · gif</span></div>
+    <label for="label">어디 여행지 사진인가요?</label>
+    <input id="label" type="text" placeholder="예: 경주, 고창, 제주" autocomplete="off">
+    <div class="drop" id="drop" style="margin-top:12px">여기를 눌러 고르거나, 사진을 끌어다 놓으세요<br><span style="font-size:12px">jpg · png · webp · gif</span></div>
     <input id="file" type="file" accept="image/*" multiple class="hidden">
     <div class="bar hidden" id="bar"><i></i></div>
     <p class="hint" id="status"></p>
@@ -84,7 +86,7 @@ button:disabled{opacity:.5;cursor:default}
 const REPO = 'today-life/today-life.github.io';
 const BRANCH = 'main';
 const SITE = 'https://today-life.github.io';
-const K1 = 'yj_up_key', K2 = 'yj_up_tok';
+const K1 = 'yj_up_key', K2 = 'yj_up_tok', K3 = 'yj_up_label';
 
 const $ = id => document.getElementById(id);
 let urls = [];
@@ -117,6 +119,13 @@ $('reset').onclick = () => {
 };
 
 if (getKey() && getTok()) showApp();
+const labelIn = $('label');
+labelIn.value = localStorage.getItem(K3) || '';
+labelIn.oninput = () => localStorage.setItem(K3, labelIn.value.trim());
+function placeLabel(){
+  const v = (labelIn.value || '').trim().replace(/[\s\/\\?#%]+/g, '-').replace(/^[.-]+|[.-]+$/g, '');
+  return v || '기타';
+}
 
 const drop = $('drop'), fileIn = $('file');
 drop.onclick = () => fileIn.click();
@@ -181,7 +190,7 @@ async function upload(files){
     const ext = safeName(f.name);
     const base = stamp() + '-' + Math.random().toString(36).slice(2, 7);
     const fname = base + '.' + ext;
-    const path = 'u/' + key + '/' + fname;
+    const path = 'u/' + key + '/' + placeLabel() + '/' + fname;
     const li = document.createElement('li');
     li.innerHTML = '<span class="fn"></span><span class="st wait">올리는 중…</span>';
     li.querySelector('.fn').textContent = f.name;
@@ -189,7 +198,7 @@ async function upload(files){
     try {
       const buf = await f.arrayBuffer();
       await put(path, b64(buf), 'upload ' + fname);
-      const url = SITE + '/' + path;
+      const url = SITE + '/' + encodeURI(path);
       urls.push(url);
       li.querySelector('.st').className = 'st ok';
       li.querySelector('.st').textContent = '완료';

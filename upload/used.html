@@ -191,6 +191,59 @@ function render(){
     }
     box.appendChild(card);
   }
+
+  // 아직 안 올린 사진: 어느 묶음에도 없는 비밀 공간 폴더
+  const known = new Set();
+  for (const p of used.places) for (const g of p.groups) for (const f of g.photos) known.add(f);
+  const orphan = files.filter(x => !known.has(x.name));
+  const byFolder = {};
+  for (const f of orphan){
+    const parts = f.path.split('/');
+    const folder = parts.slice(1, -1).join('/') || '기타';
+    (byFolder[folder] = byFolder[folder] || []).push(f);
+  }
+  const names = Object.keys(byFolder);
+  if (names.length){
+    $('sumtxt').textContent += ' · 안 올린 폴더 ' + names.length + '곳(' + orphan.length + '장)';
+    const card = document.createElement('div'); card.className = 'card';
+    const h2 = document.createElement('h2'); h2.textContent = '아직 안 올린 사진';
+    card.appendChild(h2);
+    const hint = document.createElement('p'); hint.className = 'hint';
+    hint.textContent = '비밀 공간에만 있고 아직 아무 글에도 안 쓴 폴더예요.';
+    card.appendChild(hint);
+    for (const folder of names){
+      const list = byFolder[folder];
+      const wrap = document.createElement('div'); wrap.className = 'group';
+      const gt = document.createElement('div'); gt.className = 'gtop';
+      const l = document.createElement('span');
+      l.textContent = folder + ' · ' + list.length + '장';
+      l.style.color = 'var(--ink)'; l.style.fontWeight = '600';
+      gt.appendChild(l);
+      wrap.appendChild(gt);
+      const ph = document.createElement('div'); ph.className = 'ph';
+      for (const f of list){
+        const b = document.createElement('span'); b.className = 'badge on';
+        b.textContent = shortName(f.name);
+        ph.appendChild(b);
+      }
+      wrap.appendChild(ph);
+      const btn = document.createElement('button');
+      btn.className = 'del'; btn.style.marginTop = '10px';
+      btn.textContent = '이 폴더 사진 ' + list.length + '장 모두 지우기';
+      btn.onclick = async () => {
+        if (!(await ask('"' + folder + '" 사진 ' + list.length + '장을 비밀 공간에서 지울까요?\n지운 사진은 되돌릴 수 없어요.', '지우기'))) return;
+        btn.disabled = true; btn.textContent = '지우는 중…';
+        let ok = 0;
+        for (const f of list){ try { await del(f.path, f.sha); ok++; } catch(e){} }
+        notify(ok + '장 지웠어요.' + (ok < list.length ? ' 못 지운 게 있어요.' : ''));
+        await loadFiles();
+        render();
+      };
+      wrap.appendChild(btn);
+      card.appendChild(wrap);
+    }
+    box.appendChild(card);
+  }
 }
 
 async function loadFiles(){

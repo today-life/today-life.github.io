@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /naver-blog/
+Disallow: /upload/
+Disallow: /u/
 
 Sitemap: https://today-life.github.io/sitemap.xml

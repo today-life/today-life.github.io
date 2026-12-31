@@ -94,6 +94,11 @@ button:disabled{opacity:.5;cursor:default}
     <input id="label" type="text" placeholder="예: 경주, 고창, 가평 새 공원" autocomplete="off">
     <div class="drop" id="drop" style="margin-top:12px">여기를 누르면 사진 고르는 창이 열려요<br><span style="font-size:12px">jpg · png · webp · gif · 끌어다 놓아도 돼요</span></div>
     <input id="file" type="file" accept="image/*" multiple class="hidden">
+    <div class="row hidden" id="actrow" style="margin-top:12px">
+      <button class="primary" id="go">저장</button>
+      <button id="pclear">비우기</button>
+    </div>
+    <ul class="list" id="pending"></ul>
     <div class="bar hidden" id="bar"><i></i></div>
     <p class="hint" id="status"></p>
     <ul class="list" id="out"></ul>
@@ -183,9 +188,44 @@ drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); };
 drop.ondragleave = () => drop.classList.remove('on');
 drop.ondrop = e => {
   e.preventDefault(); drop.classList.remove('on');
-  upload([...e.dataTransfer.files]);
+  addFiles([...e.dataTransfer.files]);
 };
-fileIn.onchange = () => { upload([...fileIn.files]); fileIn.value = ''; };
+fileIn.onchange = () => { addFiles([...fileIn.files]); fileIn.value = ''; };
+
+let pending = [];
+
+function addFiles(files){
+  const list = files.filter(f => safeExt(f.name));
+  if (!list.length) { alert('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
+  pending = pending.concat(list);
+  renderPending();
+}
+
+function renderPending(){
+  const box = $('pending');
+  box.innerHTML = '';
+  $('actrow').classList.toggle('hidden', !pending.length);
+  $('status').textContent = pending.length ? '아직 안 올라갔어요. 저장을 누르면 올라가요.' : '';
+  pending.forEach((f, i) => {
+    const li = document.createElement('li');
+    const nm = document.createElement('span');
+    nm.className = 'fn'; nm.textContent = f.name + ' (' + mb(f.size) + 'MB)';
+    const x = document.createElement('button');
+    x.className = 'copy'; x.style.marginLeft = '8px'; x.textContent = '빼기';
+    x.onclick = () => { pending.splice(i, 1); renderPending(); };
+    li.appendChild(nm); li.appendChild(x);
+    box.appendChild(li);
+  });
+}
+
+$('pclear').onclick = () => { pending = []; renderPending(); $('out').innerHTML = ''; };
+$('go').onclick = () => {
+  if (!pending.length) return;
+  const list = pending.slice();
+  pending = [];
+  renderPending();
+  upload(list);
+};
 
 const EXT = {jpg:'jpg', jpeg:'jpg', png:'png', webp:'webp', gif:'gif'};
 

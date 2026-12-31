@@ -322,6 +322,14 @@ async function copyText(txt, btn, back){
   setTimeout(() => btn.textContent = back, 1200);
 }
 
+async function gitBlobSha(buf){
+  const hdr = new TextEncoder().encode('blob ' + buf.byteLength + '\0');
+  const all = new Uint8Array(hdr.length + buf.byteLength);
+  all.set(hdr); all.set(new Uint8Array(buf), hdr.length);
+  const d = await crypto.subtle.digest('SHA-1', all);
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function upload(files){
   const key = getKey();
   if (!key || !getTok()) { $('reset').click(); return; }
@@ -329,6 +337,17 @@ async function upload(files){
   if (!list.length) { notify('jpg · png · webp · gif 사진만 올릴 수 있어요.'); return; }
 
   const label = placeLabel();
+  // 이미 이 폴더에 있는 사진(이름·내용)은 건너뛴다
+  const haveName = new Map(), haveSha = new Map();
+  try {
+    const ex = await apiList('u/' + key + '/' + label);
+    for (const x of ex){
+      if (x.type !== 'file') continue;
+      haveName.set(x.name, x.sha);
+      haveSha.set(x.sha, x.name);
+    }
+  } catch(e){}
+  let skipped = 0;
   $('status').textContent = '올리는 중… 0 / ' + list.length;
   $('bar').classList.remove('hidden');
   $('out').innerHTML = '';
@@ -347,8 +366,25 @@ async function upload(files){
     $('out').prepend(li);
     try {
       const buf = await f.arrayBuffer();
-      const sha = await existingSha(path);
-      await put(path, b64(buf), 'upload ' + name, sha);
+      if (haveName.has(name)){
+        li.querySelector('.st').className = 'st no';
+        li.querySelector('.st').textContent = '건너뜀 — 같은 이름 사진이 이미 있어요';
+        skipped++;
+        $('bar').firstElementChild.style.width = ((i + 1) / list.length * 100) + '%';
+        $('status').textContent = '올리는 중… ' + (i + 1) + ' / ' + list.length;
+        continue;
+      }
+      const blobSha = await gitBlobSha(buf);
+      if (haveSha.has(blobSha)){
+        li.querySelector('.st').className = 'st no';
+        li.querySelector('.st').textContent = '건너뜀 — 같은 사진이 이미 있어요 (' + haveSha.get(blobSha) + ')';
+        skipped++;
+        $('bar').firstElementChild.style.width = ((i + 1) / list.length * 100) + '%';
+        $('status').textContent = '올리는 중… ' + (i + 1) + ' / ' + list.length;
+        continue;
+      }
+      await put(path, b64(buf), 'upload ' + name, null);
+      haveName.set(name, null); haveSha.set(blobSha, name);
       const url = SITE + '/' + encodeURI(path);
       urls.push(url);
       li.querySelector('.st').className = 'st ok';
@@ -369,7 +405,7 @@ async function upload(files){
     $('bar').firstElementChild.style.width = ((i + 1) / list.length * 100) + '%';
     $('status').textContent = '올리는 중… ' + (i + 1) + ' / ' + list.length;
   }
-  $('status').textContent = '끝났어요. 주소는 1~2분쯤 뒤에 열려요.';
+  $('status').textContent = '끝났어요.' + (skipped ? ' 중복 ' + skipped + '장은 건너뛰었어요.' : '') + ' 주소는 1~2분쯤 뒤에 열려요.';
   loadFolders();
 }
 

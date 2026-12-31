@@ -1,0 +1,736 @@
+{
+ "schema": 1,
+ "account": "@fishtour9 (붕어의 생활)",
+ "built_at": "2026-12-31 23:15",
+ "places": [
+  {
+   "place": "경산 담양지",
+   "title": "경산 담양지 저수지 산책 코스, 갈대와 벤치 있는 봄 둑길",
+   "post_id": "01-경산-담양지-저수지-산책",
+   "photo_count": 12,
+   "group_count": 4,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "오늘은 경산 담양지라는 작은 저수지에 다녀왔어요. 도로 옆 '사과' 글자 조형물을 지나 들어가니 돌담 아래 하얀 꽃 핀 작은 나무가 먼저 반기고요. 물가에 내려서니 발밑이 훤히 보일 만큼 물이 맑더라고요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260329_103310063.jpg",
+      "KakaoTalk_20260329_103310063_01.jpg",
+      "KakaoTalk_20260329_103310063_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "둑길 옆 갈대 사이로 잔잔한 물이 보입니다. 건너편에는 비닐하우스와 낮은 마을이 이어지고, 바람 한 점 없어 수면이 거울처럼 고요했어요. 봄기운이 도는 날, 아직 마른 갈대의 색이 정겹습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260329_103310063_03.jpg",
+      "KakaoTalk_20260329_103310063_04.jpg",
+      "KakaoTalk_20260329_103310063_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "저수지 둑을 따라 붉은 산책로가 완만하게 이어져요. 왼쪽은 물, 오른쪽은 자갈길이고 난간과 가로등이 일정하게 서 있습니다. 조금 걷다 만난 나무 벤치 두 개, 앉으면 바로 앞이 물가예요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260329_103310063_06.jpg",
+      "KakaoTalk_20260329_103310063_07.jpg",
+      "KakaoTalk_20260329_103310063_08.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "둑 아래 공터는 흙바닥 주차장처럼 쓰여요. 다리 너머로 마을이 이어지고, 갈대가 길게 이어진 물가 너머로 고속도로 교각이 보입니다. 멀리 가지 않고 차로 들러 걷기 좋은 동네 저수지예요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260329_103310063_09.jpg",
+      "KakaoTalk_20260329_103310063_10.jpg",
+      "KakaoTalk_20260329_103310063_11.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  },
+  {
+   "place": "경산 황용지",
+   "title": "경산 황용지 낚시터 겨울 풍경, 파란 하늘 아래 호수 산책",
+   "post_id": "02-경산-황용지-겨울-낚시터-산책",
+   "photo_count": 6,
+   "group_count": 2,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "12월의 경산 황용지. 물가에는 '낚시터 환경 스스로 아끼고 보호합시다'라는 안내판이 서 있어요. 모래와 흙이 섞인 물가에는 겨울 해가 길게 나뭇가지 그림자를 드리웠습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251206_213616208.jpg",
+      "KakaoTalk_20251206_213616208_01.jpg",
+      "KakaoTalk_20251206_213616208_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "하늘이 그대로 담긴 듯 짙고 파란 호수. 물가에는 수양버들이 늘어져 있고, 호수 옆 흙길을 따라 마른 풀밭이 이어져요. 바람이 거의 없어 잔물결만 살짝 일었습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251206_213616208_03.jpg",
+      "KakaoTalk_20251206_213616208_04.jpg",
+      "KakaoTalk_20251206_213616208_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  },
+  {
+   "place": "경주 천년숲 첨성대 대릉원 감포항",
+   "title": "경주 천년숲정원·첨성대·대릉원·감포항, 하루에 돌아본 경주",
+   "post_id": "03-경주-천년숲정원-첨성대-대릉원-감포항",
+   "photo_count": 22,
+   "group_count": 8,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "경주 여행의 하이라이트부터. 푸른 하늘 아래 첨성대가 서 있고, 걸어서 조금만 옮기면 초록 잔디로 덮인 대릉원 봉분이 이어져요. 나무 그늘 아래엔 보라색 맥문동이 숲 바닥에 깔려 있었습니다.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_03.jpg",
+      "KakaoTalk_20260314_225247766_04.jpg",
+      "KakaoTalk_20260314_225247766_06.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnRdn_m8XQ",
+     "posted_at": "2026-12-31 21:53:48",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "여름의 경주, 정원 연못가 사각 디딤석을 밟고 서니 물 위로 옹기와 수련 잎이 둥둥 떠 있었어요. 유리창 너머로는 기와 대문이 살짝 보이고, 창밖으로는 빨강·노랑 꽃밭이 호수 너머로 이어집니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766.jpg",
+      "KakaoTalk_20260314_225247766_01.jpg",
+      "KakaoTalk_20260314_225247766_02.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnWaZPm3pC",
+     "posted_at": "2026-12-31 22:37:02",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "여름의 대릉원 가는 길, 숲 사이로 흐르는 냇물과 돌축대, 나무 울타리가 이어져요. 잔디밭엔 소나무와 분홍 꽃나무가 나란히 서 있고, 조금만 더 걸으면 '大陵苑' 현판이 걸린 대릉원 대문이 반깁니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_05.jpg",
+      "KakaoTalk_20260314_225247766_07.jpg",
+      "KakaoTalk_20260314_225247766_08.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnWhMkmy-e",
+     "posted_at": "2026-12-31 22:37:57",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "여름의 경주 동쪽 끝 감포 바다. 해안 바위 너머 멀리 노란 등대가 보이고, 붉은빛 바위에는 파도가 부서집니다. 소나무와 나무 데크 난간 너머로는 흰 등대가 우뚝 서 있어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_10.jpg",
+      "KakaoTalk_20260314_225247766_11.jpg",
+      "KakaoTalk_20260314_225247766_12.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnWp3GG2p6",
+     "posted_at": "2026-12-31 22:39:08",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 5,
+     "kind": "carousel3",
+     "text": "여름의 경북천년숲정원에 들어서면 숲속 냇물 위로 통나무 다리가 놓여 있어요. 안내판 옆 정원 배치도를 잠깐 살펴본 뒤, 나무들이 줄지은 흙길 산책로를 천천히 걸어봅니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_13.jpg",
+      "KakaoTalk_20260314_225247766_14.jpg",
+      "KakaoTalk_20260314_225247766_15.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnWvXJm00n",
+     "posted_at": "2026-12-31 22:39:54",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 6,
+     "kind": "carousel3",
+     "text": "겨울의 맑은 하늘 아래 키 큰 메타세쿼이아 가로수길이 하늘로 뻗어 있어요. 바람 부는 날이라 촬영자 그림자까지 길게 드리운 길을 지나, 잔잔한 연못에 하늘과 구름이 그대로 비친 풍경을 만났습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_16.jpg",
+      "KakaoTalk_20260314_225247766_17.jpg",
+      "KakaoTalk_20260314_225247766_18.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnW3UYGwhB",
+     "posted_at": "2026-12-31 22:40:59",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 7,
+     "kind": "carousel3",
+     "text": "돌담 앞 '千年林 천년숲' 포토존에서 한 장 남기고, 파란 하늘 아래 메타세쿼이아 가로수길을 다시 걸어요. 잎이 다 진 겨울 냇물을 가로지른 통나무 다리 위로 하늘이 그대로 비칩니다. 겨울 숲도 참 곱네요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_19.jpg",
+      "KakaoTalk_20260314_225247766_20.jpg",
+      "KakaoTalk_20260314_225247766_21.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnW8iHm9DG",
+     "posted_at": "2026-12-31 22:41:42",
+     "blog": "https://aisilhouette.tistory.com/98"
+    },
+    {
+     "no": 8,
+     "kind": "single",
+     "text": "여름의 첨성대. 흐린 하늘 아래 다시 만난 첨성대. 맑은 날과 또 다른 차분한 느낌이라 사진을 한 장 더 찍었어요. 경주는 계절과 날씨를 바꿔 다시 와도 좋겠다는 생각이 드는 곳입니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_225247766_23.jpg"
+     ],
+     "permalink": "https://www.threads.com/@fishtour9/post/DhnXCXIm7v2",
+     "posted_at": "2026-12-31 22:42:31",
+     "blog": "https://aisilhouette.tistory.com/98"
+    }
+   ]
+  },
+  {
+   "place": "고양시 디오름카페 , 장릉천 코스모스-1",
+   "title": "고양 디오름 카페와 창릉천 코스모스, 가을 반나절 나들이",
+   "post_id": "04-고양-디오름카페-창릉천-코스모스",
+   "photo_count": 30,
+   "group_count": 10,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "가을 오후, 고양 디오름 카페. 통유리 창가에 흰 테이블이 놓여 있고, 라운지 가운데로 바위와 조약돌을 깐 물길이 흘러요. 진한 아메리카노와 라떼 한 잔씩 들고 창가에 앉았습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016.jpg",
+      "KakaoTalk_20261018_162114016_01.jpg",
+      "KakaoTalk_20261018_162114016_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "꽃으로 뒤덮인 그네와 등이 매달려 있고, 흰 조명이 반짝이는 화이트 공간도 있어요. 카운터엔 흰 꽃다발과 빵이 진열돼 있어, 들어서자마자 커피 향이 먼저 반기더군요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_03.jpg",
+      "KakaoTalk_20261018_162114016_04.jpg",
+      "KakaoTalk_20261018_162114016_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "물길 가까이서 보면 바위 사이로 수련 잎이 떠 있어요. 나무 쟁반에 놓인 까눌레, 짚을 엮은 듯한 긴 카운터가 이어집니다. 사진 찍기 좋아하는 분들이 많은 이유가 있네요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_06.jpg",
+      "KakaoTalk_20261018_162114016_07.jpg",
+      "KakaoTalk_20261018_162114016_08.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "접시에 담긴 크루아상 샌드위치와 창가의 분홍 꽃. 다시 창가의 흰 테이블로 돌아와 밖을 보면 주차장 너머 꽃 화단이 보여요. 커피 한 잔의 여유가 참 좋습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_09.jpg",
+      "KakaoTalk_20261018_162114016_10.jpg",
+      "KakaoTalk_20261018_162114016_11.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 5,
+     "kind": "carousel3",
+     "text": "거울과 조명이 이어진 어두운 복도는 마치 다른 공간 같은 느낌. 창가 자리에서 음료와 빵을 먹고 나오면, 하늘로 이어진 흰 프레임 구조물이 사진 찍는 재미를 줍니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_12.jpg",
+      "KakaoTalk_20261018_162114016_13.jpg",
+      "KakaoTalk_20261018_162114016_14.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 6,
+     "kind": "carousel3",
+     "text": "해 질 무렵 창릉천 코스모스 밭. 해가 언덕 뒤로 지고, 빨간 코스모스 한 송이가 눈에 쏙 들어옵니다. 그 옆으로는 노란 코스모스가 밭 가득 이어져 있네요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_15.jpg",
+      "KakaoTalk_20261018_162114016_16.jpg",
+      "KakaoTalk_20261018_162114016_17.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 7,
+     "kind": "carousel3",
+     "text": "분홍 코스모스 밭 한가운데 파란 그네가 놓여 있고, 버드나무 가지 사이로 햇빛이 내려앉아요. 밭 한쪽엔 하트 모양 'LOVE' 조형물이 서 있어 사진 찍기 좋은 자리랍니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_18.jpg",
+      "KakaoTalk_20261018_162114016_19.jpg",
+      "KakaoTalk_20261018_162114016_20.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 8,
+     "kind": "carousel3",
+     "text": "둥근 아치로 꽃밭을 들여다보면, 그 안에 꽃밭과 산이 함께 담겨요. 구름 낀 하늘 아래 분홍·흰 코스모스 밭이 출렁이고, 멀리 버드나무와 하트 조형물이 보입니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_21.jpg",
+      "KakaoTalk_20261018_162114016_22.jpg",
+      "KakaoTalk_20261018_162114016_23.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 9,
+     "kind": "carousel3",
+     "text": "꽃송이 가까이서 보면 흰 꽃과 짙은 자주색 꽃이 섞여 있어요. 멀리 하트 조형물이 보이는 분홍밭, 그 옆엔 구름 낀 하늘 아래 노란 코스모스 밭이 이어집니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_24.jpg",
+      "KakaoTalk_20261018_162114016_25.jpg",
+      "KakaoTalk_20261018_162114016_26.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 10,
+     "kind": "carousel3",
+     "text": "초록 하트 조형물이 보이는 분홍밭과 큰 버드나무 아래 펼쳐진 꽃밭. 맑은 하늘 아래 노란 코스모스가 바람에 흔들립니다. 가을이 한창인 고양이었습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20261018_162114016_27.jpg",
+      "KakaoTalk_20261018_162114016_28.jpg",
+      "KakaoTalk_20261018_162114016_29.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  },
+  {
+   "place": "고창 선운사",
+   "title": "고창 선운사 가을 단풍 산책, 절집과 냇가가 물든 가을날",
+   "post_id": "05-고창-선운사-가을-단풍",
+   "photo_count": 33,
+   "group_count": 11,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "10월 하순, 고창 선운사에 단풍이 들었어요. 바위산을 등진 기와 건물을 지나 냇가로 나오면 떨어진 단풍잎이 물가에 가득합니다. 붉은 단풍과 초록 풀숲이 절집 안 가득하네요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "1.jpg",
+      "KakaoTalk_20251026_093359964.jpg",
+      "KakaoTalk_20251026_093359964_01.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "노랗게 물든 나무 아래로 낙엽이 수북이 쌓였습니다. 잔디밭 가운데 노란 나무 두 그루가 나란히 서 있고, 그 옆으로 냇물을 가로지르는 돌다리가 놓여 있어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_02.jpg",
+      "KakaoTalk_20251026_093359964_03.jpg",
+      "KakaoTalk_20251026_093359964_04.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "냇가 위로 붉은 단풍이 길게 늘어져 있고, 물가엔 굵은 단풍나무가 서 있어요. 잔잔한 물에는 단풍 그림자가 그대로 비쳐, 위아래로 단풍이 겹쳐 보입니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_05.jpg",
+      "KakaoTalk_20251026_093359964_06.jpg",
+      "KakaoTalk_20251026_093359964_07.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "노란 단풍이 드리운 냇가와, 붉은 단풍이 물 위를 덮은 연못. 잔잔한 물에는 하늘과 나무가 거울처럼 비칩니다. 초록 잎과 붉은 잎이 한 화면에 들어와 물빛이 더 깊어 보였어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_08.jpg",
+      "KakaoTalk_20251026_093359964_09.jpg",
+      "KakaoTalk_20251026_093359964_10.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 5,
+     "kind": "carousel3",
+     "text": "연못가엔 구멍이 뚫린 굵은 고목이 버티고 서 있어요. 그 옆으론 파란 하늘을 배경으로 붉은 단풍, 가까이 대면 주황빛 잎이 한가득입니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_11.jpg",
+      "KakaoTalk_20251026_093359964_12.jpg",
+      "KakaoTalk_20251026_093359964_13.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 6,
+     "kind": "carousel3",
+     "text": "위쪽 가지엔 붉은 잎과 노란 잎이 어우러지고, 잔디밭엔 붉은 단풍나무가 홀로 서 있어요. 잎이 진 나무가 자란 초록 비탈도 지나갑니다. 절집 주변은 색이 참 많습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_14.jpg",
+      "KakaoTalk_20251026_093359964_15.jpg",
+      "KakaoTalk_20251026_093359964_16.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 7,
+     "kind": "carousel3",
+     "text": "노란 단풍이 든 숲은 바닥까지 낙엽으로 덮였어요. 하늘을 향해 뻗은 나무줄기 사이로 노란·붉은 잎이 흔들리고, 작은 냇물 위로 단풍 숲이 길게 이어집니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_17.jpg",
+      "KakaoTalk_20251026_093359964_18.jpg",
+      "KakaoTalk_20251026_093359964_19.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 8,
+     "kind": "carousel3",
+     "text": "연못에 비친 붉은 단풍을 지나니, 어느새 산비탈 바위에 뚫린 굴 입구가 나와요. 잎이 진 나무들 사이로 동그랗게 뚫린 입구 안은 어둡고 조용합니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_20.jpg",
+      "KakaoTalk_20251026_093359964_21.jpg",
+      "KakaoTalk_20251026_093359964_22.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 9,
+     "kind": "carousel3",
+     "text": "굴 안에서 바깥을 보면 동그란 입구가 액자처럼 나무와 길을 담아 보여요. 내려오는 길엔 작은 기와 건물과 돌축대로 올린 회벽 건물이 파란 하늘 아래 놓여 있습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_23.jpg",
+      "KakaoTalk_20251026_093359964_24.jpg",
+      "KakaoTalk_20251026_093359964_25.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 10,
+     "kind": "carousel3",
+     "text": "햇빛이 가지 사이로 쏟아지는 붉은 단풍나무, 그 아래로 짙은 초록 밭이 줄지어 펼쳐져요. 나무 데크 산책로를 따라 사람들이 조용히 걷고 있었습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_26.jpg",
+      "KakaoTalk_20251026_093359964_27.jpg",
+      "KakaoTalk_20251026_093359964_28.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 11,
+     "kind": "carousel3",
+     "text": "붉은 단풍나무 아래 초록 밭, 바닥엔 떨어진 낙엽. 돌다리 너머 냇가와 연못에도 단풍이 붉게 번지고, 가지 끝에 매달린 잎도 아직 붉게 남아 있네요. 고창의 가을이었습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20251026_093359964_29.jpg",
+      "KakaoTalk_20251026_093411355_01.jpg",
+      "KakaoTalk_20251026_093411355_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  },
+  {
+   "place": "공주 마곡사",
+   "title": "공주 마곡사 봄 산책, 연등 단 유네스코 세계유산 산사",
+   "post_id": "06-공주-마곡사-봄-산책",
+   "photo_count": 14,
+   "group_count": 5,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "4월 초, 공주 마곡사. 흰 꽃이 핀 풀숲을 지나 절 안으로 들어서면 이끼 낀 큰 바위와 녹음 속 계곡이 이어집니다. 초록이 막 짙어지기 시작한 날이었어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260403_233213320.jpg",
+      "KakaoTalk_20260403_233213320_01.jpg",
+      "KakaoTalk_20260403_233213320_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "햇빛이 얼룩덜룩 내려앉은 흙길. 연못가엔 굵은 고목이 서 있고, 그 주변으로 분홍·노랑·빨강 연등이 매달려 있었습니다. 고목 줄기와 연등 색이 참 잘 어울리더군요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260403_233213320_03.jpg",
+      "KakaoTalk_20260403_233213320_04.jpg",
+      "KakaoTalk_20260403_233213320_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "연못 바닥이 누렇게 비치고, 연등이 물 위에 그림자를 드리웁니다. 자갈 깔린 마당 너머로 파란 하늘과 돌담이 이어지고, 단청 처마 아래엔 흰 등들이 줄지어 서 있어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260403_233213320_06.jpg",
+      "KakaoTalk_20260403_233213320_07.jpg",
+      "KakaoTalk_20260403_233213320_08.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "'유네스코 세계유산 마곡사' 안내판과 이정표를 지나, 나무 데크 산책로가 숲 속으로 이어집니다. 난간 양쪽으로 나무가 뻗어 걷기 편한 길이었습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260403_233213320_09.jpg",
+      "KakaoTalk_20260403_233213320_10.jpg",
+      "KakaoTalk_20260403_233213320_11.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 5,
+     "kind": "carousel2",
+     "text": "붉은 기둥의 일주문엔 '泰華山 麻谷寺' 현판이 걸려 있어요. 절 쪽 큰 바위엔 '산사 한국의 산지승원' 글자가 큼직하게 새겨져 있어 사진 찍는 사람이 많았습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260403_233213320_12.jpg",
+      "KakaoTalk_20260403_233213320_13.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  },
+  {
+   "place": "금산 하늘물빛정원",
+   "title": "금산 하늘물빛정원, 초가 정원과 유리온실이 있는 봄 산책",
+   "post_id": "07-금산-하늘물빛정원",
+   "photo_count": 16,
+   "group_count": 6,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "여름, 금산 하늘물빛정원. 짚을 엮어 올린 원뿔 모양 초가 지붕들이 풀숲 사이에 솟아 있어요. 분홍 배롱나무와 소나무 사이로 초가가 겹쳐 보입니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_194732918.jpg",
+      "KakaoTalk_20260314_194732918_01.jpg",
+      "KakaoTalk_20260314_194732918_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "매달린 식물 그늘 아래 작은 놀이집이 있고, 벽면을 타고 물이 흘러내리는 인공폭포가 있어요. 물가엔 흰 오리 조형물 두 마리, 옆으로는 자갈 개울과 큰 나무가 이어집니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_194732918_03.jpg",
+      "KakaoTalk_20260314_194732918_04.jpg",
+      "KakaoTalk_20260314_194732918_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "유리온실 안은 야자나무와 열대 식물로 가득합니다. 덩굴이 감긴 빨간 그네와 '추억카페' 간판, 온실 안 아치형 나무다리까지 구경할 거리가 많아요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_194732918_06.jpg",
+      "KakaoTalk_20260314_194732918_07.jpg",
+      "KakaoTalk_20260314_194732918_08.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "다듬어 놓은 소나무와 낮은 울타리 사이로 데크 산책로가 반듯하게 이어집니다. 뒤로는 흰 건물이 보이고, 다시 초가 앞으로 나오면 배롱나무가 반겨요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_194732918_09.jpg",
+      "KakaoTalk_20260314_194732918_10.jpg",
+      "KakaoTalk_20260314_194732918_11.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 5,
+     "kind": "carousel3",
+     "text": "벽을 타고 흐르는 물소리가 시원한 연못엔 수련 잎이 둥둥 떠 있어요. 정원 옆 흰 건물 측면에도 붉은 꽃이 피었고, 온실엔 검은 철제 아치와 야자수 길이 이어집니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_194732918_12.jpg",
+      "KakaoTalk_20260314_194732918_13.jpg",
+      "KakaoTalk_20260314_194732918_14.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 6,
+     "kind": "single",
+     "text": "온실 한쪽, 벽돌 화단 위에 신랑과 신부 인형 조형물이 나란히 서 있습니다. 결혼 사진을 찍기 좋아하는 사람들이 한 장씩 남기고 있었어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20260314_194732918_15.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  },
+  {
+   "place": "금산대전",
+   "title": "금산 월영산 출렁다리와 대전 상소동 산림욕장 돌탑 숲길",
+   "post_id": "08-금산-월영산출렁다리-대전-상소동산림욕장",
+   "photo_count": 14,
+   "group_count": 5,
+   "groups": [
+    {
+     "no": 1,
+     "kind": "carousel3",
+     "text": "금산 월영산 출렁다리. 소나무 가지 너머로 노란 다리가 활처럼 휘어 오르고, 그 아래로 강이 크게 굽이쳐 흐릅니다. 강과 산 사이를 잇는 다리 모습이 참 멋지네요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20250917_210043142.jpg",
+      "KakaoTalk_20250917_210043142_01.jpg",
+      "KakaoTalk_20250917_210043142_02.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 2,
+     "kind": "carousel3",
+     "text": "직접 올라서니 톱니 철망 바닥 아래로 강이 훤히 보입니다. 데크길에서 보면 강이 굽이마다 다른 빛깔이고, 강 건너에서 보면 다리가 물에 그대로 비쳐요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20250917_210043142_03.jpg",
+      "KakaoTalk_20250917_210043142_04.jpg",
+      "KakaoTalk_20250917_210043142_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 3,
+     "kind": "carousel3",
+     "text": "주차장에서 올려다보면 다리가 하늘 위로 길게 걸려 있어요. 입구 광장엔 붉은 구슬이 달린 노란 인형 조형물이 모여 있고, 그 옆엔 연잎 모양 지붕도 있습니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20250917_210043142_06.jpg",
+      "KakaoTalk_20250917_210043142_07.jpg",
+      "KakaoTalk_20250917_210524474.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 4,
+     "kind": "carousel3",
+     "text": "대전 상소동 산림욕장. 메타세쿼이아가 길게 늘어선 숲길을 돌탑들이 지켜요. 용과 뱀 무늬를 돌로 새긴 기와지붕 돌문과 조약돌 길, 사람 키를 넘는 첨탑 모양 돌탑도 만납니다.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20250917_210524474_01.jpg",
+      "KakaoTalk_20250917_210524474_02.jpg",
+      "KakaoTalk_20250917_210524474_03.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    },
+    {
+     "no": 5,
+     "kind": "carousel2",
+     "text": "메타세쿼이아 가로수길 사이로 다시 걸어 들어와, 병 모양·탑 모양 돌탑이 늘어선 정원에 섰습니다. 돌을 하나하나 맞춰 쌓은 솜씨에 한참을 서서 바라봤어요.\n\n자세한 사진은 첫 댓글에 정리해 뒀어요.",
+     "photos": [
+      "KakaoTalk_20250917_210524474_04.jpg",
+      "KakaoTalk_20250917_210524474_05.jpg"
+     ],
+     "permalink": null,
+     "posted_at": null,
+     "blog": null
+    }
+   ]
+  }
+ ]
+}

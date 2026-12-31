@@ -365,7 +365,22 @@ async function loadFolders(){
       cbtn.textContent = '폴더 주소 전부 복사';
       cbtn.onclick = () => copyText(
         items.map(x => SITE + '/' + encodeURI(x.path)).join('\n'), cbtn, '폴더 주소 전부 복사');
-      head.appendChild(tg); head.appendChild(cbtn);
+      const dall = document.createElement('button');
+      dall.className = 'copy'; dall.textContent = '폴더 비우기';
+      dall.onclick = async () => {
+        if (!confirm('"' + d.name + '" 폴더의 사진 ' + items.length + '장을 모두 지울까요? 되돌릴 수 없어요.')) return;
+        dall.disabled = true; dall.textContent = '지우는 중…';
+        let ok = 0;
+        for (const it of items){
+          try { await del(it.path, it.sha, 'delete ' + it.name); ok++; } catch(e){ }
+        }
+        if (ok < items.length) alert(ok + '장만 지웠어요. 나머지는 다시 해 보세요.');
+        loadFolders();
+      };
+      const hbtns = document.createElement('div');
+      hbtns.className = 'row';
+      hbtns.appendChild(cbtn); hbtns.appendChild(dall);
+      head.appendChild(tg); head.appendChild(hbtns);
       wrap.appendChild(head);
 
       const grid = document.createElement('div');

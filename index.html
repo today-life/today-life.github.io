@@ -697,6 +697,29 @@ body{
   text-align:center;
 }
 
+/* ---------- 날짜별 운세 링크 ---------- */
+.date-nav{
+  margin:20px 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
+.date-nav a{
+  display:inline-flex;
+  align-items:center;
+  min-height:38px;
+  padding:0 14px;
+  border-radius:999px;
+  background:var(--card);
+  color:var(--key);
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 0 0 1.5px var(--fill) inset;
+}
+.date-nav a:active{transform:scale(.98)}
+
 /* ---------- 넓은 화면 ---------- */
 @media (min-width: 820px){
   .wrap{max-width:900px}
@@ -1087,6 +1110,13 @@ body{
     </section>
   </div>
 
+  <!-- date-links:start -->
+  <nav class="date-nav" aria-label="날짜별 오늘의 운세">
+    <a href="./unse/2027-01-01.html">오늘(1월 1일) 운세</a>
+    <a href="./unse/2027-01-02.html">내일(1월 2일) 운세</a>
+    <a href="./unse/">날짜별 운세 모음</a>
+  </nav>
+  <!-- date-links:end -->
   <p class="foot">운세는 재미로 보는 오늘의 기분이에요 · 날짜와 생일로 매일 새로 계산돼요</p>
   <p class="privacy-foot">생년월일은 오늘 운세를 보는 데에만 쓰고, 다른 곳에는 사용하지 않아요.</p>
 </main>
